@@ -1,0 +1,1426 @@
+<!DOCTYPE html>
+<html lang="pt-br" itemscope itemtype="https://schema.org/WebPage">
+<head>
+    <meta charset="utf-8">
+    <title>PCI Concursos</title>
+            <meta name="description" content="Concursos Públicos com inscrições abertas e previstas, empregos, estágios, provas, simulados, apostilas preparatórias e videoaulas.">
+                    <meta name="keywords" content="concursos, concurso, concursos publicos, empregos, estagios, curriculo, apostila">
+                        <meta name="robots" content="index,follow,noarchive">
+                <meta name="viewport" content="width=device-width">
+                <meta name="theme-color" content="#205c98">
+        <meta name="msapplication-TileColor" content="#205c98">
+        <meta name="msapplication-TileImage" content="https://www.pciconcursos.com.br/logo.png">
+                <meta itemprop="name" content="PCI Concursos<">
+        <meta itemprop="description" content="Concursos Públicos com inscrições abertas e previstas, empregos, estágios, provas, simulados, apostilas preparatórias e videoaulas.">
+        <meta itemprop="image" content="https://www.pciconcursos.com.br/logo.png">
+                    <meta itemprop="url" content="https://www.pciconcursos.com.br/concursos/sul/">
+                <meta property="og:type" content="webpage">
+        <meta property="og:title" content="PCI Concursos">
+        <meta property="og:site_name" content="PCI Concursos">
+                    <meta property="og:url" content="https://www.pciconcursos.com.br/concursos/sul/">
+                <meta property="og:description" content="Concursos Públicos com inscrições abertas e previstas, empregos, estágios, provas, simulados, apostilas preparatórias e videoaulas.">
+                    <meta property="fb:app_id" content="211905988988008">
+                <meta property="fb:pages" content="115036158551264">
+        <meta property="og:locale" content="pt_BR">
+        <meta property="og:image" content="https://www.pciconcursos.com.br/logo.png">
+                    <meta property="article:publisher" content="https://www.facebook.com/pciconcursos">
+                <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="#205c98">
+    <meta name="apple-mobile-web-app-title" content="PCI Concursos">
+            <link rel="apple-touch-icon" href="https://www.pciconcursos.com.br/logo.png">
+                <link rel="search" type="application/opensearchdescription+xml" title="PCI Concursos"
+              href="https://www.pciconcursos.com.br/pesquisa.xml">
+                <link rel="manifest" href="https://www.pciconcursos.com.br/manifest.json">
+                <link rel="shortcut icon" href="https://www.pciconcursos.com.br/favicon.ico">
+                <link rel="canonical" href="https://www.pciconcursos.com.br/concursos/sul/">
+        <base target="_top">
+<link rel="dns-prefetch" href="https://cdn.pci.app.br">
+<link rel="preconnect" href="https://cdn.pci.app.br">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap">
+<link rel="stylesheet" href="https://www.pciconcursos.com.br/css/bootstrap.css?31993778">
+<link rel="stylesheet" href="https://www.pciconcursos.com.br/css/custom.css?31993778?31993778">
+<link rel="stylesheet" href="https://www.pciconcursos.com.br/css/all.min.css?31993778">
+<link rel="stylesheet" href="https://www.pciconcursos.com.br/css/slicknav.min.css?31993778">
+<link rel="stylesheet" href="https://www.pciconcursos.com.br/css/site.css?31993778?31993778">
+<link rel="stylesheet" href="https://www.pciconcursos.com.br/css/concursos.css?31993778?31993778">
+<script src="https://www.pciconcursos.com.br/js/jquery.js"></script>
+</head>
+<body>
+<div id="menu_nav"></div>
+
+<div id="center">
+    <div id="g-login">
+    <div class="header-bar">
+                    <i class="fab fa-google google-icon"></i>
+            <span id="btn-login" class="login-btn">Entrar com Google</span>
+            </div>
+</div>
+<script>
+    // Aguarda DOM carregar
+    document.addEventListener('DOMContentLoaded', function () {
+        // Botão de login
+        const btnLogin = document.getElementById('btn-login');
+        if (btnLogin) {
+            btnLogin.addEventListener('click', function () {
+                fazerLogin();
+            });
+        }
+        // Botão de logout
+        const btnLogout = document.getElementById('btn-logout');
+        if (btnLogout) {
+            btnLogout.addEventListener('click', function () {
+                fazerLogout();
+            });
+        }
+    });
+
+    // Função de login
+    function fazerLogin() {
+        fetch('/google-auth-api?action=getAuthUrl')
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    // Abre popup
+                    window.open(data.authUrl, 'googleLogin', 'width=500,height=600');
+                    // Verifica login a cada 3 segundos
+                    const verificar = setInterval(() => {
+                        fetch('/google-auth-api?action=checkLogin')
+                            .then(r => r.json())
+                            .then(resultado => {
+                                if (resultado.success && resultado.logged_in) {
+                                    clearInterval(verificar);
+                                    window.location.reload();
+                                }
+                            });
+                    }, 3000);
+                    // Para verificação após 5 minutos
+                    setTimeout(() => clearInterval(verificar), 300000);
+                }
+            })
+            .catch(error => {
+                console.error('Erro:', error);
+            });
+    }
+
+    // Função de logout
+    function fazerLogout() {
+        fetch('/google-auth-api?action=logout')
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    window.location.reload();
+                }
+            })
+            .catch(error => {
+                console.error('Erro:', error);
+            });
+    }
+</script>    <div id="header">
+        <h1 id="logo"><a href="https://www.pciconcursos.com.br/"><img src="https://cdn.pci.app.br/img/p/pci_logo.png" alt="PCI Concursos"
+                                                       title="PCI Concursos"></a></h1>
+        <nav id="menu-topo">
+            <ul>
+                <li><a href="https://www.pciconcursos.com.br/concursos/">62.182 vagas em concursos</a></li>
+                <li><a href="https://www.pciconcursos.com.br/apostilas/">apostilas</a></li>
+                <li><a href="https://www.pciconcursos.com.br/noticias/">notícias</a></li>
+                <li><a href="https://www.pciconcursos.com.br/provas/">268.948 provas</a></li>
+                <li><a href="https://www.pciconcursos.com.br/contato/">contato</a></li>
+            </ul>
+        </nav>
+    </div>
+
+
+    <nav id="menu">
+        <ul id="menu_lateral">
+            <li class="pginicial"><a href="https://www.pciconcursos.com.br/" class="m_paginainicial"><i class="menu-i fas fa-home"></i>Página
+                    Inicial</a></li>
+            <li><a href="https://www.pciconcursos.com.br/apostilas/" class="m_apostilas"><i
+                            class="menu-i fas fa-book"></i>Apostilas</a></li>
+            <li><a href="https://www.pciconcursos.com.br/noticias/" class="m_noticias"><i class="menu-i fas fa-newspaper"></i>Notícias</a>
+            </li>
+            <li><a href="https://www.pciconcursos.com.br/concursos/" class="m_concursos"><i class="menu-i fa-kit fa-i-br"></i>Concursos</a>
+            </li>
+            <li><a href="https://www.pciconcursos.com.br/concursos/nacional/" class="m_nacional"><i class="menu-i fas fa-flag"></i>Nacional</a>
+            </li>
+            <li><a href="https://www.pciconcursos.com.br/concursos/sudeste/" class="m_sudeste"><i
+                            class="menu-i fa-kit fa-i-sudeste"></i>Sudeste</a></li>
+            <li><a href="https://www.pciconcursos.com.br/concursos/sul/" class="m_sul"><i class="menu-i fa-kit fa-i-sul"></i>Sul</a>
+            </li>
+            <li><a href="https://www.pciconcursos.com.br/concursos/norte/" class="m_norte"><i class="menu-i fa-kit fa-i-norte"></i>Norte</a>
+            </li>
+            <li><a href="https://www.pciconcursos.com.br/concursos/nordeste/" class="m_nordeste"><i
+                            class="menu-i fa-kit fa-i-nordeste"></i>Nordeste</a></li>
+            <li><a href="https://www.pciconcursos.com.br/concursos/centrooeste/" class="m_centrooeste"><i
+                            class="menu-i fa-kit fa-i-centrooeste"></i>Centro-Oeste</a></li>
+            <li><a href="https://www.pciconcursos.com.br/ultimas/" class="m_ultimas"><i class="menu-i fas fa-clock"></i>Últimas</a>
+            </li>
+            <li><a href="https://www.pciconcursos.com.br/mcp-e-gpt" class="m_mcp"><i class="menu-i fas fa-robot"></i>MCP e GPT</a></li>
+            <li><a href="https://www.pciconcursos.com.br/professores/" class="m_professores"><i
+                            class="menu-i fas fa-chalkboard-teacher"></i>Professores</a></li>
+            <!-- <li><a href="https://www.pciconcursos.com.br/previstos/" class="m_previstos"><i class="menu-i fas fa-eye"></i>Previstos</a></li> -->
+            <li><a href="https://www.pciconcursos.com.br/cargos/" class="m_cargos"><i class="menu-i fas fa-briefcase"></i>Cargos</a>
+            </li>
+            <li><a href="https://www.pciconcursos.com.br/concursos/cidades/" class="m_cidades"><i class="menu-i fas fa-city"></i>Cidades</a>
+            </li>
+            <li><a href="https://www.pciconcursos.com.br/vagas/" class="m_vagas"><i class="menu-i fas fa-user-friends"></i>Vagas</a>
+            </li>
+            <li><a href="https://www.pciconcursos.com.br/mapa" class="m_mapa"><i class="menu-i fas fa-map-marked-alt"></i>Mapa</a>
+            </li>
+            <li><a href="https://www.pciconcursos.com.br/simulados/" class="m_simulados"><i
+                            class="menu-i fas fa-tasks"></i>Simulados</a>
+            </li>
+            <li><a href="https://www.pciconcursos.com.br/provas/" class="m_provas"><i class="menu-i fas fa-file-alt"></i>Provas</a>
+            </li>
+            <li><a href="https://www.pciconcursos.com.br/organizadoras/" class="m_organizadoras"><i class="menu-i fas fa-building"></i>Organizadoras</a>
+            </li>
+            <li><a href="https://www.pciconcursos.com.br/colaborar/" class="m_colaborar"><i class="menu-i fas fa-handshake"></i>Colaborar</a>
+            </li>
+            <li><a href="https://www.pciconcursos.com.br/contato/" class="m_contato"><i class="menu-i fas fa-envelope"></i>Contato</a>
+            </li>
+        </ul>
+    </nav>
+    <div id="conteudo">
+        <h1>Concursos Abertos - Sul</h1>
+<div style="position: relative;">
+    <div style="position: absolute; right:0; top:-45px;"><div class="sharelink"><a href="#" onclick="shareLink('Concursos Abertos - Sul', '', 'https://www.pciconcursos.com.br/concursos/sul'); return false;" rel="nofollow"><i class="fa-light fa-share-nodes"></i> </a></div></div>
+</div>
+<div id="btn-concursos" style="width:600px; margin:0 auto;">
+    <div style="float:left; width:200px; text-align:center; padding-left:20px;">
+        <ul>
+            <li><object id="svg-mapa-objeto" data="https://www.pciconcursos.com.br/img/regioes.svg" type="image/svg+xml" width="90" height="90"></object></li>
+            <li><abbr class="updated">11/11/2026</abbr></li>
+            <li style="padding:4px 0 6px 0;">Atualizado diariamente</li>
+        </ul>
+    </div>
+    <div style="float:left; width:400px;">
+        <div class="container text-center my-3">
+            <ul class="nav justify-content-center flex-wrap">
+                <li class="nav-item mx-1 my-1">
+                    <a class="btn btn-outline-pci btn-sm" style="border-radius:15px;" href="https://www.pciconcursos.com.br/colaborar/">
+                        <i class="far fa-plus-circle"></i> Informar concurso
+                    </a>
+                </li>
+                <li class="nav-item mx-1 my-1">
+                    <a class="btn btn-outline-pci btn-sm" style="border-radius:15px;" href="https://www.pciconcursos.com.br/ultimas/">
+                        <i class="far fa-clock"></i> Últimas atualizações
+                    </a>
+                </li>
+                <li class="nav-item mx-1 my-1">
+                    <a class="btn btn-outline-pci btn-sm" style="border-radius:15px;" href="https://www.pciconcursos.com.br/concursos/cidades">
+                        <i class="far fa-map-marker-alt"></i> Localizar por cidade
+                    </a>
+                </li>
+                <li class="nav-item mx-1 my-1">
+                    <a class="btn btn-outline-pci btn-sm" style="border-radius:15px;" href="https://www.pciconcursos.com.br/cargos/">
+                        <i class="far fa-briefcase"></i> Pesquisar por cargo
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</div>
+<div style="clear:both;"></div>
+<div class="container my-0">
+    <form method="get" action="https://www.pciconcursos.com.br/pesquisa/" target="_top">
+        <div class="row justify-content-center">
+            <div class="col-10 col-md-6">
+                <div class="input-group">
+                    <input type="text" name="p" value="" class="form-control border-pci" placeholder="Digite sua pesquisa" maxlength="255">
+                    <div class="input-group-append">
+                        <button type="submit" class="btn btn-outline-pci"> <i class="fas fa-search"></i> Pesquisar </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>
+<div id="concursos">
+    <div class="ads_mobi"><div style="width:320px; height:100px; margin:20px auto 0 auto;"><ins class="adsbygoogle" style="display:inline-block;width:320px;height:100px" data-ad-client="ca-pub-2622407619291980" data-ad-slot="1797634041"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div></div>
+<div class="ads10"><div class="ads11"><ins class="adsbygoogle" style="display:inline-block;width:300px;height:250px" data-ad-client="ca-pub-2622407619291980" data-ad-slot="9825760010"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div><div class="ads12"><ins class="adsbygoogle" style="display:inline-block;width:300px;height:250px" data-ad-client="ca-pub-2622407619291980" data-ad-slot="9825760010"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div></div>
+
+    <ul class="ul_estados"><li><a href="https://www.pciconcursos.com.br/concursos/norte/#AC">AC</a></li><li><a href="https://www.pciconcursos.com.br/concursos/nordeste/#AL">AL</a></li><li><a href="https://www.pciconcursos.com.br/concursos/norte/#AM">AM</a></li><li><a href="https://www.pciconcursos.com.br/concursos/norte/#AP">AP</a></li><li><a href="https://www.pciconcursos.com.br/concursos/nordeste/#BA">BA</a></li><li><a href="https://www.pciconcursos.com.br/concursos/nordeste/#CE">CE</a></li><li><a href="https://www.pciconcursos.com.br/concursos/centrooeste/#DF">DF</a></li><li><a href="https://www.pciconcursos.com.br/concursos/sudeste/#ES">ES</a></li><li><a href="https://www.pciconcursos.com.br/concursos/centrooeste/#GO">GO</a></li><li><a href="https://www.pciconcursos.com.br/concursos/nordeste/#MA">MA</a></li><li><a href="https://www.pciconcursos.com.br/concursos/sudeste/#MG">MG</a></li><li><a href="https://www.pciconcursos.com.br/concursos/centrooeste/#MS">MS</a></li><li><a href="https://www.pciconcursos.com.br/concursos/centrooeste/#MT">MT</a></li><li><a href="https://www.pciconcursos.com.br/concursos/norte/#PA">PA</a></li><li><a href="https://www.pciconcursos.com.br/concursos/nordeste/#PB">PB</a></li><li><a href="https://www.pciconcursos.com.br/concursos/nordeste/#PE">PE</a></li><li><a href="https://www.pciconcursos.com.br/concursos/nordeste/#PI">PI</a></li><li><a href="https://www.pciconcursos.com.br/concursos/sul/#PR">PR</a></li><li><a href="https://www.pciconcursos.com.br/concursos/sudeste/#RJ">RJ</a></li><li><a href="https://www.pciconcursos.com.br/concursos/nordeste/#RN">RN</a></li><li><a href="https://www.pciconcursos.com.br/concursos/norte/#RO">RO</a></li><li><a href="https://www.pciconcursos.com.br/concursos/norte/#RR">RR</a></li><li><a href="https://www.pciconcursos.com.br/concursos/sul/#RS">RS</a></li><li><a href="https://www.pciconcursos.com.br/concursos/sul/#SC">SC</a></li><li><a href="https://www.pciconcursos.com.br/concursos/nordeste/#SE">SE</a></li><li><a href="https://www.pciconcursos.com.br/concursos/sudeste/#SP">SP</a></li><li><a href="https://www.pciconcursos.com.br/concursos/norte/#TO">TO</a></li></ul>
+    <h2>REGIÃO SUL</h2><div id="PR" class="ua"><div class="uf">PARANÁ</div><div class="uc">Inscrição até:</div><div class="ud"></div></div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/camara-de-quatro-barras-pr-reabre-inscricoes-para-concurso-publico" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/camara-de-quatro-barras-pr-reabre-inscricoes-para-concurso-publico" title="Câmara de Quatro Barras - PR reabre inscrições para concurso público" rel="bookmark" style="display:block;">Câmara de Quatro Barras</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/2cd79c9b61364727ba1f0e17b73ff57b.png" class="lazyload" title="Câmara de Quatro Barras - PR reabre inscrições para concurso público"></div>
+<div class="cc">PR</div>
+<div class="cd">17 vagas até R$ 5.403,69<br><span>Vários Cargos<br><span>Médio / Superior</span></span>
+</div><div class="ce"><span>Reaberto até<br>24/11/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/ifpr-abre-processos-seletivos-para-professor-substituto-no-campus-jacarezinho" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/ifpr-abre-processos-seletivos-para-professor-substituto-no-campus-jacarezinho" title="IFPR abre processos seletivos para professor substituto no campus Jacarezinho" rel="bookmark" style="display:block;">IFPR - Instituto Federal de Educação, Ciência e Tecnologia do Paraná</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/6360c4b5557558aeb5f47ad7fe6bdc36.png" class="lazyload" title="IFPR abre processos seletivos para professor substituto no campus Jacarezinho"></div>
+<div class="cc">PR</div>
+<div class="cd">2 vagas até R$ 5.037,78<br><span>Professor substituto<br><span>Superior</span></span>
+</div><div class="ce"><span>18/11/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="ea" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-de-curitiba-pr-retifica-concursos-publicos-com-vagas-imediatas-e-cadastro-de-reserva" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-curitiba-pr-retifica-concursos-publicos-com-vagas-imediatas-e-cadastro-de-reserva" title="Prefeitura de Curitiba - PR retifica concursos públicos com vagas imediatas e cadastro de reserva" rel="bookmark" style="display:block;">PMC - Prefeitura de Curitiba</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/7e43baaf8a6451ce7f314f14cb58092f.png" class="lazyload" title="Prefeitura de Curitiba - PR retifica concursos públicos com vagas imediatas e cadastro de reserva"></div>
+<div class="cc">PR</div>
+<div class="cd">348 vagas até R$ 14.117,18<br><span>Vários Cargos<br><span>Médio / Técnico / Superior</span></span>
+</div><div class="ce"><span>05/11/2026</span></div>
+<div class="clear"></div>
+</div><span class="l_ap2"><a href="https://www.pciconcursos.com.br/apostilas/prefeitura-de-curitiba-pr" rel="bookmark"><i class="fa-regular fa-book"></i> apostila específica</a></span></div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-de-balsa-nova-pr-abre-processo-seletivo-para-educadores" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-balsa-nova-pr-abre-processo-seletivo-para-educadores" title="Prefeitura de Balsa Nova - PR abre processo seletivo para educadores" rel="bookmark" style="display:block;">Prefeitura de Balsa Nova</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/bc0e726d5ff64b09727b988436d10c4b.png" class="lazyload" title="Prefeitura de Balsa Nova - PR abre processo seletivo para educadores"></div>
+<div class="cc">PR</div>
+<div class="cd">4 vagas até R$ 5.130,63<br><span>Profissional da Educação Educador<br><span>Médio / Superior</span></span>
+</div><div class="ce"><span>12/11/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-de-entre-rios-do-oeste-pr-abre-processo-seletivo-para-cargos-de-nivel-superior" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-entre-rios-do-oeste-pr-abre-processo-seletivo-para-cargos-de-nivel-superior" title="Prefeitura de Entre Rios do Oeste - PR abre processo seletivo para cargos de nível superior" rel="bookmark" style="display:block;">Prefeitura de Entre Rios do Oeste</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/62d3a68903894211ed7fa32668df56fc.png" class="lazyload" title="Prefeitura de Entre Rios do Oeste - PR abre processo seletivo para cargos de nível superior"></div>
+<div class="cc">PR</div>
+<div class="cd">4 vagas até R$ 14.045,90<br><span>Vários Cargos<br><span>Superior</span></span>
+</div><div class="ce"><span>17/11/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-de-foz-do-jordao-pr-abre-processo-seletivo-para-professores" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-foz-do-jordao-pr-abre-processo-seletivo-para-professores" title="Prefeitura de Foz do Jordão - PR abre processo seletivo para professores" rel="bookmark" style="display:block;">Prefeitura de Foz do Jordão</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/0906900e5af51f39f5d713affb90eb73.png" class="lazyload" title="Prefeitura de Foz do Jordão - PR abre processo seletivo para professores"></div>
+<div class="cc">PR</div>
+<div class="cd">13 vagas até R$ 2.621,55<br><span>Professor<br><span>Superior</span></span>
+</div><div class="ce"><span>25/11/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-de-guamiranga-pr-abre-dois-novos-concursos-publicos-para-diversas-areas" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-guamiranga-pr-abre-dois-novos-concursos-publicos-para-diversas-areas" title="Prefeitura de Guamiranga - PR abre dois novos concursos públicos para diversas áreas" rel="bookmark" style="display:block;">Prefeitura de Guamiranga</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/4d4f83f97179534938e2c546c6e8fff2.png" class="lazyload" title="Prefeitura de Guamiranga - PR abre dois novos concursos públicos para diversas áreas"></div>
+<div class="cc">PR</div>
+<div class="cd">18 vagas até R$ 5.130,63<br><span>Vários Cargos<br><span>Fundamental / Médio / Técnico / Superior</span></span>
+</div><div class="ce"><span>22/11/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-de-ivai-pr-abre-processo-seletivo-com-salarios-de-ate-4464" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-ivai-pr-abre-processo-seletivo-com-salarios-de-ate-4464" title="Prefeitura de Ivaí - PR abre processo seletivo com salários de até R$ 4.464,64" rel="bookmark" style="display:block;">Prefeitura de Ivaí</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/074ca17f6d5295fbbe333083e51ae4ef.png" class="lazyload" title="Prefeitura de Ivaí - PR abre processo seletivo com salários de até R$ 4.464,64"></div>
+<div class="cc">PR</div>
+<div class="cd">8 vagas até R$ 4.464,64<br><span>Vários Cargos<br><span>Fundamental / Médio / Superior</span></span>
+</div><div class="ce"><span>23/11/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-de-mariluz-pr-abre-concurso-publico-com-salarios-de-ate-5358" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-mariluz-pr-abre-concurso-publico-com-salarios-de-ate-5358" title="Prefeitura de Mariluz - PR abre concurso público com salários de até R$ 5.358,58" rel="bookmark" style="display:block;">Prefeitura de Mariluz</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/89afffd797a2c87f788f4c51c3c6789c.png" class="lazyload" title="Prefeitura de Mariluz - PR abre concurso público com salários de até R$ 5.358,58"></div>
+<div class="cc">PR</div>
+<div class="cd">13 vagas até R$ 5.358,58<br><span>Vários Cargos<br><span>Fundamental / Médio / Técnico / Superior</span></span>
+</div><div class="ce"><span>22/11/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-de-mercedes-pr-abre-processo-seletivo-para-vigilante-sanitario" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-mercedes-pr-abre-processo-seletivo-para-vigilante-sanitario" title="Prefeitura de Mercedes - PR abre processo seletivo para Vigilante Sanitário" rel="bookmark" style="display:block;">Prefeitura de Mercedes</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/97e9002f6769727094c76e5f5eb23be4.png" class="lazyload" title="Prefeitura de Mercedes - PR abre processo seletivo para Vigilante Sanitário"></div>
+<div class="cc">PR</div>
+<div class="cd">Cadastro reserva até R$ 2.555,58<br><span>Vigilante Sanitário<br><span>Ensino Médio</span></span>
+</div><div class="ce"><span>22/11/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-de-quedas-do-iguacu-pr-retifica-edital-de-concurso-publico" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-quedas-do-iguacu-pr-retifica-edital-de-concurso-publico" title="Prefeitura de Quedas do Iguaçu - PR retifica edital de concurso público" rel="bookmark" style="display:block;">Prefeitura de Quedas do Iguaçu</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/ffdfea2310a8f6d77ab6c058b272c697.png" class="lazyload" title="Prefeitura de Quedas do Iguaçu - PR retifica edital de concurso público"></div>
+<div class="cc">PR</div>
+<div class="cd">140 vagas até R$ 11.998,88<br><span>Vários Cargos<br><span>Médio / Técnico / Superior</span></span>
+</div><div class="ce"><span>25/11/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-de-realeza-pr-abre-concurso-publico-para-controlador-interno-e-procurador-juridico" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-realeza-pr-abre-concurso-publico-para-controlador-interno-e-procurador-juridico" title="Prefeitura de Realeza - PR abre concurso público para Controlador Interno e Procurador Jurídico" rel="bookmark" style="display:block;">Prefeitura de Realeza</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/4adff943f427f8cd263c0cd8ebcbefd8.png" class="lazyload" title="Prefeitura de Realeza - PR abre concurso público para Controlador Interno e Procurador Jurídico"></div>
+<div class="cc">PR</div>
+<div class="cd">2 vagas até R$ 8.800,00<br><span>Controlador Interno, Procurador Jurídico<br><span>Superior</span></span>
+</div><div class="ce"><span>03/12/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/uel-pr-abre-processo-seletivo-para-tecnicos-em-higiene-dental-e-em-laboratorio-planetario" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/uel-pr-abre-processo-seletivo-para-tecnicos-em-higiene-dental-e-em-laboratorio-planetario" title="UEL - PR abre processo seletivo para técnicos em higiene dental e em laboratório/planetário" rel="bookmark" style="display:block;">UEL - Universidade Estadual de Londrina</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/f0e7071a56057e0748c71efaa2237094.png" class="lazyload" title="UEL - PR abre processo seletivo para técnicos em higiene dental e em laboratório/planetário"></div>
+<div class="cc">PR</div>
+<div class="cd">2 vagas até R$ 4.443,18<br><span>Técnico em Higiene Dental, Técnico em Laboratório/Planetário<br><span>Ensino Técnico</span></span>
+</div><div class="ce"><span>19/11/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/ufpr-abre-concurso-publico-para-professor-de-ciencia-da-computacao" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/ufpr-abre-concurso-publico-para-professor-de-ciencia-da-computacao" title="UFPR abre concurso público para Professor de Ciência da Computação" rel="bookmark" style="display:block;">UFPR - Universidade Federal do Paraná</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/33f17cd930a0dd718c17e268d4ddfd68.png" class="lazyload" title="UFPR abre concurso público para Professor de Ciência da Computação"></div>
+<div class="cc">PR</div>
+<div class="cd">1 vaga até R$ 3.198,59<br><span>Professor<br><span>Superior</span></span>
+</div><div class="ce"><span>25/11/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/unespar-pr-abre-processo-seletivo-para-agente-universitario-profissional" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/unespar-pr-abre-processo-seletivo-para-agente-universitario-profissional" title="Unespar - PR abre processo seletivo para agente universitário profissional" rel="bookmark" style="display:block;">Unespar - Universidade Estadual do Paraná</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/34912df7d5414a0f10e937cf1609b2aa.png" class="lazyload" title="Unespar - PR abre processo seletivo para agente universitário profissional"></div>
+<div class="cc">PR</div>
+<div class="cd">13 vagas até R$ 7.997,72<br><span>Vários Cargos<br><span>Superior</span></span>
+</div><div class="ce"><span>16 a<br>30/11/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/unioeste-pr-abre-processo-seletivo-para-agentes-universitarios-no-huop" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/unioeste-pr-abre-processo-seletivo-para-agentes-universitarios-no-huop" title="UNIOESTE - PR abre processo seletivo para agentes universitários no HUOP" rel="bookmark" style="display:block;">UNIOESTE - Universidade Estadual do Oeste do Paraná</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/834cb7c1929afacc444dbc12faa2673d.png" class="lazyload" title="UNIOESTE - PR abre processo seletivo para agentes universitários no HUOP"></div>
+<div class="cc">PR</div>
+<div class="cd">15 vagas até R$ 7.997,72<br><span>Vários Cargos<br><span>Médio / Técnico / Superior</span></span>
+</div><div class="ce"><span>30/11/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/utfpr-pr-abre-processo-seletivo-para-professores-substitutos-no-campus-pato-branco" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/utfpr-pr-abre-processo-seletivo-para-professores-substitutos-no-campus-pato-branco" title="UTFPR - PR abre processo seletivo para professores substitutos no campus Pato Branco" rel="bookmark" style="display:block;">UTFPR - Universidade Tecnológica Federal do Paraná</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/b0fde763baf42a948bf77753bc2ce6f1.png" class="lazyload" title="UTFPR - PR abre processo seletivo para professores substitutos no campus Pato Branco"></div>
+<div class="cc">PR</div>
+<div class="cd">3 vagas até R$ 8.340,33<br><span>Professor substituto<br><span>Superior</span></span>
+</div><div class="ce"><span>22/11/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/utfpr-abre-selecao-para-professores-substitutos-em-apucarana" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/utfpr-abre-selecao-para-professores-substitutos-em-apucarana" title="UTFPR abre seleção para professores substitutos em Apucarana" rel="bookmark" style="display:block;">UTFPR - Universidade Tecnológica Federal do Paraná</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/b0fde763baf42a948bf77753bc2ce6f1.png" class="lazyload" title="UTFPR abre seleção para professores substitutos em Apucarana"></div>
+<div class="cc">PR</div>
+<div class="cd">2 vagas até R$ 8.340,33<br><span>Professor substituto<br><span>Superior</span></span>
+</div><div class="ce"><span>29/11/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div id="RS" class="ua"><div class="uf">RIO GRANDE DO SUL</div><div class="uc">Inscrição até:</div><div class="ud"></div></div>
+<div class="da" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/trt4-rs-abre-concurso-publico-para-analistas-e-tecnicos-judiciarios" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/trt4-rs-abre-concurso-publico-para-analistas-e-tecnicos-judiciarios" title="TRT4 - RS abre concurso público para analistas e técnicos judiciários" rel="bookmark" style="display:block;">TRT 4 - Tribunal Regional do Trabalho da 4ª Região</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/100c95848cde5327f4f736fe7c84841f.png" class="lazyload" title="TRT4 - RS abre concurso público para analistas e técnicos judiciários"></div>
+<div class="cc">RS</div>
+<div class="cd">Cadastro de reserva até R$ 16.040,88<br><span>Analista Judiciário, Técnico Judiciário<br><span>Superior</span></span>
+</div><div class="ce"><span>25/11/2026</span></div>
+<div class="clear"></div>
+</div><span class="l_ap2"><a href="https://www.pciconcursos.com.br/apostilas/trt-tribunal-regional-do-trabalho-da-4-regiao-rs" rel="bookmark"><i class="fa-regular fa-book"></i> apostila específica</a></span></div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/camara-de-boa-vista-do-incra-rs-abre-concurso-publico-para-agente-administrativo-e-agente-de-apoio" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/camara-de-boa-vista-do-incra-rs-abre-concurso-publico-para-agente-administrativo-e-agente-de-apoio" title="Câmara de Boa Vista do Incra - RS abre concurso público para Agente Administrativo e Agente de Apoio" rel="bookmark" style="display:block;">Câmara de Boa Vista do Incra</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/d74adcb274eb1699a91f944c2f350eeb.png" class="lazyload" title="Câmara de Boa Vista do Incra - RS abre concurso público para Agente Administrativo e Agente de Apoio"></div>
+<div class="cc">RS</div>
+<div class="cd">2 vagas até R$ 2.072,69<br><span>Agente Administrativo, Agente de Apoio<br><span>Médio / Superior</span></span>
+</div><div class="ce"><span>08/12/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/camara-de-ijui-rs-abre-concurso-publico-para-auxiliar-legislativo" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/camara-de-ijui-rs-abre-concurso-publico-para-auxiliar-legislativo" title="Câmara de Ijuí - RS abre concurso público para auxiliar legislativo" rel="bookmark" style="display:block;">Câmara de Ijuí</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/36988704f932b88f2ecd0b64fec5a829.png" class="lazyload" title="Câmara de Ijuí - RS abre concurso público para auxiliar legislativo"></div>
+<div class="cc">RS</div>
+<div class="cd">1 vaga até R$ 3.162,91<br><span>Auxiliar Legislativo<br><span>Ensino Médio</span></span>
+</div><div class="ce"><span>19/11/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/camara-de-soledade-rs-abre-concurso-publico-com-salarios-de-ate-4381" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/camara-de-soledade-rs-abre-concurso-publico-com-salarios-de-ate-4381" title="Câmara de Soledade - RS abre concurso público com salários de até R$ 4.381,00" rel="bookmark" style="display:block;">Câmara de Soledade</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/0a3c6ce3ef63f67009de22ef646d4d34.png" class="lazyload" title="Câmara de Soledade - RS abre concurso público com salários de até R$ 4.381,00"></div>
+<div class="cc">RS</div>
+<div class="cd">5 vagas até R$ 4.381,00<br><span>Vários Cargos<br><span>Médio / Técnico / Superior</span></span>
+</div><div class="ce"><span>09/12/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/camara-de-toropi-rs-abre-concurso-publico-para-agente-de-servicos-complementares" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/camara-de-toropi-rs-abre-concurso-publico-para-agente-de-servicos-complementares" title="Câmara de Toropi - RS abre concurso público para Agente de Serviços Complementares" rel="bookmark" style="display:block;">Câmara de Toropi</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/4d7c52769c3cccdc6028df19b2137edb.png" class="lazyload" title="Câmara de Toropi - RS abre concurso público para Agente de Serviços Complementares"></div>
+<div class="cc">RS</div>
+<div class="cd">1 vaga até R$ 1.654,47<br><span>Agente de Serviços Complementares<br><span>Fundamental</span></span>
+</div><div class="ce"><span>16/11/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/fundacao-hospitalar-getulio-vargas-rs-abre-processo-seletivo-para-medicos" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/fundacao-hospitalar-getulio-vargas-rs-abre-processo-seletivo-para-medicos" title="Fundação Hospitalar Getúlio Vargas - RS abre processo seletivo para médicos" rel="bookmark" style="display:block;">FHGV - Fundação Hospitalar Getúlio Vargas</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/18f6ffcfaa7a9fff4b595c4bd0cba991.png" class="lazyload" title="Fundação Hospitalar Getúlio Vargas - RS abre processo seletivo para médicos"></div>
+<div class="cc">RS</div>
+<div class="cd">Vagas até R$ 16.937,78<br><span>Médico<br><span>Superior</span></span>
+</div><div class="ce"><span>04/12/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/fundacao-escola-tecnica-liberato-salzano-vieira-da-cunha-rs-abre-concurso-publico-para-diversos-cargos" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/fundacao-escola-tecnica-liberato-salzano-vieira-da-cunha-rs-abre-concurso-publico-para-diversos-cargos" title="Fundação Escola Técnica Liberato Salzano Vieira da Cunha - RS abre concurso público para diversos cargos" rel="bookmark" style="display:block;">Fundação Escola Técnica Liberato Salzano Vieira da Cunha</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/608ca4c08d9dc9acfcab38cd71880faf.png" class="lazyload" title="Fundação Escola Técnica Liberato Salzano Vieira da Cunha - RS abre concurso público para diversos cargos"></div>
+<div class="cc">RS</div>
+<div class="cd">34 vagas até R$ 10.370,94<br><span>Vários Cargos<br><span>Médio / Superior</span></span>
+</div><div class="ce"><span>08/12/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/grupo-hospitalar-conceicao-rs-abre-concurso-para-cadastro-de-reserva-em-diversas-areas" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/grupo-hospitalar-conceicao-rs-abre-concurso-para-cadastro-de-reserva-em-diversas-areas" title="Grupo Hospitalar Conceição - RS abre concurso para cadastro de reserva em diversas áreas" rel="bookmark" style="display:block;">GHC - Grupo Hospitalar Conceição</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/967ce8fbff7baa3bbdf0856629ac5340.png" class="lazyload" title="Grupo Hospitalar Conceição - RS abre concurso para cadastro de reserva em diversas áreas"></div>
+<div class="cc">RS</div>
+<div class="cd">Cadastro de reserva até R$ 12.974,40<br><span>Vários Cargos<br><span>Fundamental / Técnico / Superior</span></span>
+</div><div class="ce"><span>04/12/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/hospital-de-clinicas-de-porto-alegre-rs-abre-selecoes-para-diversos-cargos" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/hospital-de-clinicas-de-porto-alegre-rs-abre-selecoes-para-diversos-cargos" title="Hospital de Clínicas de Porto Alegre - RS abre seleções para diversos cargos" rel="bookmark" style="display:block;">HCPA - Hospital de Clínicas de Porto Alegre</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/dbc70673d7330d96d19335fba1d0c3c1.png" class="lazyload" title="Hospital de Clínicas de Porto Alegre - RS abre seleções para diversos cargos"></div>
+<div class="cc">RS</div>
+<div class="cd">Cadastro de Reserva até R$ 9.763,80<br><span>Vários Cargos<br><span>Médio / Superior</span></span>
+</div><div class="ce"><span>11/11/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/ifsul-rs-abre-selecao-para-professor-substituto-de-sociologia-em-passo-fundo" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/ifsul-rs-abre-selecao-para-professor-substituto-de-sociologia-em-passo-fundo" title="IFSul - RS abre seleção para professor substituto de Sociologia em Passo Fundo" rel="bookmark" style="display:block;">IFSul - Instituto Federal de Educação, Ciência e Tecnologia Sul-rio-grandense</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/6360c4b5557558aeb5f47ad7fe6bdc36.png" class="lazyload" title="IFSul - RS abre seleção para professor substituto de Sociologia em Passo Fundo"></div>
+<div class="cc">RS</div>
+<div class="cd">1 vaga até R$ 8.340,33<br><span>Professor Substituto<br><span>Superior</span></span>
+</div><div class="ce"><span>18/11/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/ifsul-rs-abre-selecao-para-professores-substitutos-em-bage" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/ifsul-rs-abre-selecao-para-professores-substitutos-em-bage" title="IFSul - RS abre seleção para professores substitutos em Bagé" rel="bookmark" style="display:block;">IFSul - Instituto Federal de Educação, Ciência e Tecnologia Sul-rio-grandense</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/6360c4b5557558aeb5f47ad7fe6bdc36.png" class="lazyload" title="IFSul - RS abre seleção para professores substitutos em Bagé"></div>
+<div class="cc">RS</div>
+<div class="cd">2 vagas até R$ 8.340,33<br><span>Professor substituto<br><span>Superior</span></span>
+</div><div class="ce"><span>13/11/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-de-antonio-prado-rs-abre-concurso-publico-com-salarios-de-ate-10352" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-antonio-prado-rs-abre-concurso-publico-com-salarios-de-ate-10352" title="Prefeitura de Antônio Prado - RS abre concurso público com salários de até R$ 10.352,30" rel="bookmark" style="display:block;">Prefeitura de Antônio Prado</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/864c3a96bab7743f5e933bf595d10341.png" class="lazyload" title="Prefeitura de Antônio Prado - RS abre concurso público com salários de até R$ 10.352,30"></div>
+<div class="cc">RS</div>
+<div class="cd">21 vagas até R$ 10.352,30<br><span>Vários Cargos<br><span>Fundamental / Médio / Superior</span></span>
+</div><div class="ce"><span>09/12/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-de-arvorezinha-rs-retoma-concurso-publico-para-fiscal-ambiental-e-fiscal-sanitario" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-arvorezinha-rs-retoma-concurso-publico-para-fiscal-ambiental-e-fiscal-sanitario" title="Prefeitura de Arvorezinha - RS retoma concurso público para Fiscal Ambiental e Fiscal Sanitário" rel="bookmark" style="display:block;">Prefeitura de Arvorezinha</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/75e4f0722528e48797427adca68a1091.png" class="lazyload" title="Prefeitura de Arvorezinha - RS retoma concurso público para Fiscal Ambiental e Fiscal Sanitário"></div>
+<div class="cc">RS</div>
+<div class="cd">Vagas não informadas<br><span>Fiscal Ambiental, Fiscal Sanitário<br><span>Superior</span></span>
+</div><div class="ce"><span>Reaberto até<br>13/11/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-de-canoas-rs-abre-concurso-publico-para-a-area-da-educacao" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-canoas-rs-abre-concurso-publico-para-a-area-da-educacao" title="Prefeitura de Canoas - RS abre concurso público para a área da educação" rel="bookmark" style="display:block;">Prefeitura de Canoas</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/c1a5fa5841847522462796e9c8d8ce50.png" class="lazyload" title="Prefeitura de Canoas - RS abre concurso público para a área da educação"></div>
+<div class="cc">RS</div>
+<div class="cd">76 vagas até R$ 3.206,27<br><span>Professor de Educação Básica, Técnico de Educação Básica<br><span>Médio / Superior</span></span>
+</div><div class="ce"><span>17/11/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-de-caxias-do-sul-rs-divulga-editais-de-concurso-publico" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-caxias-do-sul-rs-divulga-editais-de-concurso-publico" title="Prefeitura de Caxias do Sul - RS divulga editais de concurso público" rel="bookmark" style="display:block;">Prefeitura de Caxias do Sul</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/1b8337ffe88615c2bb0b4e0baa44a357.png" class="lazyload" title="Prefeitura de Caxias do Sul - RS divulga editais de concurso público"></div>
+<div class="cc">RS</div>
+<div class="cd">24 vagas até R$ 19.787,77<br><span>Vários Cargos<br><span>Médio / Técnico / Superior</span></span>
+</div><div class="ce"><span>29/11/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-de-fontoura-xavier-rs-anuncia-editais-de-concurso-publico-e-processo-seletivo" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-fontoura-xavier-rs-anuncia-editais-de-concurso-publico-e-processo-seletivo" title="Prefeitura de Fontoura Xavier - RS anuncia editais de concurso público e processo seletivo" rel="bookmark" style="display:block;">Prefeitura de Fontoura Xavier</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/2ca1b05855349b21bad8ec225b1d6715.png" class="lazyload" title="Prefeitura de Fontoura Xavier - RS anuncia editais de concurso público e processo seletivo"></div>
+<div class="cc">RS</div>
+<div class="cd">3 vagas até R$ 3.242,00<br><span>Agente Administrativo Auxiliar, Agente Comunitário de Saúde<br><span>Fundamental / Médio</span></span>
+</div><div class="ce"><span>03/12/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-de-gramado-rs-abre-processo-seletivo-para-o-cargo-de-biologo-i" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-gramado-rs-abre-processo-seletivo-para-o-cargo-de-biologo-i" title="Prefeitura de Gramado - RS abre processo seletivo para o cargo de Biólogo I" rel="bookmark" style="display:block;">Prefeitura de Gramado</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/7ccae6820e69b9e4a0334d30de347e04.png" class="lazyload" title="Prefeitura de Gramado - RS abre processo seletivo para o cargo de Biólogo I"></div>
+<div class="cc">RS</div>
+<div class="cd">2 vagas até R$ 11.376,31<br><span>Biólogo I<br><span>Superior</span></span>
+</div><div class="ce"><span>13/11/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-de-guapore-rs-abre-concurso-publico-para-formacao-de-cadastro-de-reserva" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-guapore-rs-abre-concurso-publico-para-formacao-de-cadastro-de-reserva" title="Prefeitura de Guaporé - RS abre concurso público para formação de cadastro de reserva" rel="bookmark" style="display:block;">Prefeitura de Guaporé</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/13cbeb2e914c116ba3ea233f0b91a4c3.png" class="lazyload" title="Prefeitura de Guaporé - RS abre concurso público para formação de cadastro de reserva"></div>
+<div class="cc">RS</div>
+<div class="cd">Cadastro reserva até R$ 3.404,76<br><span>Vários Cargos<br><span>Fundamental / Médio</span></span>
+</div><div class="ce"><span>19/11/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-de-ijui-rs-abre-concurso-publico-com-salarios-de-ate-21312" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-ijui-rs-abre-concurso-publico-com-salarios-de-ate-21312" title="Prefeitura de Ijuí - RS abre concurso público com salários de até R$ 21.312,22" rel="bookmark" style="display:block;">Prefeitura de Ijuí</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/36988704f932b88f2ecd0b64fec5a829.png" class="lazyload" title="Prefeitura de Ijuí - RS abre concurso público com salários de até R$ 21.312,22"></div>
+<div class="cc">RS</div>
+<div class="cd">157 vagas até R$ 21.312,22<br><span>Vários Cargos<br><span>Fundamental / Médio / Técnico / Superior</span></span>
+</div><div class="ce"><span>19/11/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-de-ipe-rs-abre-concurso-publico-com-salarios-de-ate-20745" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-ipe-rs-abre-concurso-publico-com-salarios-de-ate-20745" title="Prefeitura de Ipê - RS abre concurso público com salários de até R$ 20.745,08" rel="bookmark" style="display:block;">Prefeitura de Ipê</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/f6354f8812306e2135ee07759eec8dd9.png" class="lazyload" title="Prefeitura de Ipê - RS abre concurso público com salários de até R$ 20.745,08"></div>
+<div class="cc">RS</div>
+<div class="cd">28 vagas até R$ 20.745,08<br><span>Vários Cargos<br><span>Fundamental / Médio / Técnico / Superior</span></span>
+</div><div class="ce"><span>23/11/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-de-itapuca-rs-retifica-concurso-publico-com-salarios-de-ate-9495" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-itapuca-rs-retifica-concurso-publico-com-salarios-de-ate-9495" title="Prefeitura de Itapuca - RS retifica concurso público com salários de até R$ 9.495,82" rel="bookmark" style="display:block;">Prefeitura de Itapuca</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/8c6051f19fc34862c366c31b1d6655d1.png" class="lazyload" title="Prefeitura de Itapuca - RS retifica concurso público com salários de até R$ 9.495,82"></div>
+<div class="cc">RS</div>
+<div class="cd">51 vagas até R$ 9.495,82<br><span>Vários Cargos<br><span>Médio / Técnico / Superior</span></span>
+</div><div class="ce"><span>Prorrogado até<br>12/11/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-de-montenegro-rs-abre-concurso-publico-com-salarios-de-ate-9848" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-montenegro-rs-abre-concurso-publico-com-salarios-de-ate-9848" title="Prefeitura de Montenegro - RS abre concurso público com salários de até R$ 9.848,34" rel="bookmark" style="display:block;">Prefeitura de Montenegro</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/de25d5a3c0f726e9d010a25d81fac22a.png" class="lazyload" title="Prefeitura de Montenegro - RS abre concurso público com salários de até R$ 9.848,34"></div>
+<div class="cc">RS</div>
+<div class="cd">84 vagas até R$ 9.848,34<br><span>Vários Cargos<br><span>Fundamental / Médio / Técnico / Superior</span></span>
+</div><div class="ce"><span>13/11/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-de-mostardas-rs-abre-processo-seletivo-para-diversos-cargos" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-mostardas-rs-abre-processo-seletivo-para-diversos-cargos" title="Prefeitura de Mostardas - RS abre processo seletivo para diversos cargos" rel="bookmark" style="display:block;">Prefeitura de Mostardas</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/575551e81181747e4113cc76ad332d92.png" class="lazyload" title="Prefeitura de Mostardas - RS abre processo seletivo para diversos cargos"></div>
+<div class="cc">RS</div>
+<div class="cd">Cadastro de reserva até R$ 7.034,16<br><span>Vários Cargos<br><span>Fundamental / Médio / Técnico / Superior</span></span>
+</div><div class="ce"><span>11/11/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-de-nova-padua-rs-abre-concurso-para-cadastro-de-reserva-em-diversas-areas" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-nova-padua-rs-abre-concurso-para-cadastro-de-reserva-em-diversas-areas" title="Prefeitura de Nova Pádua - RS abre concurso para cadastro de reserva em diversas áreas" rel="bookmark" style="display:block;">Prefeitura de Nova Pádua</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/c2e071ca4c5b7abef93a4f5c820432e1.png" class="lazyload" title="Prefeitura de Nova Pádua - RS abre concurso para cadastro de reserva em diversas áreas"></div>
+<div class="cc">RS</div>
+<div class="cd">Cadastro de Reserva até R$ 10.809,66<br><span>Vários Cargos<br><span>Fundamental / Médio / Superior</span></span>
+</div><div class="ce"><span>19/11/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-de-novo-cabrais-rs-abre-concurso-publico-com-salarios-de-ate-19089" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-novo-cabrais-rs-abre-concurso-publico-com-salarios-de-ate-19089" title="Prefeitura de Novo Cabrais - RS abre concurso público com salários de até R$ 19.089,94" rel="bookmark" style="display:block;">Prefeitura de Novo Cabrais</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/9f8b4c91275b49ae5d72969de31ba7fd.png" class="lazyload" title="Prefeitura de Novo Cabrais - RS abre concurso público com salários de até R$ 19.089,94"></div>
+<div class="cc">RS</div>
+<div class="cd">9 vagas até R$ 19.089,94<br><span>Vários Cargos<br><span>Fundamental / Médio / Técnico / Superior</span></span>
+</div><div class="ce"><span>23/11/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-de-novo-xingu-rs-abre-concurso-publico-com-salarios-de-ate-8797" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-novo-xingu-rs-abre-concurso-publico-com-salarios-de-ate-8797" title="Prefeitura de Novo Xingu - RS abre concurso público com salários de até R$ 8.797,52" rel="bookmark" style="display:block;">Prefeitura de Novo Xingu</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/d7a1f13706ba03b2bae7cc33fd31947e.png" class="lazyload" title="Prefeitura de Novo Xingu - RS abre concurso público com salários de até R$ 8.797,52"></div>
+<div class="cc">RS</div>
+<div class="cd">12 vagas até R$ 8.797,52<br><span>Vários Cargos<br><span>Fundamental / Médio / Técnico / Superior</span></span>
+</div><div class="ce"><span>30/11/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-de-passo-fundo-rs-abre-processo-seletivo-para-bibliotecario" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-passo-fundo-rs-abre-processo-seletivo-para-bibliotecario" title="Prefeitura de Passo Fundo - RS abre processo seletivo para Bibliotecário" rel="bookmark" style="display:block;">Prefeitura de Passo Fundo</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/1245f2ce3baab0985cf0fe2fa1b3379f.png" class="lazyload" title="Prefeitura de Passo Fundo - RS abre processo seletivo para Bibliotecário"></div>
+<div class="cc">RS</div>
+<div class="cd">1 vaga até R$ 6.050,19<br><span>Bibliotecário<br><span>Superior</span></span>
+</div><div class="ce"><span>19/11/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-de-pelotas-rs-abre-processos-seletivos-para-medicos" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-pelotas-rs-abre-processos-seletivos-para-medicos" title="Prefeitura de Pelotas - RS abre processos seletivos para médicos" rel="bookmark" style="display:block;">Prefeitura de Pelotas</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/a2ea89ca6e18c69f9b2727699a86c51b.png" class="lazyload" title="Prefeitura de Pelotas - RS abre processos seletivos para médicos"></div>
+<div class="cc">RS</div>
+<div class="cd">2 vagas até R$ 80,00 por hora<br><span>Médico<br><span>Superior</span></span>
+</div><div class="ce"><span>13/11/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-de-piratini-rs-abre-concurso-publico-com-salarios-de-ate-7462" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-piratini-rs-abre-concurso-publico-com-salarios-de-ate-7462" title="Prefeitura de Piratini - RS abre concurso público com salários de até R$ 7.462,95" rel="bookmark" style="display:block;">Prefeitura de Piratini</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/f8de46189969ef133c8ee977ee7140e2.png" class="lazyload" title="Prefeitura de Piratini - RS abre concurso público com salários de até R$ 7.462,95"></div>
+<div class="cc">RS</div>
+<div class="cd">115 vagas até R$ 7.462,95<br><span>Vários Cargos<br><span>Fundamental / Médio / Técnico / Superior</span></span>
+</div><div class="ce"><span>25/11/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="ea" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-de-porto-alegre-rs-publica-concurso-publico-com-salarios-de-ate-9135" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-porto-alegre-rs-publica-concurso-publico-com-salarios-de-ate-9135" title="Prefeitura de Porto Alegre - RS publica concurso público com salários de até R$ 9.135,44" rel="bookmark" style="display:block;">Prefeitura de Porto Alegre</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/104f63a60127f6c96708c6667ade9cc5.png" class="lazyload" title="Prefeitura de Porto Alegre - RS publica concurso público com salários de até R$ 9.135,44"></div>
+<div class="cc">RS</div>
+<div class="cd">19 vagas até R$ 9.135,44<br><span>Vários Cargos<br><span>Médio / Técnico / Superior</span></span>
+</div><div class="ce"><span>05/11/2026</span></div>
+<div class="clear"></div>
+</div><span class="l_ap2"><a href="https://www.pciconcursos.com.br/apostilas/prefeitura-de-porto-alegre-rs" rel="bookmark"><i class="fa-regular fa-book"></i> apostila específica</a></span></div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-de-santo-antonio-da-patrulha-rs-divulga-processo-seletivo-para-instrutores-educacionais" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-santo-antonio-da-patrulha-rs-divulga-processo-seletivo-para-instrutores-educacionais" title="Prefeitura de Santo Antônio da Patrulha - RS divulga processo seletivo para instrutores educacionais" rel="bookmark" style="display:block;">Prefeitura de Santo Antônio da Patrulha</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/63537bb34f7d2771224b47f4d02ece43.png" class="lazyload" title="Prefeitura de Santo Antônio da Patrulha - RS divulga processo seletivo para instrutores educacionais"></div>
+<div class="cc">RS</div>
+<div class="cd">Cadastro de reserva até R$ 2.367,20<br><span>Vários Cargos<br><span>Médio / Superior</span></span>
+</div><div class="ce"><span>13/11/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-de-sao-jose-do-hortencio-rs-abre-processo-seletivo-para-tecnico-em-enfermagem" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-sao-jose-do-hortencio-rs-abre-processo-seletivo-para-tecnico-em-enfermagem" title="Prefeitura de São José do Hortêncio - RS abre processo seletivo para Técnico em Enfermagem" rel="bookmark" style="display:block;">Prefeitura de São José do Hortêncio</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/d9cb24c672feecc54345e482689d0d9b.png" class="lazyload" title="Prefeitura de São José do Hortêncio - RS abre processo seletivo para Técnico em Enfermagem"></div>
+<div class="cc">RS</div>
+<div class="cd">Cadastro de Reserva<br><span>Técnico em Enfermagem<br><span>Médio / Técnico</span></span>
+</div><div class="ce"><span>12/11/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-de-sao-jose-do-inhacora-rs-abre-concurso-publico-com-salarios-de-ate-9885" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-sao-jose-do-inhacora-rs-abre-concurso-publico-com-salarios-de-ate-9885" title="Prefeitura de São José do Inhacorá - RS abre concurso público com salários de até R$ 9.885,71" rel="bookmark" style="display:block;">Prefeitura de São José do Inhacorá</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/1138419da04b9ca79ce005215f75b842.png" class="lazyload" title="Prefeitura de São José do Inhacorá - RS abre concurso público com salários de até R$ 9.885,71"></div>
+<div class="cc">RS</div>
+<div class="cd">22 vagas até R$ 9.885,71<br><span>Vários Cargos<br><span>Fundamental / Médio / Superior</span></span>
+</div><div class="ce"><span>23/11/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-de-sao-jose-do-inhacora-rs-abre-selecao-para-agentes-de-saude-e-de-endemias" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-sao-jose-do-inhacora-rs-abre-selecao-para-agentes-de-saude-e-de-endemias" title="Prefeitura de São José do Inhacorá - RS abre seleção para Agentes de Saúde e de Endemias" rel="bookmark" style="display:block;">Prefeitura de São José do Inhacorá</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/1138419da04b9ca79ce005215f75b842.png" class="lazyload" title="Prefeitura de São José do Inhacorá - RS abre seleção para Agentes de Saúde e de Endemias"></div>
+<div class="cc">RS</div>
+<div class="cd">Cadastro de reserva até R$ 3.265,28<br><span>Agente Comunitário de Saúde, Agente de Combate às Endemias<br><span>Ensino Médio</span></span>
+</div><div class="ce"><span>23/11/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-de-sao-marcos-rs-abre-concurso-publico-para-professores" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-sao-marcos-rs-abre-concurso-publico-para-professores" title="Prefeitura de São Marcos - RS abre concurso público para professores" rel="bookmark" style="display:block;">Prefeitura de São Marcos</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/a2fc405c13336f24561325b4a7c7e82b.png" class="lazyload" title="Prefeitura de São Marcos - RS abre concurso público para professores"></div>
+<div class="cc">RS</div>
+<div class="cd">14 vagas até R$ 2.693,65<br><span>Professor de Arte, Professor de Ciências, Professor de Educação Física<br><span>Superior</span></span>
+</div><div class="ce"><span>11/11/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-de-sao-martinho-rs-abre-selecao-para-monitor-de-escola" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-sao-martinho-rs-abre-selecao-para-monitor-de-escola" title="Prefeitura de São Martinho - RS abre seleção para Monitor de Escola" rel="bookmark" style="display:block;">Prefeitura de São Martinho</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/f9b53eba73009849698bd08541c030f4.png" class="lazyload" title="Prefeitura de São Martinho - RS abre seleção para Monitor de Escola"></div>
+<div class="cc">RS</div>
+<div class="cd">Vagas até R$ 1.635,75<br><span>Monitor de Escola<br><span>Ensino Médio</span></span>
+</div><div class="ce"><span>13/11/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-de-sao-pedro-do-sul-rs-abre-selecao-para-visitadores-dos-programas-crianca-feliz-e-primeira-infancia-melhor" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-sao-pedro-do-sul-rs-abre-selecao-para-visitadores-dos-programas-crianca-feliz-e-primeira-infancia-melhor" title="Prefeitura de São Pedro do Sul - RS abre seleção para visitadores dos programas Criança Feliz e Primeira Infância Melhor" rel="bookmark" style="display:block;">Prefeitura de São Pedro do Sul</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/1ff634a7e20efdd7bfe6d9da11a335b4.png" class="lazyload" title="Prefeitura de São Pedro do Sul - RS abre seleção para visitadores dos programas Criança Feliz e Primeira Infância Melhor"></div>
+<div class="cc">RS</div>
+<div class="cd">6 vagas até R$ 1.621,00<br><span>Visitador dos programas Criança Feliz e Primeira Infância Melhor<br><span>Ensino Médio</span></span>
+</div><div class="ce"><span>16/11/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/municipio-de-teutonia-rs-abre-concurso-publico-com-salarios-de-ate-13844" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/municipio-de-teutonia-rs-abre-concurso-publico-com-salarios-de-ate-13844" title="Município de Teutônia - RS abre concurso público com salários de até R$ 13.844,56" rel="bookmark" style="display:block;">Prefeitura de Teutônia</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/d8aeb83cd5316a210d40c0743fcae94f.png" class="lazyload" title="Município de Teutônia - RS abre concurso público com salários de até R$ 13.844,56"></div>
+<div class="cc">RS</div>
+<div class="cd">12 vagas até R$ 13.844,56<br><span>Vários Cargos<br><span>Fundamental / Médio / Técnico / Superior</span></span>
+</div><div class="ce"><span>18/11/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-de-teutonia-rs-abre-processo-seletivo-com-tres-vagas" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-teutonia-rs-abre-processo-seletivo-com-tres-vagas" title="Prefeitura de Teutônia - RS abre processo seletivo com três vagas" rel="bookmark" style="display:block;">Prefeitura de Teutônia</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/d8aeb83cd5316a210d40c0743fcae94f.png" class="lazyload" title="Prefeitura de Teutônia - RS abre processo seletivo com três vagas"></div>
+<div class="cc">RS</div>
+<div class="cd">3 vagas até R$ 3.917,88<br><span>Agente de Combate às Endemias, Monitor do PIM, Visitador do PIM<br><span>Médio / Superior</span></span>
+</div><div class="ce"><span>18/11/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-de-tio-hugo-rs-abre-concurso-com-vagas-imediatas-e-cadastro-de-reserva" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-tio-hugo-rs-abre-concurso-com-vagas-imediatas-e-cadastro-de-reserva" title="Prefeitura de Tio Hugo - RS abre concurso com vagas imediatas e cadastro de reserva" rel="bookmark" style="display:block;">Prefeitura de Tio Hugo</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/80ee83ed4ed87355b4822f4a145236b0.png" class="lazyload" title="Prefeitura de Tio Hugo - RS abre concurso com vagas imediatas e cadastro de reserva"></div>
+<div class="cc">RS</div>
+<div class="cd">66 vagas até R$ 11.943,11<br><span>Vários Cargos<br><span>Fundamental / Médio / Técnico / Superior</span></span>
+</div><div class="ce"><span>16/11/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-de-tres-coroas-rs-abre-selecao-para-tecnico-de-enfermagem" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-tres-coroas-rs-abre-selecao-para-tecnico-de-enfermagem" title="Prefeitura de Três Coroas - RS abre seleção para Técnico de Enfermagem" rel="bookmark" style="display:block;">Prefeitura de Três Coroas</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/a12fdabf64a57e45ca0d25abc0e1d1e0.png" class="lazyload" title="Prefeitura de Três Coroas - RS abre seleção para Técnico de Enfermagem"></div>
+<div class="cc">RS</div>
+<div class="cd">Cadastro de reserva até R$ 3.909,29<br><span>Técnico de Enfermagem<br><span>Ensino Técnico</span></span>
+</div><div class="ce"><span>12/11/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-de-trindade-do-sul-rs-abre-processo-seletivo-para-medicos" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-trindade-do-sul-rs-abre-processo-seletivo-para-medicos" title="Prefeitura de Trindade do Sul - RS abre processo seletivo para médicos" rel="bookmark" style="display:block;">Prefeitura de Trindade do Sul</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/37557c0cdb830f1ffc3431e9c66a5c3a.png" class="lazyload" title="Prefeitura de Trindade do Sul - RS abre processo seletivo para médicos"></div>
+<div class="cc">RS</div>
+<div class="cd">3 vagas até R$ 16.500,00<br><span>Médico<br><span>Superior</span></span>
+</div><div class="ce"><span>13/11/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/previjui-rs-anuncia-concurso-publico-com-salarios-de-ate-8983" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/previjui-rs-anuncia-concurso-publico-com-salarios-de-ate-8983" title="PREVIJUÍ - RS anuncia concurso público com salários de até R$ 8.983,80" rel="bookmark" style="display:block;">PREVIJUÍ - Instituto de Previdência dos Servidores Públicos do Município de Ijuí</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/36988704f932b88f2ecd0b64fec5a829.png" class="lazyload" title="PREVIJUÍ - RS anuncia concurso público com salários de até R$ 8.983,80"></div>
+<div class="cc">RS</div>
+<div class="cd">1 vaga até R$ 8.983,80<br><span>Contador, Agente Administrativo, Assessor Administrativo<br><span>Médio / Superior</span></span>
+</div><div class="ce"><span>19/11/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/ufcspa-rs-abre-concurso-publico-com-vagas-para-professores-do-magisterio-superior" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/ufcspa-rs-abre-concurso-publico-com-vagas-para-professores-do-magisterio-superior" title="UFCSPA - RS abre concurso público com vagas para professores do magistério superior" rel="bookmark" style="display:block;">UFCSPA - Fundação Universidade Federal de Ciências da Saúde de Porto Alegre</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/e86075432d1bcb32f616e45fa60b9d1b.png" class="lazyload" title="UFCSPA - RS abre concurso público com vagas para professores do magistério superior"></div>
+<div class="cc">RS</div>
+<div class="cd">10 vagas até R$ 13.753,96<br><span>Professor<br><span>Superior</span></span>
+</div><div class="ce"><span>17/11/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/ufsm-rs-abre-concurso-para-professores-do-magisterio-superior" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/ufsm-rs-abre-concurso-para-professores-do-magisterio-superior" title="UFSM - RS abre concurso para professores do magistério superior" rel="bookmark" style="display:block;">UFSM - Universidade Federal de Santa Maria</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/9f95f9d79cfba30488cee31106b06b4d.png" class="lazyload" title="UFSM - RS abre concurso para professores do magistério superior"></div>
+<div class="cc">RS</div>
+<div class="cd">6 vagas até R$ 13.753,98<br><span>Professor assistente<br><span>Superior</span></span>
+</div><div class="ce"><span>02/12/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div style="padding:10px; margin:0 auto;"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-2622407619291980" data-ad-slot="4406933812" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
+<div id="SC" class="ua"><div class="uf">SANTA CATARINA</div><div class="uc">Inscrição até:</div><div class="ud"></div></div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/camara-de-pomerode-sc-abre-concurso-publico-para-assistente-legislativo-e-analista-administrativo" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/camara-de-pomerode-sc-abre-concurso-publico-para-assistente-legislativo-e-analista-administrativo" title="Câmara de Pomerode - SC abre concurso público para Assistente Legislativo e Analista Administrativo" rel="bookmark" style="display:block;">Câmara de Pomerode</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/80e9ef87b7108436bf9958613b1a5518.png" class="lazyload" title="Câmara de Pomerode - SC abre concurso público para Assistente Legislativo e Analista Administrativo"></div>
+<div class="cc">SC</div>
+<div class="cd">2 vagas até R$ 7.491,77<br><span>Assistente Legislativo, Analista Administrativo<br><span>Médio / Superior</span></span>
+</div><div class="ce"><span>24/11/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/camara-de-sao-francisco-do-sul-sc-retifica-edital-de-concurso-publico" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/camara-de-sao-francisco-do-sul-sc-retifica-edital-de-concurso-publico" title="Câmara de São Francisco do Sul - SC retifica edital de concurso público" rel="bookmark" style="display:block;">Câmara de São Francisco do Sul</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/dfcf1f0904806be7b35e2852c91a34f2.png" class="lazyload" title="Câmara de São Francisco do Sul - SC retifica edital de concurso público"></div>
+<div class="cc">SC</div>
+<div class="cd">17 vagas até R$ 10.924,72<br><span>Vários Cargos<br><span>Fundamental / Médio / Superior</span></span>
+</div><div class="ce"><span>07/12/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/camara-de-erval-velho-sc-abre-concurso-publico-com-salarios-de-ate-6497" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/camara-de-erval-velho-sc-abre-concurso-publico-com-salarios-de-ate-6497" title="Câmara de Erval Velho - SC abre concurso público com salários de até R$ 6.497,10" rel="bookmark" style="display:block;">Câmara de Vereadores de Erval Velho</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/98266ad095d144a964c6e9189a6c86f5.png" class="lazyload" title="Câmara de Erval Velho - SC abre concurso público com salários de até R$ 6.497,10"></div>
+<div class="cc">SC</div>
+<div class="cd">3 vagas até R$ 6.497,10<br><span>Agente de Asseio e Conservação, Oficial Legislativo, Contador<br><span>Fundamental / Médio / Superior</span></span>
+</div><div class="ce"><span>20/11/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/camara-de-ituporanga-sc-abre-processo-seletivo-para-procurador-legislativo" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/camara-de-ituporanga-sc-abre-processo-seletivo-para-procurador-legislativo" title="Câmara de Ituporanga - SC abre processo seletivo para Procurador Legislativo" rel="bookmark" style="display:block;">Câmara de Vereadores de Ituporanga</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/d5154d3409e5b9e50349f2c87f18ff32.png" class="lazyload" title="Câmara de Ituporanga - SC abre processo seletivo para Procurador Legislativo"></div>
+<div class="cc">SC</div>
+<div class="cd">1 vaga até R$ 11.580,97<br><span>Procurador Legislativo<br><span>Superior</span></span>
+</div><div class="ce"><span>11/11/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/camara-de-matos-costa-sc-abre-concurso-publico-com-salarios-de-ate-4209" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/camara-de-matos-costa-sc-abre-concurso-publico-com-salarios-de-ate-4209" title="Câmara de Matos Costa - SC abre concurso público com salários de até R$ 4.209,63" rel="bookmark" style="display:block;">Câmara de Vereadores de Matos Costa</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/2471eebf9d809a09a19015c95bbcf007.png" class="lazyload" title="Câmara de Matos Costa - SC abre concurso público com salários de até R$ 4.209,63"></div>
+<div class="cc">SC</div>
+<div class="cd">3 vagas até R$ 4.209,63<br><span>Auxiliar de Serviços Gerais, Auxiliar Administrativo, Contador<br><span>Fundamental / Médio / Superior</span></span>
+</div><div class="ce"><span>26/11/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/camara-de-santa-terezinha-do-progresso-sc-abre-concurso-publico-com-salarios-de-ate-4566" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/camara-de-santa-terezinha-do-progresso-sc-abre-concurso-publico-com-salarios-de-ate-4566" title="Câmara de Santa Terezinha do Progresso - SC abre concurso público com salários de até R$ 4.566,00" rel="bookmark" style="display:block;">Câmara de Vereadores de Santa Terezinha do Progresso</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/40416962d505455ea567bc2a9d3ef187.png" class="lazyload" title="Câmara de Santa Terezinha do Progresso - SC abre concurso público com salários de até R$ 4.566,00"></div>
+<div class="cc">SC</div>
+<div class="cd">4 vagas até R$ 4.566,00<br><span>Vários Cargos<br><span>Fundamental / Superior</span></span>
+</div><div class="ce"><span>30/11/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/cau-sc-abre-concurso-publico-para-cadastro-de-reserva-em-florianopolis" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/cau-sc-abre-concurso-publico-para-cadastro-de-reserva-em-florianopolis" title="CAU - SC abre concurso público para cadastro de reserva em Florianópolis" rel="bookmark" style="display:block;">CAU - Conselho de Arquitetura e Urbanismo de Santa Catarina</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/b936570163fadf53d82d580ea1a939ec.png" class="lazyload" title="CAU - SC abre concurso público para cadastro de reserva em Florianópolis"></div>
+<div class="cc">SC</div>
+<div class="cd">Vagas até R$ 12.383,88<br><span>Vários Cargos<br><span>Médio / Superior</span></span>
+</div><div class="ce"><span>09/12/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/fahece-sc-prorroga-inscricoes-de-processo-seletivo-para-o-cargo-de-terapeuta-ocupacional-i-em-florianopolis" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/fahece-sc-prorroga-inscricoes-de-processo-seletivo-para-o-cargo-de-terapeuta-ocupacional-i-em-florianopolis" title="FAHECE - SC prorroga inscrições de processo seletivo para o cargo de Terapeuta Ocupacional I em Florianópolis" rel="bookmark" style="display:block;">FAHECE</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/1eadf081f48716c633c602d0544360fe.png" class="lazyload" title="FAHECE - SC prorroga inscrições de processo seletivo para o cargo de Terapeuta Ocupacional I em Florianópolis"></div>
+<div class="cc">SC</div>
+<div class="cd">1 vaga até R$ 4.546,46<br><span>Terapeuta Ocupacional I<br><span>Superior</span></span>
+</div><div class="ce"><span>Prorrogado até<br>22/11/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/furb-sc-abre-processo-seletivo-com-salarios-de-ate-5906" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/furb-sc-abre-processo-seletivo-com-salarios-de-ate-5906" title="FURB - SC abre processo seletivo com salários de até R$ 5.906,88" rel="bookmark" style="display:block;">FURB - Fundação Universidade Regional de Blumenau</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/7336efa011f4ba2f9c3dda01d9363d38.png" class="lazyload" title="FURB - SC abre processo seletivo com salários de até R$ 5.906,88"></div>
+<div class="cc">SC</div>
+<div class="cd">Cadastro de reserva até R$ 5.906,88<br><span>Vários Cargos<br><span>Médio / Técnico / Superior</span></span>
+</div><div class="ce"><span>14/11 a<br>02/12/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/fahece-sc-prorroga-inscricoes-de-processo-seletivo-para-medico-no-hemosc-de-joinville" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/fahece-sc-prorroga-inscricoes-de-processo-seletivo-para-medico-no-hemosc-de-joinville" title="FAHECE - SC prorroga inscrições de processo seletivo para Médico no HEMOSC de Joinville" rel="bookmark" style="display:block;">HEMOSC</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/1eadf081f48716c633c602d0544360fe.png" class="lazyload" title="FAHECE - SC prorroga inscrições de processo seletivo para Médico no HEMOSC de Joinville"></div>
+<div class="cc">SC</div>
+<div class="cd">1 vaga até R$ 10.153,19<br><span>Médico II<br><span>Superior</span></span>
+</div><div class="ce"><span>Prorrogado até<br>16/11/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/fahece-sc-prorroga-inscricoes-de-processo-seletivo-para-tecnico-de-enfermagem-pcd-no-hemosc-de-joinville" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/fahece-sc-prorroga-inscricoes-de-processo-seletivo-para-tecnico-de-enfermagem-pcd-no-hemosc-de-joinville" title="FAHECE - SC prorroga inscrições de processo seletivo para técnico de enfermagem PcD no HEMOSC de Joinville" rel="bookmark" style="display:block;">HEMOSC - Centro de Hematologia e Hemoterapia de Santa Catarina</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/1eadf081f48716c633c602d0544360fe.png" class="lazyload" title="FAHECE - SC prorroga inscrições de processo seletivo para técnico de enfermagem PcD no HEMOSC de Joinville"></div>
+<div class="cc">SC</div>
+<div class="cd">Vagas até R$ 2.507,23<br><span>Técnico de Enfermagem I<br><span>Ensino Técnico</span></span>
+</div><div class="ce"><span>Prorrogado até<br>16/11/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/ifc-sc-abre-vaga-para-professor-substituto-de-letras-em-blumenau" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/ifc-sc-abre-vaga-para-professor-substituto-de-letras-em-blumenau" title="IFC - SC abre vaga para professor substituto de Letras em Blumenau" rel="bookmark" style="display:block;">IFC - Instituto Federal Catarinense</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/6360c4b5557558aeb5f47ad7fe6bdc36.png" class="lazyload" title="IFC - SC abre vaga para professor substituto de Letras em Blumenau"></div>
+<div class="cc">SC</div>
+<div class="cd">1 vaga até R$ 8.340,33<br><span>Professor substituto<br><span>Superior</span></span>
+</div><div class="ce"><span>16 a<br>25/11/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/ifc-sc-abre-processo-seletivo-para-professor-na-area-de-eletrica-em-blumenau" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/ifc-sc-abre-processo-seletivo-para-professor-na-area-de-eletrica-em-blumenau" title="IFC - SC abre processo seletivo para professor na área de Elétrica em Blumenau" rel="bookmark" style="display:block;">IFC - Instituto Federal de Educação, Ciência e Tecnologia Catarinense</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/6360c4b5557558aeb5f47ad7fe6bdc36.png" class="lazyload" title="IFC - SC abre processo seletivo para professor na área de Elétrica em Blumenau"></div>
+<div class="cc">SC</div>
+<div class="cd">2 vagas até R$ 8.340,33<br><span>Professor Substituto<br><span>Superior</span></span>
+</div><div class="ce"><span>22/11/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/ima-sc-abre-concurso-publico-com-salarios-de-ate-12300" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/ima-sc-abre-concurso-publico-com-salarios-de-ate-12300" title="IMA - SC abre concurso público com salários de até R$ 12.300,00" rel="bookmark" style="display:block;">IMA - Instituto do Meio Ambiente do Estado de Santa Catarina</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/6a48d028fd977a5b6e092cd848db17fc.png" class="lazyload" title="IMA - SC abre concurso público com salários de até R$ 12.300,00"></div>
+<div class="cc">SC</div>
+<div class="cd">18 vagas até R$ 12.300,00<br><span>Vários Cargos<br><span>Técnico / Superior</span></span>
+</div><div class="ce"><span>13/11 a<br>14/12/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/iprearroio-sc-abre-concurso-publico-para-o-cargo-de-agente-previdenciario" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/iprearroio-sc-abre-concurso-publico-para-o-cargo-de-agente-previdenciario" title="IPREARROIO - SC abre concurso público para o cargo de Agente Previdenciário" rel="bookmark" style="display:block;">IPREARROIO - Instituto de Previdência Social dos Servidores Públicos do Município de Arroio Trinta</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/0b51ea5193e3f1b66203aecdf2d8f701.png" class="lazyload" title="IPREARROIO - SC abre concurso público para o cargo de Agente Previdenciário"></div>
+<div class="cc">SC</div>
+<div class="cd">1 vaga + CR até R$ 5.025,59<br><span>Agente Previdenciário<br><span>Superior</span></span>
+</div><div class="ce"><span>18/11/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/pmsc-retifica-concurso-para-soldados-do-quadro-de-pracas-policial-militar" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/pmsc-retifica-concurso-para-soldados-do-quadro-de-pracas-policial-militar" title="PMSC retifica concurso para Soldados do Quadro de Praças Policial Militar" rel="bookmark" style="display:block;">PMSC - Polícia Militar de Santa Catarina</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/bf56624401433deefeba225fe6a5a0af.png" class="lazyload" title="PMSC retifica concurso para Soldados do Quadro de Praças Policial Militar"></div>
+<div class="cc">SC</div>
+<div class="cd">500 vagas até R$ 8.505,00<br><span>Soldado do Quadro de Praças Policial Militar<br><span>Superior</span></span>
+</div><div class="ce"><span>16/11/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-de-agronomica-sc-abre-concurso-publico-com-salarios-de-ate-19660" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-agronomica-sc-abre-concurso-publico-com-salarios-de-ate-19660" title="Prefeitura de Agronômica - SC abre concurso público com salários de até R$ 19.660,06" rel="bookmark" style="display:block;">Prefeitura de Agronômica</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/9513ecdf084210df532e0a6b4ea75d16.png" class="lazyload" title="Prefeitura de Agronômica - SC abre concurso público com salários de até R$ 19.660,06"></div>
+<div class="cc">SC</div>
+<div class="cd">17 vagas até R$ 19.660,06<br><span>Vários Cargos<br><span>Fundamental / Médio / Técnico / Superior</span></span>
+</div><div class="ce"><span>04/12/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-de-armazem-sc-abre-processo-seletivo-para-cadastro-de-reserva" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-armazem-sc-abre-processo-seletivo-para-cadastro-de-reserva" title="Prefeitura de Armazém - SC abre processo seletivo para cadastro de reserva" rel="bookmark" style="display:block;">Prefeitura de Armazém</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/974d7d92012db13fb1682d78ebf337fd.png" class="lazyload" title="Prefeitura de Armazém - SC abre processo seletivo para cadastro de reserva"></div>
+<div class="cc">SC</div>
+<div class="cd">Cadastro de Reserva até R$ 4.674,45<br><span>Auxiliar de Serviços Gerais, Professor<br><span>Fundamental / Superior</span></span>
+</div><div class="ce"><span>28/11/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-de-atalanta-sc-abre-processo-seletivo-com-salarios-de-ate-9751" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-atalanta-sc-abre-processo-seletivo-com-salarios-de-ate-9751" title="Prefeitura de Atalanta - SC abre processo seletivo com salários de até R$ 9.751,15" rel="bookmark" style="display:block;">Prefeitura de Atalanta</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/64ca527def87c328f1e6ec90367a41e8.png" class="lazyload" title="Prefeitura de Atalanta - SC abre processo seletivo com salários de até R$ 9.751,15"></div>
+<div class="cc">SC</div>
+<div class="cd">1 vaga até R$ 9.751,15<br><span>Vários Cargos<br><span>Fundamental / Médio / Técnico / Superior</span></span>
+</div><div class="ce"><span>17/11/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-de-barra-bonita-sc-abre-processo-seletivo-com-vaga-para-farmaceutico" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-barra-bonita-sc-abre-processo-seletivo-com-vaga-para-farmaceutico" title="Prefeitura de Barra Bonita - SC abre processo seletivo com vaga para Farmacêutico" rel="bookmark" style="display:block;">Prefeitura de Barra Bonita</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/fe0b37745160ed252486e5896f32a504.png" class="lazyload" title="Prefeitura de Barra Bonita - SC abre processo seletivo com vaga para Farmacêutico"></div>
+<div class="cc">SC</div>
+<div class="cd">1 vaga até R$ 6.240,38<br><span>Farmacêutico<br><span>Superior</span></span>
+</div><div class="ce"><span>18/11/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-de-blumenau-sc-abre-concurso-publico-para-a-area-da-educacao" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-blumenau-sc-abre-concurso-publico-para-a-area-da-educacao" title="Prefeitura de Blumenau - SC abre concurso público para a área da educação" rel="bookmark" style="display:block;">Prefeitura de Blumenau</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/63af340c63b9053c3ca2f184e31f2211.png" class="lazyload" title="Prefeitura de Blumenau - SC abre concurso público para a área da educação"></div>
+<div class="cc">SC</div>
+<div class="cd">18 vagas até R$ 5.130,63<br><span>Coordenador Pedagógico, Professor de Computação, Professor I<br><span>Superior</span></span>
+</div><div class="ce"><span>09/12/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-de-bom-retiro-sc-abre-concurso-publico-com-salarios-de-ate-20138" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-bom-retiro-sc-abre-concurso-publico-com-salarios-de-ate-20138" title="Prefeitura de Bom Retiro - SC abre concurso público com salários de até R$ 20.138,46" rel="bookmark" style="display:block;">Prefeitura de Bom Retiro</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/1c12bf2e95b745023b886f7d91bea365.png" class="lazyload" title="Prefeitura de Bom Retiro - SC abre concurso público com salários de até R$ 20.138,46"></div>
+<div class="cc">SC</div>
+<div class="cd">66 vagas até R$ 20.138,46<br><span>Vários Cargos<br><span>Fundamental / Médio / Técnico / Superior</span></span>
+</div><div class="ce"><span>23/11/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-de-braco-do-trombudo-sc-abre-processo-seletivo-para-cadastro-de-reserva" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-braco-do-trombudo-sc-abre-processo-seletivo-para-cadastro-de-reserva" title="Prefeitura de Braço do Trombudo - SC abre processo seletivo para cadastro de reserva" rel="bookmark" style="display:block;">Prefeitura de Braço do Trombudo</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/031581cf32384e3b850e26ab9a11d208.png" class="lazyload" title="Prefeitura de Braço do Trombudo - SC abre processo seletivo para cadastro de reserva"></div>
+<div class="cc">SC</div>
+<div class="cd">Cadastro reserva até R$ 5.615,50<br><span>Vários Cargos<br><span>Fundamental / Médio / Superior</span></span>
+</div><div class="ce"><span>04/12/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-de-cerro-negro-sc-abre-concurso-publico-com-salarios-de-ate-7660" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-cerro-negro-sc-abre-concurso-publico-com-salarios-de-ate-7660" title="Prefeitura de Cerro Negro - SC abre concurso público com salários de até R$ 7.660,98" rel="bookmark" style="display:block;">Prefeitura de Cerro Negro</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/3931e3a5ad4b33d0a7a61e9adb5bc7d2.png" class="lazyload" title="Prefeitura de Cerro Negro - SC abre concurso público com salários de até R$ 7.660,98"></div>
+<div class="cc">SC</div>
+<div class="cd">11 vagas até R$ 7.660,98<br><span>Vários Cargos<br><span>Fundamental / Médio / Superior</span></span>
+</div><div class="ce"><span>19/11/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-de-cerro-negro-sc-abre-processo-seletivo-com-salarios-de-ate-7474" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-cerro-negro-sc-abre-processo-seletivo-com-salarios-de-ate-7474" title="Prefeitura de Cerro Negro - SC abre processo seletivo com salários de até R$ 7.474,01" rel="bookmark" style="display:block;">Prefeitura de Cerro Negro</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/3931e3a5ad4b33d0a7a61e9adb5bc7d2.png" class="lazyload" title="Prefeitura de Cerro Negro - SC abre processo seletivo com salários de até R$ 7.474,01"></div>
+<div class="cc">SC</div>
+<div class="cd">20 vagas até R$ 7.474,01<br><span>Vários Cargos<br><span>Fundamental / Médio / Técnico / Superior</span></span>
+</div><div class="ce"><span>19/11/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-de-chapeco-sc-abre-processo-seletivo-para-professores" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-chapeco-sc-abre-processo-seletivo-para-professores" title="Prefeitura de Chapecó - SC abre processo seletivo para professores" rel="bookmark" style="display:block;">Prefeitura de Chapecó</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/7b92c65a5c968dc6653c268d9dc683b6.png" class="lazyload" title="Prefeitura de Chapecó - SC abre processo seletivo para professores"></div>
+<div class="cc">SC</div>
+<div class="cd">Vagas até R$ 7.949,45<br><span>Professor de Arte, Professor de Educação Física, Professor de Educação Infantil<br><span>Médio / Superior</span></span>
+</div><div class="ce"><span>11/11/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-de-concordia-sc-abre-concurso-publico-com-salarios-de-ate-6057" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-concordia-sc-abre-concurso-publico-com-salarios-de-ate-6057" title="Prefeitura de Concórdia - SC abre concurso público com salários de até R$ 6.057,51" rel="bookmark" style="display:block;">Prefeitura de Concórdia</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/36cfc926cf4069cc0a6eb678f4ac9ec5.png" class="lazyload" title="Prefeitura de Concórdia - SC abre concurso público com salários de até R$ 6.057,51"></div>
+<div class="cc">SC</div>
+<div class="cd">8 vagas até R$ 6.057,51<br><span>Vários Cargos<br><span>Médio / Técnico / Superior</span></span>
+</div><div class="ce"><span>03/12/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-de-criciuma-sc-abre-processo-seletivo-para-professores" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-criciuma-sc-abre-processo-seletivo-para-professores" title="Prefeitura de Criciúma - SC abre processo seletivo para professores" rel="bookmark" style="display:block;">Prefeitura de Criciúma</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/a3df5305aaab0fa5692b4d4532e6b300.png" class="lazyload" title="Prefeitura de Criciúma - SC abre processo seletivo para professores"></div>
+<div class="cc">SC</div>
+<div class="cd">11 vagas até R$ 5.765,60<br><span>Professor, Professor Bilíngue/Intérprete, Professor Instrutor<br><span>Superior</span></span>
+</div><div class="ce"><span>08/12/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-de-faxinal-dos-guedes-sc-abre-concurso-publico-e-processo-seletivo-com-salarios-de-ate-7454" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-faxinal-dos-guedes-sc-abre-concurso-publico-e-processo-seletivo-com-salarios-de-ate-7454" title="Prefeitura de Faxinal dos Guedes - SC abre concurso público e processo seletivo com salários de até R$ 7.454,79" rel="bookmark" style="display:block;">Prefeitura de Faxinal dos Guedes</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/667c68a0e433f06358a4be6ad557d3ce.png" class="lazyload" title="Prefeitura de Faxinal dos Guedes - SC abre concurso público e processo seletivo com salários de até R$ 7.454,79"></div>
+<div class="cc">SC</div>
+<div class="cd">12 vagas até R$ 7.454,79<br><span>Vários Cargos<br><span>Fundamental / Médio / Superior</span></span>
+</div><div class="ce"><span>07/12/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-de-fraiburgo-sc-abre-processo-seletivo-para-cadastro-de-reserva" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-fraiburgo-sc-abre-processo-seletivo-para-cadastro-de-reserva" title="Prefeitura de Fraiburgo - SC abre processo seletivo para cadastro de reserva" rel="bookmark" style="display:block;">Prefeitura de Fraiburgo</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/8dd0ca623b249e604a59fe611e01d973.png" class="lazyload" title="Prefeitura de Fraiburgo - SC abre processo seletivo para cadastro de reserva"></div>
+<div class="cc">SC</div>
+<div class="cd">Cadastro de reserva até R$ 25.103,42<br><span>Vários Cargos<br><span>Fundamental / Médio / Técnico / Superior</span></span>
+</div><div class="ce"><span>02/12/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-de-garuva-sc-abre-processo-seletivo-para-cadastro-de-reserva-em-diversos-cargos" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-garuva-sc-abre-processo-seletivo-para-cadastro-de-reserva-em-diversos-cargos" title="Prefeitura de Garuva - SC abre processo seletivo para cadastro de reserva em diversos cargos" rel="bookmark" style="display:block;">Prefeitura de Garuva</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/0c506cdc0da0d2cd1dc24e7442e95b86.png" class="lazyload" title="Prefeitura de Garuva - SC abre processo seletivo para cadastro de reserva em diversos cargos"></div>
+<div class="cc">SC</div>
+<div class="cd">Cadastro de Reserva até R$ 7.162,96<br><span>Vários Cargos<br><span>Fundamental / Médio / Superior</span></span>
+</div><div class="ce"><span>17/11/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-de-guaruja-do-sul-sc-abre-concurso-e-selecoes-com-salarios-de-ate-30-7-mil" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-guaruja-do-sul-sc-abre-concurso-e-selecoes-com-salarios-de-ate-30-7-mil" title="Prefeitura de Guarujá do Sul - SC abre concurso e seleções com salários de até R$ 30,7 mil" rel="bookmark" style="display:block;">Prefeitura de Guarujá do Sul</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/2a03115f3110bd0195f496d5dce41d80.png" class="lazyload" title="Prefeitura de Guarujá do Sul - SC abre concurso e seleções com salários de até R$ 30,7 mil"></div>
+<div class="cc">SC</div>
+<div class="cd">5 vagas até R$ 30.761,75<br><span>Vários Cargos<br><span>Fundamental / Médio / Técnico / Superior</span></span>
+</div><div class="ce"><span>02/12/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-de-ibirama-sc-abre-concurso-publico-com-salarios-de-ate-20364" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-ibirama-sc-abre-concurso-publico-com-salarios-de-ate-20364" title="Prefeitura de Ibirama - SC abre concurso público com salários de até R$ 20.364,15" rel="bookmark" style="display:block;">Prefeitura de Ibirama</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/434ccc261b05eba0e87e2b8708e6a601.png" class="lazyload" title="Prefeitura de Ibirama - SC abre concurso público com salários de até R$ 20.364,15"></div>
+<div class="cc">SC</div>
+<div class="cd">10 vagas até R$ 20.364,15<br><span>Vários Cargos<br><span>Fundamental / Médio / Técnico / Superior</span></span>
+</div><div class="ce"><span>29/11/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-de-ibirama-sc-abre-processo-seletivo-para-cadastro-de-reserva" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-ibirama-sc-abre-processo-seletivo-para-cadastro-de-reserva" title="Prefeitura de Ibirama - SC abre processo seletivo para cadastro de reserva" rel="bookmark" style="display:block;">Prefeitura de Ibirama</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/434ccc261b05eba0e87e2b8708e6a601.png" class="lazyload" title="Prefeitura de Ibirama - SC abre processo seletivo para cadastro de reserva"></div>
+<div class="cc">SC</div>
+<div class="cd">Vagas até R$ 4.531,43<br><span>Vários Cargos<br><span>Fundamental / Médio / Superior</span></span>
+</div><div class="ce"><span>24/11/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-de-ilhota-sc-publica-edital-de-concurso-publico-com-salarios-de-ate-21113" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-ilhota-sc-publica-edital-de-concurso-publico-com-salarios-de-ate-21113" title="Prefeitura de Ilhota - SC publica edital de concurso público com salários de até R$ 21.113,16" rel="bookmark" style="display:block;">Prefeitura de Ilhota</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/e210f12734bdb3da333d1dcd36a9f84b.png" class="lazyload" title="Prefeitura de Ilhota - SC publica edital de concurso público com salários de até R$ 21.113,16"></div>
+<div class="cc">SC</div>
+<div class="cd">36 vagas até R$ 21.113,16<br><span>Vários Cargos<br><span>Fundamental / Médio / Técnico / Superior</span></span>
+</div><div class="ce"><span>14/11/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-de-imbituba-sc-abre-concurso-publico-com-salarios-de-ate-4807" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-imbituba-sc-abre-concurso-publico-com-salarios-de-ate-4807" title="Prefeitura de Imbituba - SC abre concurso público com salários de até R$ 4.807,49" rel="bookmark" style="display:block;">Prefeitura de Imbituba</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/d530445f898882c66b3faad7f74bd88e.png" class="lazyload" title="Prefeitura de Imbituba - SC abre concurso público com salários de até R$ 4.807,49"></div>
+<div class="cc">SC</div>
+<div class="cd">8 vagas até R$ 4.807,49<br><span>Vários Cargos<br><span>Médio / Superior</span></span>
+</div><div class="ce"><span>11/11/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-de-ipora-do-oeste-sc-abre-concurso-publico-e-processos-seletivos-com-salarios-de-ate-19265" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-ipora-do-oeste-sc-abre-concurso-publico-e-processos-seletivos-com-salarios-de-ate-19265" title="Prefeitura de Iporã do Oeste - SC abre concurso público e processos seletivos com salários de até R$ 19.265,80" rel="bookmark" style="display:block;">Prefeitura de Iporã do Oeste</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/8ef4570a65fb55f3a06236ac6aa281b6.png" class="lazyload" title="Prefeitura de Iporã do Oeste - SC abre concurso público e processos seletivos com salários de até R$ 19.265,80"></div>
+<div class="cc">SC</div>
+<div class="cd">5 vagas até R$ 19.265,80<br><span>Vários Cargos<br><span>Fundamental / Médio / Técnico / Superior</span></span>
+</div><div class="ce"><span>16/11/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-de-iraceminha-sc-abre-processo-seletivo-para-cadastro-de-reserva-em-diversas-areas" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-iraceminha-sc-abre-processo-seletivo-para-cadastro-de-reserva-em-diversas-areas" title="Prefeitura de Iraceminha - SC abre processo seletivo para cadastro de reserva em diversas áreas" rel="bookmark" style="display:block;">Prefeitura de Iraceminha</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/1408b7948b5de02e02dd4940f12811bb.png" class="lazyload" title="Prefeitura de Iraceminha - SC abre processo seletivo para cadastro de reserva em diversas áreas"></div>
+<div class="cc">SC</div>
+<div class="cd">Vagas até R$ 2.923,12<br><span>Vários Cargos<br><span>Fundamental / Médio / Superior</span></span>
+</div><div class="ce"><span>04/12/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-de-itapiranga-sc-divulga-editais-de-concursos-publicos-e-processo-seletivo" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-itapiranga-sc-divulga-editais-de-concursos-publicos-e-processo-seletivo" title="Prefeitura de Itapiranga - SC divulga editais de concursos públicos e processo seletivo" rel="bookmark" style="display:block;">Prefeitura de Itapiranga</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/3c9bb13b40d43cc6ac9679ab63aa1c9d.png" class="lazyload" title="Prefeitura de Itapiranga - SC divulga editais de concursos públicos e processo seletivo"></div>
+<div class="cc">SC</div>
+<div class="cd">4 vagas até R$ 4.992,82<br><span>Vários Cargos<br><span>Fundamental / Superior</span></span>
+</div><div class="ce"><span>23/11/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-de-itapoa-sc-abre-selecao-para-instrutores-escolares" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-itapoa-sc-abre-selecao-para-instrutores-escolares" title="Prefeitura de Itapoá - SC abre seleção para instrutores escolares" rel="bookmark" style="display:block;">Prefeitura de Itapoá</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/b4dd64c9ced1ab13168b600ccb779fbb.png" class="lazyload" title="Prefeitura de Itapoá - SC abre seleção para instrutores escolares"></div>
+<div class="cc">SC</div>
+<div class="cd">Cadastro de reserva até R$ 3.841,41<br><span>Instrutor Escolar<br><span>Não informada</span></span>
+</div><div class="ce"><span>23/11/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-de-jaragua-do-sul-sc-abre-processos-seletivos-com-salarios-de-ate-15606" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-jaragua-do-sul-sc-abre-processos-seletivos-com-salarios-de-ate-15606" title="Prefeitura de Jaraguá do Sul - SC abre processos seletivos com salários de até R$ 15.606,92" rel="bookmark" style="display:block;">Prefeitura de Jaraguá do Sul</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/f16e988f78425c380faa960d9255ae1e.png" class="lazyload" title="Prefeitura de Jaraguá do Sul - SC abre processos seletivos com salários de até R$ 15.606,92"></div>
+<div class="cc">SC</div>
+<div class="cd">10 vagas até R$ 15.606,92<br><span>Vários Cargos<br><span>Médio / Técnico / Superior</span></span>
+</div><div class="ce"><span>12/11/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-de-lages-sc-abre-selecao-para-diversos-cargos-na-secretaria-da-saude" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-lages-sc-abre-selecao-para-diversos-cargos-na-secretaria-da-saude" title="Prefeitura de Lages - SC abre seleção para diversos cargos na Secretaria da Saúde" rel="bookmark" style="display:block;">Prefeitura de Lages - Secretaria da Saúde</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/025c30205eb3b69587eec3c41d785080.png" class="lazyload" title="Prefeitura de Lages - SC abre seleção para diversos cargos na Secretaria da Saúde"></div>
+<div class="cc">SC</div>
+<div class="cd">14 vagas até R$ 5.883,29<br><span>Vários Cargos<br><span>Fundamental / Médio / Técnico / Superior</span></span>
+</div><div class="ce"><span>16/11/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-de-luiz-alves-sc-abre-concurso-publico-com-salarios-de-ate-8889" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-luiz-alves-sc-abre-concurso-publico-com-salarios-de-ate-8889" title="Prefeitura de Luiz Alves - SC abre concurso público com salários de até R$ 8.889,30" rel="bookmark" style="display:block;">Prefeitura de Luiz Alves</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/d240ef34cf3bcda90e64612e6bc370f1.png" class="lazyload" title="Prefeitura de Luiz Alves - SC abre concurso público com salários de até R$ 8.889,30"></div>
+<div class="cc">SC</div>
+<div class="cd">63 vagas até R$ 8.889,30<br><span>Vários Cargos<br><span>Fundamental / Médio / Técnico / Superior</span></span>
+</div><div class="ce"><span>23/11/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-de-luzerna-sc-abre-concurso-publico-com-salarios-de-ate-14004" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-luzerna-sc-abre-concurso-publico-com-salarios-de-ate-14004" title="Prefeitura de Luzerna - SC abre concurso público com salários de até R$ 14.004,25" rel="bookmark" style="display:block;">Prefeitura de Luzerna</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/a84111c3dca618c6814607281ee78c4b.png" class="lazyload" title="Prefeitura de Luzerna - SC abre concurso público com salários de até R$ 14.004,25"></div>
+<div class="cc">SC</div>
+<div class="cd">4 vagas até R$ 14.004,25<br><span>Vários Cargos<br><span>Fundamental / Médio / Técnico / Superior</span></span>
+</div><div class="ce"><span>03/12/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-de-major-vieira-sc-retifica-edital-de-concurso-publico" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-major-vieira-sc-retifica-edital-de-concurso-publico" title="Prefeitura de Major Vieira - SC retifica edital de concurso público" rel="bookmark" style="display:block;">Prefeitura de Major Vieira</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/a99b9893c83ef00f94f83447724174ff.png" class="lazyload" title="Prefeitura de Major Vieira - SC retifica edital de concurso público"></div>
+<div class="cc">SC</div>
+<div class="cd">12 vagas até R$ 8.442,71<br><span>Vários Cargos<br><span>Fundamental / Médio / Superior</span></span>
+</div><div class="ce"><span>Reaberto até<br>11/11/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/municipio-de-nova-trento-sc-abre-tres-novos-processos-seletivos-com-salarios-de-ate-14189" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/municipio-de-nova-trento-sc-abre-tres-novos-processos-seletivos-com-salarios-de-ate-14189" title="Município de Nova Trento - SC abre três novos processos seletivos com salários de até R$ 14.189,97" rel="bookmark" style="display:block;">Prefeitura de Nova Trento</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/082f89096e68a3570653066947cac1f3.png" class="lazyload" title="Município de Nova Trento - SC abre três novos processos seletivos com salários de até R$ 14.189,97"></div>
+<div class="cc">SC</div>
+<div class="cd">Cadastro de reserva até R$ 14.189,97<br><span>Vários Cargos<br><span>Fundamental / Médio / Técnico / Superior</span></span>
+</div><div class="ce"><span>28/11/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-de-passo-de-torres-sc-abre-processo-seletivo-para-diversos-cargos-na-educacao" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-passo-de-torres-sc-abre-processo-seletivo-para-diversos-cargos-na-educacao" title="Prefeitura de Passo de Torres - SC abre processo seletivo para diversos cargos na educação" rel="bookmark" style="display:block;">Prefeitura de Passo de Torres</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/791b14039916168cd87023e376ede905.png" class="lazyload" title="Prefeitura de Passo de Torres - SC abre processo seletivo para diversos cargos na educação"></div>
+<div class="cc">SC</div>
+<div class="cd">181 vagas até R$ 5.959,62<br><span>Vários Cargos<br><span>Fundamental / Médio / Superior</span></span>
+</div><div class="ce"><span>12/11/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-de-praia-grande-sc-abre-selecoes-com-salarios-de-ate-7921" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-praia-grande-sc-abre-selecoes-com-salarios-de-ate-7921" title="Prefeitura de Praia Grande - SC abre seleções com salários de até R$ 7.921,65" rel="bookmark" style="display:block;">Prefeitura de Praia Grande e Fundo Municipal de Saúde</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/8941d0a40a79e723d5354e6fc6d95d7e.png" class="lazyload" title="Prefeitura de Praia Grande - SC abre seleções com salários de até R$ 7.921,65"></div>
+<div class="cc">SC</div>
+<div class="cd">79 vagas até R$ 7.921,65<br><span>Vários Cargos<br><span>Fundamental / Médio / Técnico / Superior</span></span>
+</div><div class="ce"><span>22/11/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-de-rio-do-campo-sc-abre-processo-seletivo-para-profissionais-da-educacao" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-rio-do-campo-sc-abre-processo-seletivo-para-profissionais-da-educacao" title="Prefeitura de Rio do Campo - SC abre processo seletivo para profissionais da educação" rel="bookmark" style="display:block;">Prefeitura de Rio do Campo</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/d3e033c64af2e0b8e216fb0c585ee0a0.png" class="lazyload" title="Prefeitura de Rio do Campo - SC abre processo seletivo para profissionais da educação"></div>
+<div class="cc">SC</div>
+<div class="cd">CR até R$ 5.500,00<br><span>Professor, Auxiliar de Turma<br><span>Médio / Superior</span></span>
+</div><div class="ce"><span>13/11/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-de-rio-negrinho-sc-e-orgaos-municipais-abrem-novos-concursos-publicos" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-rio-negrinho-sc-e-orgaos-municipais-abrem-novos-concursos-publicos" title="Prefeitura de Rio Negrinho - SC e órgãos municipais abrem novos concursos públicos" rel="bookmark" style="display:block;">Prefeitura de Rio Negrinho, FMC, IPRERIO e SAMAE</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/366fc5888b1987e342ad75b2402dd6ea.png" class="lazyload" title="Prefeitura de Rio Negrinho - SC e órgãos municipais abrem novos concursos públicos"></div>
+<div class="cc">SC</div>
+<div class="cd">27 vagas até R$ 18.538,78<br><span>Vários Cargos<br><span>Fundamental / Médio / Técnico / Superior</span></span>
+</div><div class="ce"><span>15/11/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-de-rodeio-sc-abre-processos-seletivos-para-diversos-cargos" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-rodeio-sc-abre-processos-seletivos-para-diversos-cargos" title="Prefeitura de Rodeio - SC abre processos seletivos para diversos cargos" rel="bookmark" style="display:block;">Prefeitura de Rodeio</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/bb8bba0909dfe021167f1198f0a013ad.png" class="lazyload" title="Prefeitura de Rodeio - SC abre processos seletivos para diversos cargos"></div>
+<div class="cc">SC</div>
+<div class="cd">4 vagas até R$ 4.299,34<br><span>Vários Cargos<br><span>Fundamental / Médio / Técnico / Superior</span></span>
+</div><div class="ce"><span>13/11/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-de-santa-terezinha-do-progresso-sc-abre-concurso-com-salarios-de-ate-10000" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-santa-terezinha-do-progresso-sc-abre-concurso-com-salarios-de-ate-10000" title="Prefeitura de Santa Terezinha do Progresso - SC abre concurso com salários de até R$ 10.000,00" rel="bookmark" style="display:block;">Prefeitura de Santa Terezinha do Progresso</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/40416962d505455ea567bc2a9d3ef187.png" class="lazyload" title="Prefeitura de Santa Terezinha do Progresso - SC abre concurso com salários de até R$ 10.000,00"></div>
+<div class="cc">SC</div>
+<div class="cd">8 vagas até R$ 10.000,00<br><span>Vários Cargos<br><span>Fundamental / Médio / Técnico / Superior</span></span>
+</div><div class="ce"><span>25/11/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-de-santa-terezinha-do-progresso-sc-abre-selecao-para-diversos-cargos" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-santa-terezinha-do-progresso-sc-abre-selecao-para-diversos-cargos" title="Prefeitura de Santa Terezinha do Progresso - SC abre seleção para diversos cargos" rel="bookmark" style="display:block;">Prefeitura de Santa Terezinha do Progresso</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/40416962d505455ea567bc2a9d3ef187.png" class="lazyload" title="Prefeitura de Santa Terezinha do Progresso - SC abre seleção para diversos cargos"></div>
+<div class="cc">SC</div>
+<div class="cd">Cadastro de reserva até R$ 3.800,00<br><span>Vários Cargos<br><span>Fundamental / Médio</span></span>
+</div><div class="ce"><span>30/11/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-de-sao-bonifacio-sc-abre-processo-seletivo-para-formacao-de-cadastro-de-reserva" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-sao-bonifacio-sc-abre-processo-seletivo-para-formacao-de-cadastro-de-reserva" title="Prefeitura de São Bonifácio - SC abre processo seletivo para formação de cadastro de reserva" rel="bookmark" style="display:block;">Prefeitura de São Bonifácio</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/36a466ec882274c17a35b109f80cc3ee.png" class="lazyload" title="Prefeitura de São Bonifácio - SC abre processo seletivo para formação de cadastro de reserva"></div>
+<div class="cc">SC</div>
+<div class="cd">Vagas até R$ 5.159,83<br><span>Vários Cargos<br><span>Superior</span></span>
+</div><div class="ce"><span>15/11/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-de-sao-domingos-sc-abre-processo-seletivo-para-cadastro-de-reserva" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-sao-domingos-sc-abre-processo-seletivo-para-cadastro-de-reserva" title="Prefeitura de São Domingos - SC abre processo seletivo para cadastro de reserva" rel="bookmark" style="display:block;">Prefeitura de São Domingos</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/d316c9f3a88a608df08807e82ca682b2.png" class="lazyload" title="Prefeitura de São Domingos - SC abre processo seletivo para cadastro de reserva"></div>
+<div class="cc">SC</div>
+<div class="cd">Cadastro de reserva até R$ 5.354,54<br><span>Vários Cargos<br><span>Fundamental / Médio / Superior</span></span>
+</div><div class="ce"><span>13/11/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-de-sao-francisco-do-sul-sc-abre-selecao-para-professores-e-tecnicos-pedagogicos" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-sao-francisco-do-sul-sc-abre-selecao-para-professores-e-tecnicos-pedagogicos" title="Prefeitura de São Francisco do Sul - SC abre seleção para professores e técnicos pedagógicos" rel="bookmark" style="display:block;">Prefeitura de São Francisco do Sul</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/dfcf1f0904806be7b35e2852c91a34f2.png" class="lazyload" title="Prefeitura de São Francisco do Sul - SC abre seleção para professores e técnicos pedagógicos"></div>
+<div class="cc">SC</div>
+<div class="cd">Cadastro de reserva até R$ 5.198,96<br><span>Professor, Técnico Pedagógico<br><span>Médio / Superior</span></span>
+</div><div class="ce"><span>30/11/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-de-sao-pedro-de-alcantara-sc-abre-selecao-para-a-secretaria-de-educacao" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-sao-pedro-de-alcantara-sc-abre-selecao-para-a-secretaria-de-educacao" title="Prefeitura de São Pedro de Alcântara - SC abre seleção para a Secretaria de Educação" rel="bookmark" style="display:block;">Prefeitura de São Pedro de Alcântara</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/fc26f6e394ddf9c1cef78bf9fad33cd5.png" class="lazyload" title="Prefeitura de São Pedro de Alcântara - SC abre seleção para a Secretaria de Educação"></div>
+<div class="cc">SC</div>
+<div class="cd">Cadastro de reserva até R$ 5.545,75<br><span>Vários Cargos<br><span>Fundamental / Médio / Técnico / Superior</span></span>
+</div><div class="ce"><span>11/11/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-de-schroeder-sc-abre-processo-seletivo-para-a-secretaria-de-saneamento-e-gestao-ambiental" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-schroeder-sc-abre-processo-seletivo-para-a-secretaria-de-saneamento-e-gestao-ambiental" title="Prefeitura de Schroeder - SC abre processo seletivo para a Secretaria de Saneamento e Gestão Ambiental" rel="bookmark" style="display:block;">Prefeitura de Schroeder</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/9992f49ed75ff28a1f2abdcd8f0fe02c.png" class="lazyload" title="Prefeitura de Schroeder - SC abre processo seletivo para a Secretaria de Saneamento e Gestão Ambiental"></div>
+<div class="cc">SC</div>
+<div class="cd">3 vagas até R$ 3.955,28<br><span>Operador de Máquinas II, Encanador, Operador de ETA/ETE<br><span>Fundamental / Médio</span></span>
+</div><div class="ce"><span>24 a<br>30/11/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-de-tijucas-sc-abre-concurso-publico-com-vagas-para-a-educacao" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-tijucas-sc-abre-concurso-publico-com-vagas-para-a-educacao" title="Prefeitura de Tijucas - SC abre concurso público com vagas para a educação" rel="bookmark" style="display:block;">Prefeitura de Tijucas</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/95185ab50b0800ab507c56c70b239fc6.png" class="lazyload" title="Prefeitura de Tijucas - SC abre concurso público com vagas para a educação"></div>
+<div class="cc">SC</div>
+<div class="cd">250 vagas até R$ 3.847,97<br><span>Professor Nível II, Auxiliar de Sala, Auxiliar de Vida Escolar<br><span>Médio / Superior</span></span>
+</div><div class="ce"><span>13/11/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-de-urussanga-sc-abre-selecao-para-cadastro-de-reserva-na-educacao" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-urussanga-sc-abre-selecao-para-cadastro-de-reserva-na-educacao" title="Prefeitura de Urussanga - SC abre seleção para cadastro de reserva na educação" rel="bookmark" style="display:block;">Prefeitura de Urussanga</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/636ed10260c31a665dced7d742f06d1c.png" class="lazyload" title="Prefeitura de Urussanga - SC abre seleção para cadastro de reserva na educação"></div>
+<div class="cc">SC</div>
+<div class="cd">Cadastro de reserva até R$ 5.685,60<br><span>Assistente de Sala da Educação Infantil, Auxiliar de Sala, Professor de AEE<br><span>Médio / Superior</span></span>
+</div><div class="ce"><span>05/12/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-de-videira-sc-abre-processo-seletivo-para-agente-social" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-videira-sc-abre-processo-seletivo-para-agente-social" title="Prefeitura de Videira - SC abre processo seletivo para agente social" rel="bookmark" style="display:block;">Prefeitura de Videira</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/95c3493077d165fddaf7da382eceba74.png" class="lazyload" title="Prefeitura de Videira - SC abre processo seletivo para agente social"></div>
+<div class="cc">SC</div>
+<div class="cd">Cadastro de Reserva até R$ 2.486,38<br><span>Agente Social<br><span>Ensino Médio</span></span>
+</div><div class="ce"><span>12/11/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-de-vitor-meireles-sc-abre-concurso-publico-e-processo-seletivo-com-salarios-de-ate-11050" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-vitor-meireles-sc-abre-concurso-publico-e-processo-seletivo-com-salarios-de-ate-11050" title="Prefeitura de Vitor Meireles - SC abre concurso público e processo seletivo com salários de até R$ 11.050,85" rel="bookmark" style="display:block;">Prefeitura de Vitor Meireles</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/88f5a7fe8aa28ac40f12f676f66f9ca4.png" class="lazyload" title="Prefeitura de Vitor Meireles - SC abre concurso público e processo seletivo com salários de até R$ 11.050,85"></div>
+<div class="cc">SC</div>
+<div class="cd">3 vagas até R$ 11.050,85<br><span>Vários Cargos<br><span>Fundamental / Técnico / Superior</span></span>
+</div><div class="ce"><span>15/11/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-de-xaxim-sc-abre-processo-seletivo-para-professores" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-xaxim-sc-abre-processo-seletivo-para-professores" title="Prefeitura de Xaxim - SC abre processo seletivo para professores" rel="bookmark" style="display:block;">Prefeitura de Xaxim</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/5b21101ab252f50151dd4412a1828730.png" class="lazyload" title="Prefeitura de Xaxim - SC abre processo seletivo para professores"></div>
+<div class="cc">SC</div>
+<div class="cd">Cadastro de reserva até R$ 5.137,52<br><span>Vários Cargos<br><span>Médio / Superior</span></span>
+</div><div class="ce"><span>19/11/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-de-rio-rufino-sc-abre-selecoes-para-cadastro-de-reserva-em-diversas-areas" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-rio-rufino-sc-abre-selecoes-para-cadastro-de-reserva-em-diversas-areas" title="Prefeitura de Rio Rufino - SC abre seleções para cadastro de reserva em diversas áreas" rel="bookmark" style="display:block;">Prefeitura do Município de Rio Rufino</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/7551c07c386cfc5a119ef330f47f35e3.png" class="lazyload" title="Prefeitura de Rio Rufino - SC abre seleções para cadastro de reserva em diversas áreas"></div>
+<div class="cc">SC</div>
+<div class="cd">Vagas até R$ 5.339,50<br><span>Vários Cargos<br><span>Fundamental / Médio / Técnico / Superior</span></span>
+</div><div class="ce"><span>05/12/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-e-fundacao-cultural-de-navegantes-sc-abrem-selecoes-com-salarios-de-ate-19199" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-e-fundacao-cultural-de-navegantes-sc-abrem-selecoes-com-salarios-de-ate-19199" title="Prefeitura e Fundação Cultural de Navegantes - SC abrem seleções com salários de até R$ 19.199,16" rel="bookmark" style="display:block;">Prefeitura e Fundação Cultural de Navegantes</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/d84a25a803885f149ec21a86a0764038.png" class="lazyload" title="Prefeitura e Fundação Cultural de Navegantes - SC abrem seleções com salários de até R$ 19.199,16"></div>
+<div class="cc">SC</div>
+<div class="cd">Cadastro de Reserva até R$ 19.199,16<br><span>Vários Cargos<br><span>Fundamental / Médio / Técnico / Superior</span></span>
+</div><div class="ce"><span>25/11/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/samasa-de-tres-barras-sc-divulga-retificacoes-de-concurso-publico" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/samasa-de-tres-barras-sc-divulga-retificacoes-de-concurso-publico" title="SAMASA de Três Barras - SC divulga retificações de concurso público" rel="bookmark" style="display:block;">SAMASA - Serviço Autônomo Municipal de Água e Saneamento Ambiental</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/f9bd08d24e33455c74dd51c76a8d57cd.png" class="lazyload" title="SAMASA de Três Barras - SC divulga retificações de concurso público"></div>
+<div class="cc">SC</div>
+<div class="cd">8 vagas até R$ 9.500,00<br><span>Vários Cargos<br><span>Médio / Superior</span></span>
+</div><div class="ce"><span>26/11/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/fahece-sc-abre-selecao-para-auxiliar-de-higienizacao-no-samu-de-blumenau" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/fahece-sc-abre-selecao-para-auxiliar-de-higienizacao-no-samu-de-blumenau" title="FAHECE - SC abre seleção para Auxiliar de Higienização no SAMU de Blumenau" rel="bookmark" style="display:block;">SAMU - Serviço de Atendimento Móvel de Urgência de Blumenau</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/1eadf081f48716c633c602d0544360fe.png" class="lazyload" title="FAHECE - SC abre seleção para Auxiliar de Higienização no SAMU de Blumenau"></div>
+<div class="cc">SC</div>
+<div class="cd">Vagas até R$ 2.228,21<br><span>Auxiliar de Higienização<br><span>Fundamental</span></span>
+</div><div class="ce"><span>12/11/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/fahece-sc-prorroga-inscricoes-de-processo-seletivo-para-assistente-administrativo-em-criciuma" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/fahece-sc-prorroga-inscricoes-de-processo-seletivo-para-assistente-administrativo-em-criciuma" title="FAHECE - SC prorroga inscrições de processo seletivo para assistente administrativo em Criciúma" rel="bookmark" style="display:block;">SAMU - Serviço de Atendimento Móvel de Urgência de Criciúma</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/1eadf081f48716c633c602d0544360fe.png" class="lazyload" title="FAHECE - SC prorroga inscrições de processo seletivo para assistente administrativo em Criciúma"></div>
+<div class="cc">SC</div>
+<div class="cd">1 vaga até R$ 1.289,06<br><span>Assistente Administrativo I<br><span>Ensino Médio</span></span>
+</div><div class="ce"><span>Prorrogado até<br>12/11/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/fahece-sc-prorroga-inscricoes-de-processo-seletivo-para-assistente-de-almoxarifado-pcd-no-samu-de-florianopolis" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/fahece-sc-prorroga-inscricoes-de-processo-seletivo-para-assistente-de-almoxarifado-pcd-no-samu-de-florianopolis" title="FAHECE - SC prorroga inscrições de processo seletivo para Assistente de Almoxarifado PCD no SAMU de Florianópolis" rel="bookmark" style="display:block;">SAMU - Serviço de Atendimento Móvel de Urgência de Florianópolis</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/1eadf081f48716c633c602d0544360fe.png" class="lazyload" title="FAHECE - SC prorroga inscrições de processo seletivo para Assistente de Almoxarifado PCD no SAMU de Florianópolis"></div>
+<div class="cc">SC</div>
+<div class="cd">1 vaga até R$ 2.519,21<br><span>Assistente de Almoxarifado I<br><span>Ensino Médio</span></span>
+</div><div class="ce"><span>Prorrogado até<br>12/11/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/sanefrai-sc-abre-processo-seletivo-para-formacao-de-cadastro-de-reserva" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/sanefrai-sc-abre-processo-seletivo-para-formacao-de-cadastro-de-reserva" title="SANEFRAI - SC abre processo seletivo para formação de cadastro de reserva" rel="bookmark" style="display:block;">SANEFRAI - Autarquia Municipal de Saneamento de Fraiburgo</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/5b46ed21f01f4c4f84021eb070c9ee81.png" class="lazyload" title="SANEFRAI - SC abre processo seletivo para formação de cadastro de reserva"></div>
+<div class="cc">SC</div>
+<div class="cd">Vagas até R$ 6.747,15<br><span>Vários Cargos<br><span>Fundamental / Médio / Superior</span></span>
+</div><div class="ce"><span>02/12/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-de-schroeder-sc-abre-selecao-para-auxiliar-de-consultorio-dentario" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-schroeder-sc-abre-selecao-para-auxiliar-de-consultorio-dentario" title="Prefeitura de Schroeder - SC abre seleção para auxiliar de consultório dentário" rel="bookmark" style="display:block;">SEMSA - Secretaria Municipal de Saúde de Schroeder</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/9992f49ed75ff28a1f2abdcd8f0fe02c.png" class="lazyload" title="Prefeitura de Schroeder - SC abre seleção para auxiliar de consultório dentário"></div>
+<div class="cc">SC</div>
+<div class="cd">1 vaga até R$ 2.412,97<br><span>Auxiliar de consultório dentário<br><span>Médio / Técnico</span></span>
+</div><div class="ce"><span>13/11/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/secretaria-de-estado-da-saude-sc-abre-vagas-para-motorista-socorrista-e-psicologo" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/secretaria-de-estado-da-saude-sc-abre-vagas-para-motorista-socorrista-e-psicologo" title="Secretaria de Estado da Saúde - SC abre vagas para motorista socorrista e psicólogo" rel="bookmark" style="display:block;">SES - Secretaria de Estado da Saúde</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/bf56624401433deefeba225fe6a5a0af.png" class="lazyload" title="Secretaria de Estado da Saúde - SC abre vagas para motorista socorrista e psicólogo"></div>
+<div class="cc">SC</div>
+<div class="cd">6 vagas até R$ 5.670,38<br><span>Motorista Socorrista, Psicólogo<br><span>Médio / Superior</span></span>
+</div><div class="ce"><span>24/11/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/ses-sc-abre-processo-seletivo-para-a-maternidade-dona-catarina-kuss-em-mafra" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/ses-sc-abre-processo-seletivo-para-a-maternidade-dona-catarina-kuss-em-mafra" title="SES - SC abre processo seletivo para a Maternidade Dona Catarina Kuss em Mafra" rel="bookmark" style="display:block;">SES - Secretaria de Estado da Saúde de Santa Catarina</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/bf56624401433deefeba225fe6a5a0af.png" class="lazyload" title="SES - SC abre processo seletivo para a Maternidade Dona Catarina Kuss em Mafra"></div>
+<div class="cc">SC</div>
+<div class="cd">4 vagas até R$ 10.581,16<br><span>Eletricista, Médico especialista em Anestesiologia, Médico especialista em Infectologia<br><span>Médio / Superior</span></span>
+</div><div class="ce"><span>11/11/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/tjsc-abre-concurso-publico-para-o-cargo-de-juiz-substituto" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/tjsc-abre-concurso-publico-para-o-cargo-de-juiz-substituto" title="TJSC abre concurso público para o cargo de Juiz Substituto" rel="bookmark" style="display:block;">TJSC - Tribunal de Justiça do Estado de Santa Catarina</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/0cf9c479749cd7f3d48ac45854ea7efa.png" class="lazyload" title="TJSC abre concurso público para o cargo de Juiz Substituto"></div>
+<div class="cc">SC</div>
+<div class="cd">15 vagas até R$ 35.874,14<br><span>Juiz Substituto<br><span>Superior</span></span>
+</div><div class="ce"><span>26/11/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+
+    <p style="text-align:center; margin:0; padding:20px 0 0 0; font-family:Inter; font-size:14px; font-weight:bold; color:#205c98;">
+        VISITE PERIODICAMENTE -
+        ATUALIZAÇÃO DIÁRIA!!!</p>
+    <p style="text-align:center; margin:0; padding:16px 0 16px 0; font-family:Inter; font-size:12px; font-weight:bold; color:#205c98;">
+        Muito obrigado por
+        visitar nosso site, esperamos que goste do nosso trabalho.<br/>Se você gostou de nossa página tecle Ctrl+D e
+        adicione aos seus favoritos.<br/>Sua visita é muito importante e sempre bem-vinda.</p>
+    <div class="ads30"><div class="ads31"><ins class="adsbygoogle" style="display:inline-block;width:300px;height:250px" data-ad-client="ca-pub-2622407619291980" data-ad-slot="9825760010"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div></div>
+
+</div>    </div>
+    <div id="lateral">
+        <div id="lateralnoticias">
+            <ul id="lista_lateral_noticias" class="lateral_social">
+                <li><a href="https://www.pciconcursos.com.br/noticias/ibge-processo-seletivo-oferece-27279-vagas-para-recenseador"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg=="  data-src="https://cdn.pci.app.br/img/c/788d20f00f400723eae122e6486ffc40.png" style="height:35px; width:auto; max-width:60px;" class="lazyload"><br>IBGE: Processo Seletivo oferece 27.279 vagas para Recenseador</a></li>
+<li><a href="https://www.pciconcursos.com.br/noticias/inb-retifica-concurso-publico-para-cadastro-de-reserva-em-diversas-areas-de-atuacao"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg=="  data-src="https://cdn.pci.app.br/img/c/ad87d9849a327e7341729f14547baa20.png" style="height:35px; width:auto; max-width:60px;" class="lazyload"><br>INB retifica concurso público para cadastro de reserva em diversas áreas de atuação</a></li>
+<li><a href="https://www.pciconcursos.com.br/noticias/camara-dos-deputados-retifica-concurso-publico-para-analistas-legislativos"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg=="  data-src="https://cdn.pci.app.br/img/c/34b53b78b299df3380c95ab103751fa1.png" style="height:35px; width:auto; max-width:60px;" class="lazyload"><br>Câmara dos Deputados retifica concurso público para analistas legislativos</a></li>
+<li><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-suzano-sp-abre-concurso-publico-com-salarios-de-ate-12062"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg=="  data-src="https://cdn.pci.app.br/img/c/beab192201da0fa835a6181e2160354e.png" style="height:35px; width:auto; max-width:60px;" class="lazyload"><br>Prefeitura de Suzano - SP abre concurso público com salários de até R$ 12.062,91</a></li>
+<li><a href="https://www.pciconcursos.com.br/noticias/tjsp-abre-concursos-para-oficial-de-justica-e-escrevente-tecnico-judiciario"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg=="  data-src="https://cdn.pci.app.br/img/c/eda04dace7a00dc91f73ab602ab07ae1.png" style="height:35px; width:auto; max-width:60px;" class="lazyload"><br>TJSP abre concursos para Oficial de Justiça e Escrevente Técnico Judiciário</a></li>
+<li><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-matao-sp-abre-concurso-publico-com-salarios-de-ate-9717"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg=="  data-src="https://cdn.pci.app.br/img/c/c6897a9560abdf447ea970a8668077f0.png" style="height:35px; width:auto; max-width:60px;" class="lazyload"><br>Prefeitura de Matão - SP abre concurso público com salários de até R$ 9.717,96</a></li>
+<li><a href="https://www.pciconcursos.com.br/noticias/setec-campinas-sp-abre-concurso-publico-com-salarios-de-ate-10428"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg=="  data-src="https://cdn.pci.app.br/img/c/0015824285815959b92a34607c2ba88c.png" style="height:35px; width:auto; max-width:60px;" class="lazyload"><br>SETEC Campinas - SP abre concurso público com salários de até R$ 10.428,05</a></li>
+<li><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-sao-goncalo-rj-abre-concursos-para-guardas-municipais"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg=="  data-src="https://cdn.pci.app.br/img/c/dbb2a87eae8da19d1d1fa13f4821e4ba.png" style="height:35px; width:auto; max-width:60px;" class="lazyload"><br>Prefeitura de São Gonçalo - RJ abre concursos para Guardas Municipais</a></li>
+<li><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-paraguacu-mg-abre-concurso-publico-com-salarios-de-ate-20128"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg=="  data-src="https://cdn.pci.app.br/img/c/13827fa35802c6059f23529f9d6562aa.png" style="height:35px; width:auto; max-width:60px;" class="lazyload"><br>Prefeitura de Paraguaçu - MG abre concurso público com salários de até R$ 20.128,27</a></li>
+<li><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-santa-luzia-mg-abre-concurso-publico-com-salarios-de-ate-8628"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg=="  data-src="https://cdn.pci.app.br/img/c/235304f35049dd093385cd614f9c28c0.png" style="height:35px; width:auto; max-width:60px;" class="lazyload"><br>Prefeitura de Santa Luzia - MG abre concurso público com salários de até R$ 8.628,87</a></li>
+<li><a href="https://www.pciconcursos.com.br/noticias/hospital-municipal-dr-gil-alves-mg-abre-concurso-com-salarios-de-ate-7950"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg=="  data-src="https://cdn.pci.app.br/img/c/beca403b62bc376e3831605ce9b53744.png" style="height:35px; width:auto; max-width:60px;" class="lazyload"><br>Hospital Municipal Dr. Gil Alves - MG abre concurso com salários de até R$ 7.950,00</a></li>
+<li><a href="https://www.pciconcursos.com.br/noticias/pmmg-abre-concurso-com-90-vagas-para-o-curso-de-formacao-de-oficiais"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg=="  data-src="https://cdn.pci.app.br/img/c/481ff05e934b984bc49e944876cfa2fb.png" style="height:35px; width:auto; max-width:60px;" class="lazyload"><br>PMMG abre concurso com 90 vagas para o Curso de Formação de Oficiais</a></li>
+<li><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-contagem-mg-retifica-edital-de-concurso-publico"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg=="  data-src="https://cdn.pci.app.br/img/c/7de2c0dbeff437f4cd0052b4d16f8acf.png" style="height:35px; width:auto; max-width:60px;" class="lazyload"><br>Prefeitura de Contagem - MG retifica edital de concurso público</a></li>
+<li><a href="https://www.pciconcursos.com.br/noticias/banestes-e-banestes-seguros-es-retificam-concursos-para-cadastro-de-reserva"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg=="  data-src="https://cdn.pci.app.br/img/c/6a7d895cfca7b96c5e851719d02aef45.png" style="height:35px; width:auto; max-width:60px;" class="lazyload"><br>Banestes e Banestes Seguros - ES retificam concursos para cadastro de reserva</a></li>
+<li><a href="https://www.pciconcursos.com.br/noticias/trt4-rs-abre-concurso-publico-para-analistas-e-tecnicos-judiciarios"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg=="  data-src="https://cdn.pci.app.br/img/c/100c95848cde5327f4f736fe7c84841f.png" style="height:35px; width:auto; max-width:60px;" class="lazyload"><br>TRT4 - RS abre concurso público para analistas e técnicos judiciários</a></li>
+<li><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-aparecida-de-goiania-go-abre-concurso-publico-com-vagas-na-area-da-educacao"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg=="  data-src="https://cdn.pci.app.br/img/c/5f668bcb089e211beb1b13d900dedf68.png" style="height:35px; width:auto; max-width:60px;" class="lazyload"><br>Prefeitura de Aparecida de Goiânia - GO abre concurso público com vagas na área da educação</a></li>
+<li><a href="https://www.pciconcursos.com.br/noticias/camara-de-cuiaba-mt-abre-concurso-publico-com-salarios-de-ate-11629"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg=="  data-src="https://cdn.pci.app.br/img/c/a6bc72d59a5c2dbcec3881a8f0c3f9b1.png" style="height:35px; width:auto; max-width:60px;" class="lazyload"><br>Câmara de Cuiabá - MT abre concurso público com salários de até R$ 11.629,67</a></li>
+<li><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-porto-velho-ro-retifica-concurso-com-vagas-imediatas-e-cadastro-de-reserva"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg=="  data-src="https://cdn.pci.app.br/img/c/d8c77ce59b47897c0fa2e1bf1d81166a.png" style="height:35px; width:auto; max-width:60px;" class="lazyload"><br>Prefeitura de Porto Velho - RO retifica concurso com vagas imediatas e cadastro de reserva</a></li>
+<li><a href="https://www.pciconcursos.com.br/noticias/dpe-pb-abre-concurso-publico-com-salarios-de-ate-5197"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg=="  data-src="https://cdn.pci.app.br/img/c/cf2d489a1f98765ab1743a4e020ac5dd.png" style="height:35px; width:auto; max-width:60px;" class="lazyload"><br>DPE - PB abre concurso público com salários de até R$ 5.197,50</a></li>
+<li><a href="https://www.pciconcursos.com.br/noticias/secretaria-de-defesa-social-e-de-administracao-pe-retificam-concurso-para-a-policia-civil"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg=="  data-src="https://cdn.pci.app.br/img/c/36ff12caca1930152743d7eea8292080.png" style="height:35px; width:auto; max-width:60px;" class="lazyload"><br>Secretaria de Defesa Social e de Administração - PE retificam concurso para a Polícia Civil</a></li>
+<li><a href="https://www.pciconcursos.com.br/noticias/secretaria-de-defesa-social-pe-retifica-concurso-com-570-vagas-para-bombeiros"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg=="  data-src="https://cdn.pci.app.br/img/c/0c28e0a34e0063d114b5f2dfc14c3705.png" style="height:35px; width:auto; max-width:60px;" class="lazyload"><br>Secretaria de Defesa Social - PE retifica concurso com 570 vagas para Bombeiros</a></li>
+<li><a href="https://www.pciconcursos.com.br/noticias/pmpe-altera-periodo-de-inscricao-para-concurso-publico-de-soldados-e-oficiais"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg=="  data-src="https://cdn.pci.app.br/img/c/0c28e0a34e0063d114b5f2dfc14c3705.png" style="height:35px; width:auto; max-width:60px;" class="lazyload"><br>PMPE altera período de inscrição para concurso público de soldados e oficiais</a></li>
+<li><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-canto-do-buriti-pi-retifica-edital-de-concurso-publico"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg=="  data-src="https://cdn.pci.app.br/img/c/df59e3cd881de12af4235a4189375eb1.png" style="height:35px; width:auto; max-width:60px;" class="lazyload"><br>Prefeitura de Canto do Buriti - PI retifica edital de concurso público</a></li>
+<li><a href="https://www.pciconcursos.com.br/noticias/camara-de-mossoro-rn-abre-concurso-publico-com-salarios-de-ate-8810"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg=="  data-src="https://cdn.pci.app.br/img/c/be6cca3358e792510686ebbbd4409574.png" style="height:35px; width:auto; max-width:60px;" class="lazyload"><br>Câmara de Mossoró - RN abre concurso público com salários de até R$ 8.810,69</a></li>
+            </ul>
+        </div>
+    </div>
+    <div id="footer">
+        <div>
+            <div class="footer-politica-de-privacidade"><a href="https://www.pciconcursos.com.br/politica-de-privacidade">Política de
+                    Privacidade e Cancelamento</a></div>
+            <div class="footer-copyright">2000-2026 PCI Concursos ®</div>
+            <div class="footer-redes-sociais">
+                <a target="_blank" href="https://t.me/pciconcursos" style="background-color:#0088cc;"
+                   title="Telegram"><i class="fas fa-paper-plane" style="font-size:12px;"></i></a>
+                <a target="_blank" href="https://www.facebook.com/pciconcursos" style="background-color:#3b5998;"
+                   title="Facebook"><i class="fab fa-facebook-f" style="font-size:18px;"></i></a>
+                <a target="_blank" href="https://www.linkedin.com/company/pciconcursos/posts/"
+                   style="background-color:#0077B5;" title="Linkedin"><i class="fab fa-linkedin-in"
+                                                                         style="font-size:18px;"></i></a>
+                <a target="_blank" href="https://x.com/pciconcursos" style="background-color:#000000;" title="X"><i
+                            class="fab fa-x-twitter" style="font-size:16px;"></i></a>
+                <a target="_blank" href="https://www.instagram.com/pciconcursos_oficial"
+                   style="background-color:#C13584;" title="Instagram"><i class="fab fa-instagram"
+                                                                          style="font-size:18px; margin-top:1px;"></i></a>
+            </div>
+            <!-- <div class="footer-tel"><a href="https://www.pciconcursos.com.br/contato/">Atendimento /contato</a></div> -->
+            <div id="lgpd" style="display:none;"></div>
+        </div>
+    </div>
+</div>
+<script src="https://www.pciconcursos.com.br/js/jquery.slicknav.min.js"></script>
+<script src="https://www.pciconcursos.com.br/js/js.cookie.min.js"></script>
+<script src="https://www.pciconcursos.com.br/js/site.js?31993778"></script>
+<script src="https://www.pciconcursos.com.br/js/popper.min.js"></script>
+<script src="https://www.pciconcursos.com.br/js/bootstrap.js"></script>
+<script src="https://www.pciconcursos.com.br/js/concursos.js?31993778"></script>
+<script src="https://www.pciconcursos.com.br/js/mapasvg.js?31993778"></script>
+
+<script>if ('serviceWorker' in navigator && location.hostname === 'www.pciconcursos.com.br') { navigator.serviceWorker.register('/sw.js').catch(() => {}); }</script>
+<script src="https://www.pciconcursos.com.br/js/lazy.js" defer></script>
+<script src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2622407619291980" crossorigin="anonymous" defer></script>
+<script src="https://www.googletagmanager.com/gtag/js?id=G-ELMBY7KMP0" defer></script>
+<script>window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-ELMBY7KMP0');
+</script></body>
+</html>

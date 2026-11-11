@@ -1,0 +1,23 @@
+[
+  {"nome": "Fundatec", "sigla": "FUNDATEC", "site": "https://www.fundatec.org.br", "ufs_atuacao": ["RS", "SC", "PR"], "aliases": ["fundacao universidade empresa de tecnologia e ciencias"]},
+  {"nome": "Objetiva Concursos", "sigla": "OBJETIVA", "site": "https://www.objetivas.com.br", "ufs_atuacao": ["RS", "SC", "PR"], "aliases": ["objetiva concursos ltda"]},
+  {"nome": "Legalle Concursos", "sigla": "LEGALLE", "site": "https://www.legalleconcursos.com.br", "ufs_atuacao": ["RS", "SC"], "aliases": []},
+  {"nome": "Fundação La Salle", "sigla": "LA SALLE", "site": "https://www.fundacaolasalle.org.br", "ufs_atuacao": ["RS"], "aliases": ["fundacao la salle", "la salle"]},
+  {"nome": "FAURGS", "sigla": "FAURGS", "site": "https://portalfaurgs.com.br", "ufs_atuacao": ["RS"], "aliases": ["fundacao de apoio da universidade federal do rio grande do sul"]},
+  {"nome": "FEPESE", "sigla": "FEPESE", "site": "https://www.fepese.org.br", "ufs_atuacao": ["SC"], "aliases": ["fundacao de estudos e pesquisas socioeconomicos"]},
+  {"nome": "IESES", "sigla": "IESES", "site": "https://www.ieses.org", "ufs_atuacao": ["SC", "PR", "RS"], "aliases": ["instituto de estudos superiores do extremo sul"]},
+  {"nome": "Instituto AOCP", "sigla": "AOCP", "site": "https://www.institutoaocp.org.br", "ufs_atuacao": ["PR"], "aliases": ["aocp"]},
+  {"nome": "Núcleo de Concursos da UFPR", "sigla": "NC-UFPR", "site": "https://servicos.nc.ufpr.br", "ufs_atuacao": ["PR"], "aliases": ["nc ufpr", "nc/ufpr", "nucleo de concursos"]},
+  {"nome": "IBFC", "sigla": "IBFC", "site": "https://www.ibfc.org.br", "ufs_atuacao": ["PR"], "aliases": ["instituto brasileiro de formacao e capacitacao"]},
+  {"nome": "Fundação Getulio Vargas", "sigla": "FGV", "site": "https://conhecimento.fgv.br/concursos", "ufs_atuacao": [], "aliases": ["fgv conhecimento", "fundacao getulio vargas"]},
+  {"nome": "Cebraspe", "sigla": "CEBRASPE", "site": "https://www.cebraspe.org.br", "ufs_atuacao": [], "aliases": ["cespe", "cespe/unb"]},
+  {"nome": "Fundação Carlos Chagas", "sigla": "FCC", "site": "https://www.concursosfcc.com.br", "ufs_atuacao": [], "aliases": ["fundacao carlos chagas"]},
+  {"nome": "Vunesp", "sigla": "VUNESP", "site": "https://www.vunesp.com.br", "ufs_atuacao": [], "aliases": ["fundacao vunesp"]},
+  {"nome": "Consulplan", "sigla": "CONSULPLAN", "site": "https://www.institutoconsulplan.org.br", "ufs_atuacao": [], "aliases": ["instituto consulplan"]},
+  {"nome": "IDECAN", "sigla": "IDECAN", "site": "https://www.idecan.org.br", "ufs_atuacao": [], "aliases": ["instituto de desenvolvimento educacional cultural e assistencial nacional"]},
+  {"nome": "IBADE", "sigla": "IBADE", "site": "https://www.ibade.org.br", "ufs_atuacao": [], "aliases": ["instituto brasileiro de apoio e desenvolvimento executivo"]},
+  {"nome": "Fundação Sousândrade", "sigla": "FSADU", "site": "https://www.fsadu.org.br", "ufs_atuacao": ["MA"], "aliases": ["fundacao sousandrade", "fsadu"]},
+  {"nome": "Instituto Machado de Assis", "sigla": "IMA", "site": "https://www.institutomachadodeassis.com.br", "ufs_atuacao": ["MA"], "aliases": ["instituto machado de assis"]},
+  {"nome": "Instituto Legatus", "sigla": "LEGATUS", "site": "https://www.institutolegatus.com.br", "ufs_atuacao": ["MA"], "aliases": ["legatus"]},
+  {"nome": "Consulpam", "sigla": "CONSULPAM", "site": "https://www.consulpam.com.br", "ufs_atuacao": ["MA"], "aliases": ["consulpam consultoria"]}
+]

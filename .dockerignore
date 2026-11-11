@@ -1,0 +1,8 @@
+.git
+.idea
+node_modules
+vendor
+storage/logs/*
+storage/app/raw/*
+storage/backups/*
+.env

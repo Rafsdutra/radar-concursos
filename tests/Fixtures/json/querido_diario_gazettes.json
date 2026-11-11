@@ -1,0 +1,60 @@
+{
+  "_comment": "Fixture montada a partir do contrato documentado da API v1 do Querido Diário (a API estava fora do ar, HTTP 503, em 11/2026). Textos de exemplo.",
+  "total_gazettes": 4,
+  "gazettes": [
+    {
+      "territory_id": "4119905",
+      "territory_name": "Ponta Grossa",
+      "state_code": "PR",
+      "date": "2026-11-09",
+      "scraped_at": "2026-11-10T03:12:00",
+      "url": "https://data.queridodiario.ok.org.br/4119905/2026-11-09/abc123.pdf",
+      "txt_url": "https://data.queridodiario.ok.org.br/4119905/2026-11-09/abc123.txt",
+      "edition": "4210",
+      "is_extra_edition": false,
+      "excerpts": [
+        "EDITAL DE ABERTURA Nº 05/2026 O Município de Ponta Grossa torna pública a abertura das inscrições do Concurso Público para o cargo de Analista de Sistemas (2), com vencimento de R$ 6.850,00. As inscrições serão recebidas de 16 de novembro a 15 de dezembro de 2026. A prova objetiva será realizada no dia 1º de fevereiro de 2027."
+      ]
+    },
+    {
+      "territory_id": "4106902",
+      "territory_name": "Curitiba",
+      "state_code": "PR",
+      "date": "2026-11-09",
+      "scraped_at": "2026-11-10T03:12:00",
+      "url": "https://data.queridodiario.ok.org.br/4106902/2026-11-09/def456.pdf",
+      "txt_url": "https://data.queridodiario.ok.org.br/4106902/2026-11-09/def456.txt",
+      "edition": "211",
+      "is_extra_edition": false,
+      "excerpts": [
+        "CONVOCAÇÃO. Ficam convocados os candidatos aprovados no Concurso Público - Edital 12/2024 para apresentação de documentos."
+      ]
+    },
+    {
+      "territory_id": "3550308",
+      "territory_name": "São Paulo",
+      "state_code": "SP",
+      "date": "2026-11-09",
+      "scraped_at": "2026-11-10T03:12:00",
+      "url": "https://data.queridodiario.ok.org.br/3550308/2026-11-09/ghi789.pdf",
+      "txt_url": null,
+      "edition": "1",
+      "is_extra_edition": false,
+      "excerpts": ["EDITAL DE ABERTURA de concurso público..."]
+    },
+    {
+      "territory_id": "2111300",
+      "territory_name": "São Luís",
+      "state_code": "MA",
+      "date": "2026-11-08",
+      "scraped_at": "2026-11-09T03:12:00",
+      "url": "https://data.queridodiario.ok.org.br/2111300/2026-11-08/jkl012.pdf",
+      "txt_url": null,
+      "edition": "90",
+      "is_extra_edition": true,
+      "excerpts": [
+        "Processo Seletivo Simplificado. Torna pública a abertura das inscrições para contratação temporária de Professor (30), nível superior, remuneração de R$ 3.200,00."
+      ]
+    }
+  ]
+}

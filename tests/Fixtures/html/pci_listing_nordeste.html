@@ -1,0 +1,936 @@
+<!DOCTYPE html>
+<html lang="pt-br" itemscope itemtype="https://schema.org/WebPage">
+<head>
+    <meta charset="utf-8">
+    <title>PCI Concursos</title>
+            <meta name="description" content="Concursos Públicos com inscrições abertas e previstas, empregos, estágios, provas, simulados, apostilas preparatórias e videoaulas.">
+                    <meta name="keywords" content="concursos, concurso, concursos publicos, empregos, estagios, curriculo, apostila">
+                        <meta name="robots" content="index,follow,noarchive">
+                <meta name="viewport" content="width=device-width">
+                <meta name="theme-color" content="#205c98">
+        <meta name="msapplication-TileColor" content="#205c98">
+        <meta name="msapplication-TileImage" content="https://www.pciconcursos.com.br/logo.png">
+                <meta itemprop="name" content="PCI Concursos<">
+        <meta itemprop="description" content="Concursos Públicos com inscrições abertas e previstas, empregos, estágios, provas, simulados, apostilas preparatórias e videoaulas.">
+        <meta itemprop="image" content="https://www.pciconcursos.com.br/logo.png">
+                    <meta itemprop="url" content="https://www.pciconcursos.com.br/concursos/nordeste/">
+                <meta property="og:type" content="webpage">
+        <meta property="og:title" content="PCI Concursos">
+        <meta property="og:site_name" content="PCI Concursos">
+                    <meta property="og:url" content="https://www.pciconcursos.com.br/concursos/nordeste/">
+                <meta property="og:description" content="Concursos Públicos com inscrições abertas e previstas, empregos, estágios, provas, simulados, apostilas preparatórias e videoaulas.">
+                    <meta property="fb:app_id" content="211905988988008">
+                <meta property="fb:pages" content="115036158551264">
+        <meta property="og:locale" content="pt_BR">
+        <meta property="og:image" content="https://www.pciconcursos.com.br/logo.png">
+                    <meta property="article:publisher" content="https://www.facebook.com/pciconcursos">
+                <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="#205c98">
+    <meta name="apple-mobile-web-app-title" content="PCI Concursos">
+            <link rel="apple-touch-icon" href="https://www.pciconcursos.com.br/logo.png">
+                <link rel="search" type="application/opensearchdescription+xml" title="PCI Concursos"
+              href="https://www.pciconcursos.com.br/pesquisa.xml">
+                <link rel="manifest" href="https://www.pciconcursos.com.br/manifest.json">
+                <link rel="shortcut icon" href="https://www.pciconcursos.com.br/favicon.ico">
+                <link rel="canonical" href="https://www.pciconcursos.com.br/concursos/nordeste/">
+        <base target="_top">
+<link rel="dns-prefetch" href="https://cdn.pci.app.br">
+<link rel="preconnect" href="https://cdn.pci.app.br">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap">
+<link rel="stylesheet" href="https://www.pciconcursos.com.br/css/bootstrap.css?31993778">
+<link rel="stylesheet" href="https://www.pciconcursos.com.br/css/custom.css?31993778?31993778">
+<link rel="stylesheet" href="https://www.pciconcursos.com.br/css/all.min.css?31993778">
+<link rel="stylesheet" href="https://www.pciconcursos.com.br/css/slicknav.min.css?31993778">
+<link rel="stylesheet" href="https://www.pciconcursos.com.br/css/site.css?31993778?31993778">
+<link rel="stylesheet" href="https://www.pciconcursos.com.br/css/concursos.css?31993778?31993778">
+<script src="https://www.pciconcursos.com.br/js/jquery.js"></script>
+</head>
+<body>
+<div id="menu_nav"></div>
+
+<div id="center">
+    <div id="g-login">
+    <div class="header-bar">
+                    <i class="fab fa-google google-icon"></i>
+            <span id="btn-login" class="login-btn">Entrar com Google</span>
+            </div>
+</div>
+<script>
+    // Aguarda DOM carregar
+    document.addEventListener('DOMContentLoaded', function () {
+        // Botão de login
+        const btnLogin = document.getElementById('btn-login');
+        if (btnLogin) {
+            btnLogin.addEventListener('click', function () {
+                fazerLogin();
+            });
+        }
+        // Botão de logout
+        const btnLogout = document.getElementById('btn-logout');
+        if (btnLogout) {
+            btnLogout.addEventListener('click', function () {
+                fazerLogout();
+            });
+        }
+    });
+
+    // Função de login
+    function fazerLogin() {
+        fetch('/google-auth-api?action=getAuthUrl')
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    // Abre popup
+                    window.open(data.authUrl, 'googleLogin', 'width=500,height=600');
+                    // Verifica login a cada 3 segundos
+                    const verificar = setInterval(() => {
+                        fetch('/google-auth-api?action=checkLogin')
+                            .then(r => r.json())
+                            .then(resultado => {
+                                if (resultado.success && resultado.logged_in) {
+                                    clearInterval(verificar);
+                                    window.location.reload();
+                                }
+                            });
+                    }, 3000);
+                    // Para verificação após 5 minutos
+                    setTimeout(() => clearInterval(verificar), 300000);
+                }
+            })
+            .catch(error => {
+                console.error('Erro:', error);
+            });
+    }
+
+    // Função de logout
+    function fazerLogout() {
+        fetch('/google-auth-api?action=logout')
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    window.location.reload();
+                }
+            })
+            .catch(error => {
+                console.error('Erro:', error);
+            });
+    }
+</script>    <div id="header">
+        <h1 id="logo"><a href="https://www.pciconcursos.com.br/"><img src="https://cdn.pci.app.br/img/p/pci_logo.png" alt="PCI Concursos"
+                                                       title="PCI Concursos"></a></h1>
+        <nav id="menu-topo">
+            <ul>
+                <li><a href="https://www.pciconcursos.com.br/concursos/">62.182 vagas em concursos</a></li>
+                <li><a href="https://www.pciconcursos.com.br/apostilas/">apostilas</a></li>
+                <li><a href="https://www.pciconcursos.com.br/noticias/">notícias</a></li>
+                <li><a href="https://www.pciconcursos.com.br/provas/">268.948 provas</a></li>
+                <li><a href="https://www.pciconcursos.com.br/contato/">contato</a></li>
+            </ul>
+        </nav>
+    </div>
+
+
+    <nav id="menu">
+        <ul id="menu_lateral">
+            <li class="pginicial"><a href="https://www.pciconcursos.com.br/" class="m_paginainicial"><i class="menu-i fas fa-home"></i>Página
+                    Inicial</a></li>
+            <li><a href="https://www.pciconcursos.com.br/apostilas/" class="m_apostilas"><i
+                            class="menu-i fas fa-book"></i>Apostilas</a></li>
+            <li><a href="https://www.pciconcursos.com.br/noticias/" class="m_noticias"><i class="menu-i fas fa-newspaper"></i>Notícias</a>
+            </li>
+            <li><a href="https://www.pciconcursos.com.br/concursos/" class="m_concursos"><i class="menu-i fa-kit fa-i-br"></i>Concursos</a>
+            </li>
+            <li><a href="https://www.pciconcursos.com.br/concursos/nacional/" class="m_nacional"><i class="menu-i fas fa-flag"></i>Nacional</a>
+            </li>
+            <li><a href="https://www.pciconcursos.com.br/concursos/sudeste/" class="m_sudeste"><i
+                            class="menu-i fa-kit fa-i-sudeste"></i>Sudeste</a></li>
+            <li><a href="https://www.pciconcursos.com.br/concursos/sul/" class="m_sul"><i class="menu-i fa-kit fa-i-sul"></i>Sul</a>
+            </li>
+            <li><a href="https://www.pciconcursos.com.br/concursos/norte/" class="m_norte"><i class="menu-i fa-kit fa-i-norte"></i>Norte</a>
+            </li>
+            <li><a href="https://www.pciconcursos.com.br/concursos/nordeste/" class="m_nordeste"><i
+                            class="menu-i fa-kit fa-i-nordeste"></i>Nordeste</a></li>
+            <li><a href="https://www.pciconcursos.com.br/concursos/centrooeste/" class="m_centrooeste"><i
+                            class="menu-i fa-kit fa-i-centrooeste"></i>Centro-Oeste</a></li>
+            <li><a href="https://www.pciconcursos.com.br/ultimas/" class="m_ultimas"><i class="menu-i fas fa-clock"></i>Últimas</a>
+            </li>
+            <li><a href="https://www.pciconcursos.com.br/mcp-e-gpt" class="m_mcp"><i class="menu-i fas fa-robot"></i>MCP e GPT</a></li>
+            <li><a href="https://www.pciconcursos.com.br/professores/" class="m_professores"><i
+                            class="menu-i fas fa-chalkboard-teacher"></i>Professores</a></li>
+            <!-- <li><a href="https://www.pciconcursos.com.br/previstos/" class="m_previstos"><i class="menu-i fas fa-eye"></i>Previstos</a></li> -->
+            <li><a href="https://www.pciconcursos.com.br/cargos/" class="m_cargos"><i class="menu-i fas fa-briefcase"></i>Cargos</a>
+            </li>
+            <li><a href="https://www.pciconcursos.com.br/concursos/cidades/" class="m_cidades"><i class="menu-i fas fa-city"></i>Cidades</a>
+            </li>
+            <li><a href="https://www.pciconcursos.com.br/vagas/" class="m_vagas"><i class="menu-i fas fa-user-friends"></i>Vagas</a>
+            </li>
+            <li><a href="https://www.pciconcursos.com.br/mapa" class="m_mapa"><i class="menu-i fas fa-map-marked-alt"></i>Mapa</a>
+            </li>
+            <li><a href="https://www.pciconcursos.com.br/simulados/" class="m_simulados"><i
+                            class="menu-i fas fa-tasks"></i>Simulados</a>
+            </li>
+            <li><a href="https://www.pciconcursos.com.br/provas/" class="m_provas"><i class="menu-i fas fa-file-alt"></i>Provas</a>
+            </li>
+            <li><a href="https://www.pciconcursos.com.br/organizadoras/" class="m_organizadoras"><i class="menu-i fas fa-building"></i>Organizadoras</a>
+            </li>
+            <li><a href="https://www.pciconcursos.com.br/colaborar/" class="m_colaborar"><i class="menu-i fas fa-handshake"></i>Colaborar</a>
+            </li>
+            <li><a href="https://www.pciconcursos.com.br/contato/" class="m_contato"><i class="menu-i fas fa-envelope"></i>Contato</a>
+            </li>
+        </ul>
+    </nav>
+    <div id="conteudo">
+        <h1>Concursos Abertos - Nordeste</h1>
+<div style="position: relative;">
+    <div style="position: absolute; right:0; top:-45px;"><div class="sharelink"><a href="#" onclick="shareLink('Concursos Abertos - Nordeste', '', 'https://www.pciconcursos.com.br/concursos/nordeste'); return false;" rel="nofollow"><i class="fa-light fa-share-nodes"></i> </a></div></div>
+</div>
+<div id="btn-concursos" style="width:600px; margin:0 auto;">
+    <div style="float:left; width:200px; text-align:center; padding-left:20px;">
+        <ul>
+            <li><object id="svg-mapa-objeto" data="https://www.pciconcursos.com.br/img/regioes.svg" type="image/svg+xml" width="90" height="90"></object></li>
+            <li><abbr class="updated">11/11/2026</abbr></li>
+            <li style="padding:4px 0 6px 0;">Atualizado diariamente</li>
+        </ul>
+    </div>
+    <div style="float:left; width:400px;">
+        <div class="container text-center my-3">
+            <ul class="nav justify-content-center flex-wrap">
+                <li class="nav-item mx-1 my-1">
+                    <a class="btn btn-outline-pci btn-sm" style="border-radius:15px;" href="https://www.pciconcursos.com.br/colaborar/">
+                        <i class="far fa-plus-circle"></i> Informar concurso
+                    </a>
+                </li>
+                <li class="nav-item mx-1 my-1">
+                    <a class="btn btn-outline-pci btn-sm" style="border-radius:15px;" href="https://www.pciconcursos.com.br/ultimas/">
+                        <i class="far fa-clock"></i> Últimas atualizações
+                    </a>
+                </li>
+                <li class="nav-item mx-1 my-1">
+                    <a class="btn btn-outline-pci btn-sm" style="border-radius:15px;" href="https://www.pciconcursos.com.br/concursos/cidades">
+                        <i class="far fa-map-marker-alt"></i> Localizar por cidade
+                    </a>
+                </li>
+                <li class="nav-item mx-1 my-1">
+                    <a class="btn btn-outline-pci btn-sm" style="border-radius:15px;" href="https://www.pciconcursos.com.br/cargos/">
+                        <i class="far fa-briefcase"></i> Pesquisar por cargo
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</div>
+<div style="clear:both;"></div>
+<div class="container my-0">
+    <form method="get" action="https://www.pciconcursos.com.br/pesquisa/" target="_top">
+        <div class="row justify-content-center">
+            <div class="col-10 col-md-6">
+                <div class="input-group">
+                    <input type="text" name="p" value="" class="form-control border-pci" placeholder="Digite sua pesquisa" maxlength="255">
+                    <div class="input-group-append">
+                        <button type="submit" class="btn btn-outline-pci"> <i class="fas fa-search"></i> Pesquisar </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>
+<div id="concursos">
+    <div class="ads_mobi"><div style="width:320px; height:100px; margin:20px auto 0 auto;"><ins class="adsbygoogle" style="display:inline-block;width:320px;height:100px" data-ad-client="ca-pub-2622407619291980" data-ad-slot="1797634041"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div></div>
+<div class="ads10"><div class="ads11"><ins class="adsbygoogle" style="display:inline-block;width:300px;height:250px" data-ad-client="ca-pub-2622407619291980" data-ad-slot="9825760010"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div><div class="ads12"><ins class="adsbygoogle" style="display:inline-block;width:300px;height:250px" data-ad-client="ca-pub-2622407619291980" data-ad-slot="9825760010"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div></div>
+
+    <ul class="ul_estados"><li><a href="https://www.pciconcursos.com.br/concursos/norte/#AC">AC</a></li><li><a href="https://www.pciconcursos.com.br/concursos/nordeste/#AL">AL</a></li><li><a href="https://www.pciconcursos.com.br/concursos/norte/#AM">AM</a></li><li><a href="https://www.pciconcursos.com.br/concursos/norte/#AP">AP</a></li><li><a href="https://www.pciconcursos.com.br/concursos/nordeste/#BA">BA</a></li><li><a href="https://www.pciconcursos.com.br/concursos/nordeste/#CE">CE</a></li><li><a href="https://www.pciconcursos.com.br/concursos/centrooeste/#DF">DF</a></li><li><a href="https://www.pciconcursos.com.br/concursos/sudeste/#ES">ES</a></li><li><a href="https://www.pciconcursos.com.br/concursos/centrooeste/#GO">GO</a></li><li><a href="https://www.pciconcursos.com.br/concursos/nordeste/#MA">MA</a></li><li><a href="https://www.pciconcursos.com.br/concursos/sudeste/#MG">MG</a></li><li><a href="https://www.pciconcursos.com.br/concursos/centrooeste/#MS">MS</a></li><li><a href="https://www.pciconcursos.com.br/concursos/centrooeste/#MT">MT</a></li><li><a href="https://www.pciconcursos.com.br/concursos/norte/#PA">PA</a></li><li><a href="https://www.pciconcursos.com.br/concursos/nordeste/#PB">PB</a></li><li><a href="https://www.pciconcursos.com.br/concursos/nordeste/#PE">PE</a></li><li><a href="https://www.pciconcursos.com.br/concursos/nordeste/#PI">PI</a></li><li><a href="https://www.pciconcursos.com.br/concursos/sul/#PR">PR</a></li><li><a href="https://www.pciconcursos.com.br/concursos/sudeste/#RJ">RJ</a></li><li><a href="https://www.pciconcursos.com.br/concursos/nordeste/#RN">RN</a></li><li><a href="https://www.pciconcursos.com.br/concursos/norte/#RO">RO</a></li><li><a href="https://www.pciconcursos.com.br/concursos/norte/#RR">RR</a></li><li><a href="https://www.pciconcursos.com.br/concursos/sul/#RS">RS</a></li><li><a href="https://www.pciconcursos.com.br/concursos/sul/#SC">SC</a></li><li><a href="https://www.pciconcursos.com.br/concursos/nordeste/#SE">SE</a></li><li><a href="https://www.pciconcursos.com.br/concursos/sudeste/#SP">SP</a></li><li><a href="https://www.pciconcursos.com.br/concursos/norte/#TO">TO</a></li></ul>
+    <h2>REGIÃO NORDESTE</h2><div id="BA" class="ua"><div class="uf">BAHIA</div><div class="uc">Inscrição até:</div><div class="ud"></div></div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/camara-de-santa-rita-de-cassia-ba-abre-concurso-publico-com-12-vagas" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/camara-de-santa-rita-de-cassia-ba-abre-concurso-publico-com-12-vagas" title="Câmara de Santa Rita de Cássia - BA abre concurso público com 12 vagas" rel="bookmark" style="display:block;">Câmara de Santa Rita de Cássia</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/2039c099fdae60dbbfdd27462ad96117.png" class="lazyload" title="Câmara de Santa Rita de Cássia - BA abre concurso público com 12 vagas"></div>
+<div class="cc">BA</div>
+<div class="cd">12 vagas até R$ 1.728,00<br><span>Vários Cargos<br><span>Fundamental / Médio</span></span>
+</div><div class="ce"><span>17/11/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-de-aracatu-ba-retifica-edital-de-processo-seletivo-para-a-secretaria-de-educacao" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-aracatu-ba-retifica-edital-de-processo-seletivo-para-a-secretaria-de-educacao" title="Prefeitura de Aracatu - BA retifica edital de processo seletivo para a Secretaria de Educação" rel="bookmark" style="display:block;">Prefeitura de Aracatu</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/0bb8d974d12a8b975d99fe5ff1796bb2.png" class="lazyload" title="Prefeitura de Aracatu - BA retifica edital de processo seletivo para a Secretaria de Educação"></div>
+<div class="cc">BA</div>
+<div class="cd">278 vagas até R$ 2.565,32<br><span>Vários Cargos<br><span>Fundamental / Médio / Superior</span></span>
+</div><div class="ce"><span>Prorrogado até<br>15/11/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-de-barreiras-ba-abre-processo-seletivo-com-vagas-para-a-secretaria-de-educacao" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-barreiras-ba-abre-processo-seletivo-com-vagas-para-a-secretaria-de-educacao" title="Prefeitura de Barreiras - BA abre processo seletivo com vagas para a Secretaria de Educação" rel="bookmark" style="display:block;">Prefeitura de Barreiras</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/b62c1df0af71157551458f5d035d276f.png" class="lazyload" title="Prefeitura de Barreiras - BA abre processo seletivo com vagas para a Secretaria de Educação"></div>
+<div class="cc">BA</div>
+<div class="cd">1054 vagas até R$ 2.585,35<br><span>Vários Cargos<br><span>Fundamental / Médio / Superior</span></span>
+</div><div class="ce"><span>13/11/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-de-catu-ba-prorroga-inscricoes-do-concurso-publico-para-diversos-cargos" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-catu-ba-prorroga-inscricoes-do-concurso-publico-para-diversos-cargos" title="Prefeitura de Catu - BA prorroga inscrições do concurso público para diversos cargos" rel="bookmark" style="display:block;">Prefeitura de Catu</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/6fac2a51cea2481385d327f344acca41.png" class="lazyload" title="Prefeitura de Catu - BA prorroga inscrições do concurso público para diversos cargos"></div>
+<div class="cc">BA</div>
+<div class="cd">148 vagas até R$ 4.690,16<br><span>Vários Cargos<br><span>Médio / Superior</span></span>
+</div><div class="ce"><span>Prorrogado até<br>12/11/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-de-itiuba-ba-abre-processo-seletivo-para-profissionais-de-saude" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-itiuba-ba-abre-processo-seletivo-para-profissionais-de-saude" title="Prefeitura de Itiúba - BA abre processo seletivo para profissionais de saúde" rel="bookmark" style="display:block;">Prefeitura de Itiúba</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/2ea523557d9b4ad86d7baa45db58d384.png" class="lazyload" title="Prefeitura de Itiúba - BA abre processo seletivo para profissionais de saúde"></div>
+<div class="cc">BA</div>
+<div class="cd">65 vagas até R$ 4.318,18<br><span>Vários Cargos<br><span>Médio / Técnico / Superior</span></span>
+</div><div class="ce"><span>22/11/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-de-luis-eduardo-magalhaes-ba-abre-processo-seletivo-para-diversos-cargos" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-luis-eduardo-magalhaes-ba-abre-processo-seletivo-para-diversos-cargos" title="Prefeitura de Luís Eduardo Magalhães - BA abre processo seletivo para diversos cargos" rel="bookmark" style="display:block;">Prefeitura de Luís Eduardo Magalhães</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/38ab126bb908baf7d1fff99ede0a2ebc.png" class="lazyload" title="Prefeitura de Luís Eduardo Magalhães - BA abre processo seletivo para diversos cargos"></div>
+<div class="cc">BA</div>
+<div class="cd">2355 vagas até R$ 9.216,90<br><span>Vários Cargos<br><span>Fundamental / Médio / Técnico / Superior</span></span>
+</div><div class="ce"><span>15/11/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-de-mairi-ba-abre-concurso-publico-com-vagas-na-saude-e-educacao" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-mairi-ba-abre-concurso-publico-com-vagas-na-saude-e-educacao" title="Prefeitura de Mairi - BA abre concurso público com vagas na saúde e educação" rel="bookmark" style="display:block;">Prefeitura de Mairi</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/0c8001929de6941822b0c367c8263e4b.png" class="lazyload" title="Prefeitura de Mairi - BA abre concurso público com vagas na saúde e educação"></div>
+<div class="cc">BA</div>
+<div class="cd">20 vagas até R$ 3.242,00<br><span>Vários Cargos<br><span>Médio / Técnico / Superior</span></span>
+</div><div class="ce"><span>23/11/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="ea" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-de-rio-real-ba-retifica-editais-de-concursos-e-de-processo-seletivo" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-rio-real-ba-retifica-editais-de-concursos-e-de-processo-seletivo" title="Prefeitura de Rio Real - BA retifica editais de concursos e de processo seletivo" rel="bookmark" style="display:block;">Prefeitura de Rio Real</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/1fa5bd70ac110892197c436625f67186.png" class="lazyload" title="Prefeitura de Rio Real - BA retifica editais de concursos e de processo seletivo"></div>
+<div class="cc">BA</div>
+<div class="cd">148 vagas até R$ 4.430,06<br><span>Vários Cargos<br><span>Fundamental / Médio / Superior</span></span>
+</div><div class="ce"><span>Prorrogado até<br>29/10/2026</span></div>
+<div class="clear"></div>
+</div><span class="l_ap2"><a href="https://www.pciconcursos.com.br/apostilas/prefeitura-de-rio-real-ba" rel="bookmark"><i class="fa-regular fa-book"></i> apostila específica</a></span></div>
+<div class="ea" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-de-salvador-ba-abre-concurso-publico-para-guardas-civis-municipais" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-salvador-ba-abre-concurso-publico-para-guardas-civis-municipais" title="Prefeitura de Salvador - BA abre concurso público para guardas civis municipais" rel="bookmark" style="display:block;">Prefeitura de Salvador</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/3fb650eb91d875acebded88eda16e6eb.png" class="lazyload" title="Prefeitura de Salvador - BA abre concurso público para guardas civis municipais"></div>
+<div class="cc">BA</div>
+<div class="cd">50 vagas até R$ 3.546,42<br><span>Guarda Civil Municipal<br><span>Ensino Médio</span></span>
+</div><div class="ce"><span>30/10/2026</span></div>
+<div class="clear"></div>
+</div><span class="l_ap2"><a href="https://www.pciconcursos.com.br/apostilas/prefeitura-de-salvador-ba" rel="bookmark"><i class="fa-regular fa-book"></i> apostila específica</a></span></div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-de-tucano-ba-abre-processo-seletivo-com-83-vagas" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-tucano-ba-abre-processo-seletivo-com-83-vagas" title="Prefeitura de Tucano - BA abre processo seletivo com 83 vagas" rel="bookmark" style="display:block;">Prefeitura de Tucano</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/64a2a1b8aac2320bfaecfbd1938621b2.png" class="lazyload" title="Prefeitura de Tucano - BA abre processo seletivo com 83 vagas"></div>
+<div class="cc">BA</div>
+<div class="cd">83 vagas até R$ 3.000,00<br><span>Vários Cargos<br><span>Médio / Superior</span></span>
+</div><div class="ce"><span>25/11/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/saeb-ba-abre-concurso-publico-para-especialista-em-politicas-publicas-e-gestao-governamental" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/saeb-ba-abre-concurso-publico-para-especialista-em-politicas-publicas-e-gestao-governamental" title="SAEB - BA abre concurso público para Especialista em Políticas Públicas e Gestão Governamental" rel="bookmark" style="display:block;">SRH - Superintendência de Recursos Humanos e SAEB - Secretaria de Administração</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/26acd0f646e066d9873fd090dfd91984.png" class="lazyload" title="SAEB - BA abre concurso público para Especialista em Políticas Públicas e Gestão Governamental"></div>
+<div class="cc">BA</div>
+<div class="cd">50 vagas até R$ 10.860,62<br><span>Especialista em Políticas Públicas e Gestão Governamental<br><span>Superior</span></span>
+</div><div class="ce"><span>11/11/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="ea" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/ufba-ba-publica-retificacoes-de-concurso-publico-para-tecnicos-administrativos-em-educacao" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/ufba-ba-publica-retificacoes-de-concurso-publico-para-tecnicos-administrativos-em-educacao" title="UFBA - BA publica retificações de concurso público para técnicos-administrativos em educação" rel="bookmark" style="display:block;">UFBA - Universidade Federal da Bahia</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/3ec1440543ae4979195a713fa73a71db.png" class="lazyload" title="UFBA - BA publica retificações de concurso público para técnicos-administrativos em educação"></div>
+<div class="cc">BA</div>
+<div class="cd">147 vagas até R$ 5.215,39<br><span>Vários Cargos<br><span>Médio / Técnico / Superior</span></span>
+</div><div class="ce"><span>Prorrogado até<br>06/11/2026</span></div>
+<div class="clear"></div>
+</div><span class="l_ap2"><a href="https://www.pciconcursos.com.br/apostilas/ufba" rel="bookmark"><i class="fa-regular fa-book"></i> apostila específica</a></span></div>
+<div id="CE" class="ua"><div class="uf">CEARÁ</div><div class="uc">Inscrição até:</div><div class="ud"></div></div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/camara-de-camocim-ce-abre-concurso-publico-com-11-vagas" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/camara-de-camocim-ce-abre-concurso-publico-com-11-vagas" title="Câmara de Camocim - CE abre concurso público com 11 vagas" rel="bookmark" style="display:block;">Câmara de Camocim</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/a73a1714bcf2b53e216c1187a1931c76.png" class="lazyload" title="Câmara de Camocim - CE abre concurso público com 11 vagas"></div>
+<div class="cc">CE</div>
+<div class="cd">11 vagas até R$ 3.800,00<br><span>Vários Cargos<br><span>Fundamental / Médio / Superior</span></span>
+</div><div class="ce"><span>12/11/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/camara-de-ibiapina-ce-abre-concurso-publico-para-cargos-de-nivel-medio" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/camara-de-ibiapina-ce-abre-concurso-publico-para-cargos-de-nivel-medio" title="Câmara de Ibiapina - CE abre concurso público para cargos de nível médio" rel="bookmark" style="display:block;">Câmara de Ibiapina</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/a7c67e6fbfd4ce5d570604ce638e9a9c.png" class="lazyload" title="Câmara de Ibiapina - CE abre concurso público para cargos de nível médio"></div>
+<div class="cc">CE</div>
+<div class="cd">6 vagas até R$ 1.788,77<br><span>Vários Cargos<br><span>Ensino Médio</span></span>
+</div><div class="ce"><span>18/11/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/conscensul-ce-abre-concurso-publico-com-vagas-de-nivel-superior-em-lavras-da-mangabeira" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/conscensul-ce-abre-concurso-publico-com-vagas-de-nivel-superior-em-lavras-da-mangabeira" title="CONSCENSUL - CE abre concurso público com vagas de nível superior em Lavras da Mangabeira" rel="bookmark" style="display:block;">CONSCENSUL - Consórcio Público da Região Sertão Centro Sul</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/a9649914b577daa4090c4632e42870ea.png" class="lazyload" title="CONSCENSUL - CE abre concurso público com vagas de nível superior em Lavras da Mangabeira"></div>
+<div class="cc">CE</div>
+<div class="cd">9 vagas até R$ 5.500,00<br><span>Vários Cargos<br><span>Superior</span></span>
+</div><div class="ce"><span>29/11/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/ifce-abre-processo-seletivo-para-professor-substituto-de-aquicultura-em-acarau" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/ifce-abre-processo-seletivo-para-professor-substituto-de-aquicultura-em-acarau" title="IFCE abre processo seletivo para Professor Substituto de Aquicultura em Acaraú" rel="bookmark" style="display:block;">IFCE - Instituto Federal de Educação, Ciência e Tecnologia do Ceará</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/6360c4b5557558aeb5f47ad7fe6bdc36.png" class="lazyload" title="IFCE abre processo seletivo para Professor Substituto de Aquicultura em Acaraú"></div>
+<div class="cc">CE</div>
+<div class="cd">1 vaga até R$ 8.340,33<br><span>Professor substituto<br><span>Superior</span></span>
+</div><div class="ce"><span>14/11/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/ifce-abre-selecao-para-professor-substituto-de-lingua-espanhola-no-campus-crato" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/ifce-abre-selecao-para-professor-substituto-de-lingua-espanhola-no-campus-crato" title="IFCE abre seleção para professor substituto de Língua Espanhola no campus Crato" rel="bookmark" style="display:block;">IFCE - Instituto Federal de Educação, Ciência e Tecnologia do Ceará</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/6360c4b5557558aeb5f47ad7fe6bdc36.png" class="lazyload" title="IFCE abre seleção para professor substituto de Língua Espanhola no campus Crato"></div>
+<div class="cc">CE</div>
+<div class="cd">1 vaga<br><span>Professor substituto<br><span>Superior</span></span>
+</div><div class="ce"><span>13 a<br>20/11/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-de-aracati-ce-abre-concursos-para-agente-comunitario-de-saude-e-interprete-de-libras" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-aracati-ce-abre-concursos-para-agente-comunitario-de-saude-e-interprete-de-libras" title="Prefeitura de Aracati - CE abre concursos para Agente Comunitário de Saúde e Intérprete de Libras" rel="bookmark" style="display:block;">Prefeitura de Aracati</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/30ce70c9c3b45502a197fdfa53de2760.png" class="lazyload" title="Prefeitura de Aracati - CE abre concursos para Agente Comunitário de Saúde e Intérprete de Libras"></div>
+<div class="cc">CE</div>
+<div class="cd">60 vagas até R$ 3.242,00<br><span>Agente Comunitário de Saúde, Tradutor e Intérprete de Libras<br><span>Médio / Técnico</span></span>
+</div><div class="ce"><span>24/11/2026 a<br>07/01/2027</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-de-boa-viagem-ce-abre-concurso-publico-com-vagas-para-diversas-areas-de-atuacao" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-boa-viagem-ce-abre-concurso-publico-com-vagas-para-diversas-areas-de-atuacao" title="Prefeitura de Boa Viagem - CE abre concurso público com vagas para diversas áreas de atuação" rel="bookmark" style="display:block;">Prefeitura de Boa Viagem</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/3592f6a4cf74218f10f2b9f965522eb4.png" class="lazyload" title="Prefeitura de Boa Viagem - CE abre concurso público com vagas para diversas áreas de atuação"></div>
+<div class="cc">CE</div>
+<div class="cd">1001 vagas até R$ 14.718,92<br><span>Vários Cargos<br><span>Fundamental / Médio / Técnico / Superior</span></span>
+</div><div class="ce"><span>07/12/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-de-groairas-ce-reabre-inscricoes-para-concursos-publicos" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-groairas-ce-reabre-inscricoes-para-concursos-publicos" title="Prefeitura de Groaíras - CE reabre inscrições para concursos públicos" rel="bookmark" style="display:block;">Prefeitura de Groaíras</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/91a3c6ba799a5bf37bf4f1ad00b84534.png" class="lazyload" title="Prefeitura de Groaíras - CE reabre inscrições para concursos públicos"></div>
+<div class="cc">CE</div>
+<div class="cd">72 vagas até R$ 11.000,00<br><span>Vários Cargos<br><span>Fundamental / Médio / Técnico / Superior</span></span>
+</div><div class="ce"><span>Reaberto até<br>15/11/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-de-groairas-ce-reabre-inscricoes-de-concurso-para-agentes-de-saude-e-de-endemias" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-groairas-ce-reabre-inscricoes-de-concurso-para-agentes-de-saude-e-de-endemias" title="Prefeitura de Groaíras - CE reabre inscrições de concurso para agentes de saúde e de endemias" rel="bookmark" style="display:block;">Prefeitura de Groaíras</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/91a3c6ba799a5bf37bf4f1ad00b84534.png" class="lazyload" title="Prefeitura de Groaíras - CE reabre inscrições de concurso para agentes de saúde e de endemias"></div>
+<div class="cc">CE</div>
+<div class="cd">9 vagas até R$ 3.242,00<br><span>Agente de Combate às Endemias, Agente Comunitário de Saúde<br><span>Ensino Médio</span></span>
+</div><div class="ce"><span>Reaberto até<br>15/11/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-de-itapipoca-ce-abre-processo-seletivo-para-a-educacao" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-itapipoca-ce-abre-processo-seletivo-para-a-educacao" title="Prefeitura de Itapipoca - CE abre processo seletivo para a educação" rel="bookmark" style="display:block;">Prefeitura de Itapipoca</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/21781a8d44253b0320f576f0335e05b7.png" class="lazyload" title="Prefeitura de Itapipoca - CE abre processo seletivo para a educação"></div>
+<div class="cc">CE</div>
+<div class="cd">688 vagas até R$ 2.565,32<br><span>Vários Cargos<br><span>Médio / Superior</span></span>
+</div><div class="ce"><span>12 a<br>25/11/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-de-jaguaribe-ce-reabre-inscricoes-para-concursos-publicos" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-jaguaribe-ce-reabre-inscricoes-para-concursos-publicos" title="Prefeitura de Jaguaribe - CE reabre inscrições para concursos públicos" rel="bookmark" style="display:block;">Prefeitura de Jaguaribe</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/fe0e314c8cc17fd297c37d2820faf3fd.png" class="lazyload" title="Prefeitura de Jaguaribe - CE reabre inscrições para concursos públicos"></div>
+<div class="cc">CE</div>
+<div class="cd">183 vagas até R$ 12.948,01<br><span>Vários Cargos<br><span>Fundamental / Médio / Técnico / Superior</span></span>
+</div><div class="ce"><span>Reaberto até<br>11/11/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-de-oros-ce-abre-concurso-publico-com-vagas-para-diversas-areas" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-oros-ce-abre-concurso-publico-com-vagas-para-diversas-areas" title="Prefeitura de Orós - CE abre concurso público com vagas para diversas áreas" rel="bookmark" style="display:block;">Prefeitura de Orós</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/ff32b780fdb7299ddab3ecc298badde8.png" class="lazyload" title="Prefeitura de Orós - CE abre concurso público com vagas para diversas áreas"></div>
+<div class="cc">CE</div>
+<div class="cd">95 vagas até R$ 3.606,93<br><span>Vários Cargos<br><span>Fundamental / Médio / Superior</span></span>
+</div><div class="ce"><span>22/11/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-de-quixada-ce-abre-processo-seletivo-com-vagas-imediatas-e-cadastro-de-reserva" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-quixada-ce-abre-processo-seletivo-com-vagas-imediatas-e-cadastro-de-reserva" title="Prefeitura de Quixadá - CE abre processo seletivo com vagas imediatas e cadastro de reserva" rel="bookmark" style="display:block;">Prefeitura de Quixadá</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/0680d8c82613e7b23b4e8f8c08c95a8d.png" class="lazyload" title="Prefeitura de Quixadá - CE abre processo seletivo com vagas imediatas e cadastro de reserva"></div>
+<div class="cc">CE</div>
+<div class="cd">411 vagas até R$ 3.138,00<br><span>Vários Cargos<br><span>Fundamental / Médio / Técnico / Superior</span></span>
+</div><div class="ce"><span>16/11/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="ea" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-de-ubajara-ce-publica-retificacao-de-concurso-publico" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-ubajara-ce-publica-retificacao-de-concurso-publico" title="Prefeitura de Ubajara - CE publica retificação de concurso público" rel="bookmark" style="display:block;">Prefeitura de Ubajara</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/f58c4bd8ea3468cc00d5ffaf03a7dbd6.png" class="lazyload" title="Prefeitura de Ubajara - CE publica retificação de concurso público"></div>
+<div class="cc">CE</div>
+<div class="cd">60 vagas até R$ 3.242,00<br><span>Vários Cargos<br><span>Fundamental / Médio / Superior</span></span>
+</div><div class="ce"><span>01/11/2026</span></div>
+<div class="clear"></div>
+</div><span class="l_ap2"><a href="https://www.pciconcursos.com.br/apostilas/prefeitura-de-ubajara-ce" rel="bookmark"><i class="fa-regular fa-book"></i> apostila específica</a></span></div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/unilab-ce-abre-concurso-publico-com-vagas-para-professores-do-magisterio-superior" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/unilab-ce-abre-concurso-publico-com-vagas-para-professores-do-magisterio-superior" title="Unilab - CE abre concurso público com vagas para professores do magistério superior" rel="bookmark" style="display:block;">Unilab - Universidade da Integração Internacional da Lusofonia Afro-Brasileira</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/05409f5e111d372748707aecba0aee83.png" class="lazyload" title="Unilab - CE abre concurso público com vagas para professores do magistério superior"></div>
+<div class="cc">CE</div>
+<div class="cd">16 vagas até R$ 13.753,96<br><span>Professor do Magistério Superior<br><span>Superior</span></span>
+</div><div class="ce"><span>09/12/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div style="padding:10px; margin:0 auto;"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-2622407619291980" data-ad-slot="4406933812" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
+<div id="MA" class="ua"><div class="uf">MARANHÃO</div><div class="uc">Inscrição até:</div><div class="ud"></div></div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/ifma-abre-processo-seletivo-para-professores-substitutos-no-campus-coelho-neto" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/ifma-abre-processo-seletivo-para-professores-substitutos-no-campus-coelho-neto" title="IFMA abre processo seletivo para professores substitutos no campus Coelho Neto" rel="bookmark" style="display:block;">IFMA - Instituto Federal de Educação, Ciência e Tecnologia do Maranhão</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/6360c4b5557558aeb5f47ad7fe6bdc36.png" class="lazyload" title="IFMA abre processo seletivo para professores substitutos no campus Coelho Neto"></div>
+<div class="cc">MA</div>
+<div class="cd">3 vagas até R$ 8.058,29<br><span>Professor substituto<br><span>Superior</span></span>
+</div><div class="ce"><span>13 a<br>22/11/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-de-formosa-da-serra-negra-ma-abre-concurso-publico-com-vagas-para-professores" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-formosa-da-serra-negra-ma-abre-concurso-publico-com-vagas-para-professores" title="Prefeitura de Formosa da Serra Negra - MA abre concurso público com vagas para professores" rel="bookmark" style="display:block;">Prefeitura de Formosa da Serra Negra</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/3874e2a57f132f31c233ccc3c74f5b6a.png" class="lazyload" title="Prefeitura de Formosa da Serra Negra - MA abre concurso público com vagas para professores"></div>
+<div class="cc">MA</div>
+<div class="cd">60 vagas<br><span>Professor do Ensino Fundamental<br><span>Superior</span></span>
+</div><div class="ce"><span>16/11/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-de-itinga-do-maranhao-ma-abre-processo-seletivo-para-professores" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-itinga-do-maranhao-ma-abre-processo-seletivo-para-professores" title="Prefeitura de Itinga do Maranhão - MA abre processo seletivo para professores" rel="bookmark" style="display:block;">Prefeitura de Itinga do Maranhão</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/e496cfd834c7890e18a337c019e960d9.png" class="lazyload" title="Prefeitura de Itinga do Maranhão - MA abre processo seletivo para professores"></div>
+<div class="cc">MA</div>
+<div class="cd">33 vagas<br><span>Professor de Educação Infantil, Professor de Ensino Fundamental<br><span>Superior</span></span>
+</div><div class="ce"><span>02 a<br>15/01/2027</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-de-ribeiraozinho-do-maranhao-ma-publica-editais-de-concurso-e-processo-seletivo" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-ribeiraozinho-do-maranhao-ma-publica-editais-de-concurso-e-processo-seletivo" title="Prefeitura de Ribeirãozinho do Maranhão - MA publica editais de concurso e processo seletivo" rel="bookmark" style="display:block;">Prefeitura de Ribeirãozinho do Maranhão</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/de296c0cfd461708b57187dce5463dc2.png" class="lazyload" title="Prefeitura de Ribeirãozinho do Maranhão - MA publica editais de concurso e processo seletivo"></div>
+<div class="cc">MA</div>
+<div class="cd">211 vagas até R$ 6.500,00<br><span>Vários Cargos<br><span>Fundamental / Médio / Técnico / Superior</span></span>
+</div><div class="ce"><span>01/12/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-de-sao-francisco-do-brejao-ma-abre-concurso-publico-para-professor-de-educacao-infantil" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-sao-francisco-do-brejao-ma-abre-concurso-publico-para-professor-de-educacao-infantil" title="Prefeitura de São Francisco do Brejão - MA abre concurso público para Professor de Educação Infantil" rel="bookmark" style="display:block;">Prefeitura de São Francisco do Brejão</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/0725f23960d703e859b2c56636e53617.png" class="lazyload" title="Prefeitura de São Francisco do Brejão - MA abre concurso público para Professor de Educação Infantil"></div>
+<div class="cc">MA</div>
+<div class="cd">13 vagas até R$ 6.867,50<br><span>Professor de Educação Infantil<br><span>Superior</span></span>
+</div><div class="ce"><span>17/11/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/seap-ma-abre-selecoes-para-cadastro-de-reserva-em-varias-unidades-prisionais" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/seap-ma-abre-selecoes-para-cadastro-de-reserva-em-varias-unidades-prisionais" title="SEAP - MA abre seleções para cadastro de reserva em várias unidades prisionais" rel="bookmark" style="display:block;">SEAP - Secretaria de Estado de Administração Penitenciária</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/db5cb9d2f69fbdfab82391b60c986cea.png" class="lazyload" title="SEAP - MA abre seleções para cadastro de reserva em várias unidades prisionais"></div>
+<div class="cc">MA</div>
+<div class="cd">Cadastro de reserva até R$ 3.952,58<br><span>Vários Cargos<br><span>Médio / Técnico / Superior</span></span>
+</div><div class="ce"><span>17/11/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/uema-abre-selecoes-para-o-cargo-de-professor-substituto-em-ze-doca-e-pinheiro" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/uema-abre-selecoes-para-o-cargo-de-professor-substituto-em-ze-doca-e-pinheiro" title="UEMA abre seleções para o cargo de professor substituto em Zé Doca e Pinheiro" rel="bookmark" style="display:block;">UEMA - Universidade Estadual do Maranhão</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/fa9a2468310cedb3a0290d78783a43c5.png" class="lazyload" title="UEMA abre seleções para o cargo de professor substituto em Zé Doca e Pinheiro"></div>
+<div class="cc">MA</div>
+<div class="cd">8 vagas até R$ 3.624,64<br><span>Professor Substituto<br><span>Superior</span></span>
+</div><div class="ce"><span>11/11/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/uema-abre-processos-seletivos-para-professor-substituto-em-sao-luis-coelho-neto-e-sao-bento" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/uema-abre-processos-seletivos-para-professor-substituto-em-sao-luis-coelho-neto-e-sao-bento" title="UEMA abre processos seletivos para professor substituto em São Luís, Coelho Neto e São Bento" rel="bookmark" style="display:block;">UEMA - Universidade Estadual do Maranhão</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/fa9a2468310cedb3a0290d78783a43c5.png" class="lazyload" title="UEMA abre processos seletivos para professor substituto em São Luís, Coelho Neto e São Bento"></div>
+<div class="cc">MA</div>
+<div class="cd">9 vagas até R$ 6.886,82<br><span>Professor substituto<br><span>Superior</span></span>
+</div><div class="ce"><span>11/11/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/uema-abre-processo-seletivo-para-professores-substitutos-em-coelho-neto" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/uema-abre-processo-seletivo-para-professores-substitutos-em-coelho-neto" title="UEMA abre processo seletivo para professores substitutos em Coelho Neto" rel="bookmark" style="display:block;">UEMA - Universidade Estadual do Maranhão</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/fa9a2468310cedb3a0290d78783a43c5.png" class="lazyload" title="UEMA abre processo seletivo para professores substitutos em Coelho Neto"></div>
+<div class="cc">MA</div>
+<div class="cd">4 vagas até R$ 6.886,82<br><span>Professor Substituto<br><span>Superior</span></span>
+</div><div class="ce"><span>11/11/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/uema-abre-processo-seletivo-para-professores-substitutos-em-balsas" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/uema-abre-processo-seletivo-para-professores-substitutos-em-balsas" title="UEMA abre processo seletivo para professores substitutos em Balsas" rel="bookmark" style="display:block;">UEMA - Universidade Estadual do Maranhão</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/fa9a2468310cedb3a0290d78783a43c5.png" class="lazyload" title="UEMA abre processo seletivo para professores substitutos em Balsas"></div>
+<div class="cc">MA</div>
+<div class="cd">3 vagas até R$ 6.886,82<br><span>Professor Substituto<br><span>Superior</span></span>
+</div><div class="ce"><span>13/11/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/uema-abre-9-processos-seletivos-para-professores-substitutos" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/uema-abre-9-processos-seletivos-para-professores-substitutos" title="UEMA abre 9 processos seletivos para professores substitutos" rel="bookmark" style="display:block;">UEMA - Universidade Estadual do Maranhão</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/fa9a2468310cedb3a0290d78783a43c5.png" class="lazyload" title="UEMA abre 9 processos seletivos para professores substitutos"></div>
+<div class="cc">MA</div>
+<div class="cd">29 vagas até R$ 6.886,82<br><span>Professor Substituto<br><span>Superior</span></span>
+</div><div class="ce"><span>18/11/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/uema-abre-selecao-para-professores-substitutos-no-departamento-de-geografia-em-sao-luis" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/uema-abre-selecao-para-professores-substitutos-no-departamento-de-geografia-em-sao-luis" title="UEMA abre seleção para professores substitutos no Departamento de Geografia em São Luís" rel="bookmark" style="display:block;">UEMA - Universidade Estadual do Maranhão</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/fa9a2468310cedb3a0290d78783a43c5.png" class="lazyload" title="UEMA abre seleção para professores substitutos no Departamento de Geografia em São Luís"></div>
+<div class="cc">MA</div>
+<div class="cd">5 vagas até R$ 6.886,82<br><span>Professor Substituto<br><span>Superior</span></span>
+</div><div class="ce"><span>18/11/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/uema-abre-selecoes-para-professores-substitutos-no-campus-sao-luis" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/uema-abre-selecoes-para-professores-substitutos-no-campus-sao-luis" title="UEMA abre seleções para professores substitutos no campus São Luís" rel="bookmark" style="display:block;">UEMA - Universidade Estadual do Maranhão</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/fa9a2468310cedb3a0290d78783a43c5.png" class="lazyload" title="UEMA abre seleções para professores substitutos no campus São Luís"></div>
+<div class="cc">MA</div>
+<div class="cd">11 vagas até R$ 3.624,64<br><span>Professor substituto<br><span>Superior</span></span>
+</div><div class="ce"><span>18/11/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div id="PB" class="ua"><div class="uf">PARAÍBA</div><div class="uc">Inscrição até:</div><div class="ud"></div></div>
+<div class="da" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/dpe-pb-abre-concurso-publico-com-salarios-de-ate-5197" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/dpe-pb-abre-concurso-publico-com-salarios-de-ate-5197" title="DPE - PB abre concurso público com salários de até R$ 5.197,50" rel="bookmark" style="display:block;">DPE - Defensoria Pública do Estado da Paraíba</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/cf2d489a1f98765ab1743a4e020ac5dd.png" class="lazyload" title="DPE - PB abre concurso público com salários de até R$ 5.197,50"></div>
+<div class="cc">PB</div>
+<div class="cd">20 vagas até R$ 5.197,50<br><span>Vários Cargos<br><span>Médio / Superior</span></span>
+</div><div class="ce"><span>13/11/2026</span></div>
+<div class="clear"></div>
+</div><span class="l_ap2"><a href="https://www.pciconcursos.com.br/apostilas/dpe-pb" rel="bookmark"><i class="fa-regular fa-book"></i> apostila específica</a></span></div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/camara-de-areia-pb-abre-concurso-para-auxiliar-de-servicos-gerais-e-auxiliar-administrativo" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/camara-de-areia-pb-abre-concurso-para-auxiliar-de-servicos-gerais-e-auxiliar-administrativo" title="Câmara de Areia - PB abre concurso para Auxiliar de Serviços Gerais e Auxiliar Administrativo" rel="bookmark" style="display:block;">Câmara de Areia</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/ddb0181f1754269d5eeea866dd786b66.png" class="lazyload" title="Câmara de Areia - PB abre concurso para Auxiliar de Serviços Gerais e Auxiliar Administrativo"></div>
+<div class="cc">PB</div>
+<div class="cd">4 vagas até R$ 1.621,00<br><span>Auxiliar de Serviços Gerais, Auxiliar Administrativo<br><span>Fundamental / Médio</span></span>
+</div><div class="ce"><span>29/11/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/camara-de-guarabira-pb-abre-concurso-publico-com-salarios-de-ate-3354" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/camara-de-guarabira-pb-abre-concurso-publico-com-salarios-de-ate-3354" title="Câmara de Guarabira - PB abre concurso público com salários de até R$ 3.354,70" rel="bookmark" style="display:block;">Câmara de Guarabira</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/f3629d8bc1cfcce016a546a672ebf93f.png" class="lazyload" title="Câmara de Guarabira - PB abre concurso público com salários de até R$ 3.354,70"></div>
+<div class="cc">PB</div>
+<div class="cd">5 vagas até R$ 3.354,70<br><span>Vários Cargos<br><span>Fundamental / Médio / Superior</span></span>
+</div><div class="ce"><span>22/11/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-de-agua-branca-pb-republica-editais-de-concursos-publicos" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-agua-branca-pb-republica-editais-de-concursos-publicos" title="Prefeitura de Água Branca - PB republica editais de concursos públicos" rel="bookmark" style="display:block;">Prefeitura de Água Branca</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/a5dcd8352489be0cc3780316f75bb5e9.png" class="lazyload" title="Prefeitura de Água Branca - PB republica editais de concursos públicos"></div>
+<div class="cc">PB</div>
+<div class="cd">24 vagas até R$ 3.242,00<br><span>Vários Cargos<br><span>Médio / Superior</span></span>
+</div><div class="ce"><span>15/11/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-de-baia-da-traicao-pb-abre-concurso-publico-com-vagas-em-diversos-cargos" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-baia-da-traicao-pb-abre-concurso-publico-com-vagas-em-diversos-cargos" title="Prefeitura de Baía da Traição - PB abre concurso público com vagas em diversos cargos" rel="bookmark" style="display:block;">Prefeitura de Baía da Traição</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/c02d518191da8e805ef3df22fd35c70b.png" class="lazyload" title="Prefeitura de Baía da Traição - PB abre concurso público com vagas em diversos cargos"></div>
+<div class="cc">PB</div>
+<div class="cd">117 vagas até R$ 10.000,00<br><span>Vários Cargos<br><span>Fundamental / Médio / Técnico / Superior</span></span>
+</div><div class="ce"><span>17/11 a<br>16/12/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-de-itapororoca-pb-abre-concurso-com-salarios-de-ate-10000" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-itapororoca-pb-abre-concurso-com-salarios-de-ate-10000" title="Prefeitura de Itapororoca - PB abre concurso com salários de até R$ 10.000,00" rel="bookmark" style="display:block;">Prefeitura de Itapororoca</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/3fcd22351a646ebd25db3611c0fe6603.png" class="lazyload" title="Prefeitura de Itapororoca - PB abre concurso com salários de até R$ 10.000,00"></div>
+<div class="cc">PB</div>
+<div class="cd">175 vagas até R$ 10.000,00<br><span>Vários Cargos<br><span>Fundamental / Médio / Técnico / Superior</span></span>
+</div><div class="ce"><span>20/11/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-de-natuba-pb-abre-concurso-publico-para-diversos-cargos" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-natuba-pb-abre-concurso-publico-para-diversos-cargos" title="Prefeitura de Natuba - PB abre concurso público para diversos cargos" rel="bookmark" style="display:block;">Prefeitura de Natuba</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/de762b3b2ce8a2e53b2ed2164d62f7f8.png" class="lazyload" title="Prefeitura de Natuba - PB abre concurso público para diversos cargos"></div>
+<div class="cc">PB</div>
+<div class="cd">141 vagas até R$ 3.988,96<br><span>Vários Cargos<br><span>Fundamental / Médio / Superior</span></span>
+</div><div class="ce"><span>12/11 a<br>13/12/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-de-parari-pb-abre-concurso-publico-com-salarios-de-ate-10000" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-parari-pb-abre-concurso-publico-com-salarios-de-ate-10000" title="Prefeitura de Parari - PB abre concurso público com salários de até R$ 10.000,00" rel="bookmark" style="display:block;">Prefeitura de Parari</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/bf0ded674ba6cc93a54db15eaaa4d7aa.png" class="lazyload" title="Prefeitura de Parari - PB abre concurso público com salários de até R$ 10.000,00"></div>
+<div class="cc">PB</div>
+<div class="cd">29 vagas até R$ 10.000,00<br><span>Vários Cargos<br><span>Fundamental / Médio / Técnico / Superior</span></span>
+</div><div class="ce"><span>09/12/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-de-serra-grande-pb-retifica-concurso-publico-com-vagas-para-diversos-cargos" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-serra-grande-pb-retifica-concurso-publico-com-vagas-para-diversos-cargos" title="Prefeitura de Serra Grande - PB retifica concurso público com vagas para diversos cargos" rel="bookmark" style="display:block;">Prefeitura de Serra Grande</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/d4bc07996c2174b7499dd30bf6d50ab7.png" class="lazyload" title="Prefeitura de Serra Grande - PB retifica concurso público com vagas para diversos cargos"></div>
+<div class="cc">PB</div>
+<div class="cd">41 vagas até R$ 3.651,00<br><span>Vários Cargos<br><span>Fundamental / Médio / Técnico / Superior</span></span>
+</div><div class="ce"><span>29/11/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/tjpb-retifica-concurso-publico-para-analistas-judiciarios" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/tjpb-retifica-concurso-publico-para-analistas-judiciarios" title="TJPB retifica concurso público para analistas judiciários" rel="bookmark" style="display:block;">TJPB - Tribunal de Justiça do Estado da Paraíba</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/f0bc45125e82b405a0a2235e199931d9.png" class="lazyload" title="TJPB retifica concurso público para analistas judiciários"></div>
+<div class="cc">PB</div>
+<div class="cd">50 vagas até R$ 7.526,14<br><span>Analista Judiciário, Contabilidade<br><span>Superior</span></span>
+</div><div class="ce"><span>18/11/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div style="padding:10px; margin:0 auto;"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-2622407619291980" data-ad-slot="4406933812" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
+<div id="PE" class="ua"><div class="uf">PERNAMBUCO</div><div class="uc">Inscrição até:</div><div class="ud"></div></div>
+<div class="da" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/secretaria-de-defesa-social-pe-retifica-concurso-com-570-vagas-para-bombeiros" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/secretaria-de-defesa-social-pe-retifica-concurso-com-570-vagas-para-bombeiros" title="Secretaria de Defesa Social - PE retifica concurso com 570 vagas para Bombeiros" rel="bookmark" style="display:block;">CBM - Corpo de Bombeiros Militar</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/0c28e0a34e0063d114b5f2dfc14c3705.png" class="lazyload" title="Secretaria de Defesa Social - PE retifica concurso com 570 vagas para Bombeiros"></div>
+<div class="cc">PE</div>
+<div class="cd">570 vagas até R$ 12.937,33<br><span>Soldado, 2º Tenente<br><span>Médio / Superior</span></span>
+</div><div class="ce"><span>Prorrogado até<br>23/11/2026</span></div>
+<div class="clear"></div>
+</div><span class="l_ap2"><a href="https://www.pciconcursos.com.br/apostilas/corpo-de-bombeiros-pe" rel="bookmark"><i class="fa-regular fa-book"></i> apostila específica</a></span></div>
+<div class="da" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/secretaria-de-defesa-social-e-de-administracao-pe-retificam-concurso-para-a-policia-civil" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/secretaria-de-defesa-social-e-de-administracao-pe-retificam-concurso-para-a-policia-civil" title="Secretaria de Defesa Social e de Administração - PE retificam concurso para a Polícia Civil" rel="bookmark" style="display:block;">PC - Polícia Civil</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/36ff12caca1930152743d7eea8292080.png" class="lazyload" title="Secretaria de Defesa Social e de Administração - PE retificam concurso para a Polícia Civil"></div>
+<div class="cc">PE</div>
+<div class="cd">1.315 vagas até R$ 13.560,00<br><span>Agente de Polícia, Delegado de Polícia, Escrivão de Polícia<br><span>Superior</span></span>
+</div><div class="ce"><span>16/12/2026</span></div>
+<div class="clear"></div>
+</div><span class="l_ap2"><a href="https://www.pciconcursos.com.br/apostilas/policia-civil-pe" rel="bookmark"><i class="fa-regular fa-book"></i> apostila específica</a></span></div>
+<div class="da" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/pmpe-altera-periodo-de-inscricao-para-concurso-publico-de-soldados-e-oficiais" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/pmpe-altera-periodo-de-inscricao-para-concurso-publico-de-soldados-e-oficiais" title="PMPE altera período de inscrição para concurso público de soldados e oficiais" rel="bookmark" style="display:block;">PMPE - Polícia Militar de Pernambuco</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/0c28e0a34e0063d114b5f2dfc14c3705.png" class="lazyload" title="PMPE altera período de inscrição para concurso público de soldados e oficiais"></div>
+<div class="cc">PE</div>
+<div class="cd">1320 vagas até R$ 12.937,33<br><span>Soldado, 2º Tenente<br><span>Médio / Superior</span></span>
+</div><div class="ce"><span>Prorrogado até<br>23/11/2026</span></div>
+<div class="clear"></div>
+</div><span class="l_ap2"><a href="https://www.pciconcursos.com.br/apostilas/policia-militar-pe" rel="bookmark"><i class="fa-regular fa-book"></i> apostila específica</a></span></div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/camara-de-petrolina-pe-abre-concurso-publico-com-salarios-de-ate-8561" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/camara-de-petrolina-pe-abre-concurso-publico-com-salarios-de-ate-8561" title="Câmara de Petrolina - PE abre concurso público com salários de até R$ 8.561,42" rel="bookmark" style="display:block;">Câmara de Petrolina</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/d51ab94d154f371003912f9a9d3a89ae.png" class="lazyload" title="Câmara de Petrolina - PE abre concurso público com salários de até R$ 8.561,42"></div>
+<div class="cc">PE</div>
+<div class="cd">17 vagas até R$ 8.561,42<br><span>Analista Legislativo, Procurador, Técnico Legislativo<br><span>Médio / Superior</span></span>
+</div><div class="ce"><span>05/12/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-de-ferreiros-pe-abre-concurso-publico-com-vagas-para-diversas-areas" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-ferreiros-pe-abre-concurso-publico-com-vagas-para-diversas-areas" title="Prefeitura de Ferreiros - PE abre concurso público com vagas para diversas áreas" rel="bookmark" style="display:block;">Prefeitura de Ferreiros</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/fd21c448f9fb951e01cb0c2600e5336b.png" class="lazyload" title="Prefeitura de Ferreiros - PE abre concurso público com vagas para diversas áreas"></div>
+<div class="cc">PE</div>
+<div class="cd">57 vagas até R$ 4.179,47<br><span>Vários Cargos<br><span>Fundamental / Médio / Técnico / Superior</span></span>
+</div><div class="ce"><span>19/11/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-de-floresta-pe-publica-retificacao-de-concurso-publico" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-floresta-pe-publica-retificacao-de-concurso-publico" title="Prefeitura de Floresta - PE publica retificação de concurso público" rel="bookmark" style="display:block;">Prefeitura de Floresta</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/3bf5ba87c155c9781b2b4c40753f1193.png" class="lazyload" title="Prefeitura de Floresta - PE publica retificação de concurso público"></div>
+<div class="cc">PE</div>
+<div class="cd">431 vagas até R$ 8.000,00<br><span>Vários Cargos<br><span>Fundamental / Médio / Técnico / Superior</span></span>
+</div><div class="ce"><span>Reaberto até<br>12/11/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-de-goiana-pe-retifica-edital-de-selecao-publica" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-goiana-pe-retifica-edital-de-selecao-publica" title="Prefeitura de Goiana - PE retifica edital de seleção pública" rel="bookmark" style="display:block;">Prefeitura de Goiana</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/e10fff3cca717945722d5dca30d791b6.png" class="lazyload" title="Prefeitura de Goiana - PE retifica edital de seleção pública"></div>
+<div class="cc">PE</div>
+<div class="cd">166 vagas até R$ 8.926,43<br><span>Vários Cargos<br><span>Médio / Técnico / Superior</span></span>
+</div><div class="ce"><span>17/11/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-de-moreilandia-pe-retifica-dois-concursos-publicos" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-moreilandia-pe-retifica-dois-concursos-publicos" title="Prefeitura de Moreilândia - PE retifica dois concursos públicos" rel="bookmark" style="display:block;">Prefeitura de Moreilândia</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/bc9081c54c3d09e7079a311bdec270a3.png" class="lazyload" title="Prefeitura de Moreilândia - PE retifica dois concursos públicos"></div>
+<div class="cc">PE</div>
+<div class="cd">381 vagas até R$ 10.000,00<br><span>Vários Cargos<br><span>Médio / Técnico / Superior</span></span>
+</div><div class="ce"><span>Reaberto até<br>03/12/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-de-sao-caetano-pe-abre-concurso-publico-com-salarios-de-ate-3242" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-sao-caetano-pe-abre-concurso-publico-com-salarios-de-ate-3242" title="Prefeitura de São Caetano - PE abre concurso público com salários de até R$ 3.242,00" rel="bookmark" style="display:block;">Prefeitura de São Caetano</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/ede46848f34aaacc73f63c25ee2586bb.png" class="lazyload" title="Prefeitura de São Caetano - PE abre concurso público com salários de até R$ 3.242,00"></div>
+<div class="cc">PE</div>
+<div class="cd">46 vagas até R$ 3.242,00<br><span>Vários Cargos<br><span>Médio / Superior</span></span>
+</div><div class="ce"><span>10/12/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="ea" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-de-trindade-pe-divulga-edital-retificado-de-concurso-publico" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-trindade-pe-divulga-edital-retificado-de-concurso-publico" title="Prefeitura de Trindade - PE divulga edital retificado de concurso público" rel="bookmark" style="display:block;">Prefeitura do Município de Trindade</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/73cda4e17b28405e34944b4ef0ce0cd6.png" class="lazyload" title="Prefeitura de Trindade - PE divulga edital retificado de concurso público"></div>
+<div class="cc">PE</div>
+<div class="cd">353 vagas até R$ 6.600,00<br><span>Vários Cargos<br><span>Médio / Técnico / Superior</span></span>
+</div><div class="ce"><span>Prorrogado até<br>04/11/2026</span></div>
+<div class="clear"></div>
+</div><span class="l_ap2"><a href="https://www.pciconcursos.com.br/apostilas/prefeitura-de-trindade-pe" rel="bookmark"><i class="fa-regular fa-book"></i> apostila específica</a></span></div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/seap-pe-abre-concurso-publico-com-700-vagas-para-policial-penal" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/seap-pe-abre-concurso-publico-com-700-vagas-para-policial-penal" title="SEAP - PE abre concurso público com 700 vagas para policial penal" rel="bookmark" style="display:block;">SEAP - Secretaria de Administração Penitenciária e Ressocialização</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/36ff12caca1930152743d7eea8292080.png" class="lazyload" title="SEAP - PE abre concurso público com 700 vagas para policial penal"></div>
+<div class="cc">PE</div>
+<div class="cd">700 vagas até R$ 5.667,92<br><span>Policial Penal<br><span>Superior</span></span>
+</div><div class="ce"><span>12/11/2026 a<br>04/01/2027</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div id="PI" class="ua"><div class="uf">PIAUÍ</div><div class="uc">Inscrição até:</div><div class="ud"></div></div>
+<div class="da" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-de-canto-do-buriti-pi-retifica-edital-de-concurso-publico" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-canto-do-buriti-pi-retifica-edital-de-concurso-publico" title="Prefeitura de Canto do Buriti - PI retifica edital de concurso público" rel="bookmark" style="display:block;">Prefeitura de Canto do Buriti</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/df59e3cd881de12af4235a4189375eb1.png" class="lazyload" title="Prefeitura de Canto do Buriti - PI retifica edital de concurso público"></div>
+<div class="cc">PI</div>
+<div class="cd">257 vagas até R$ 16.210,00<br><span>Vários Cargos<br><span>Fundamental / Médio / Técnico / Superior</span></span>
+</div><div class="ce"><span>26/11/2026</span></div>
+<div class="clear"></div>
+</div><span class="l_ap2"><a href="https://www.pciconcursos.com.br/apostilas/prefeitura-de-canto-do-buriti-pi" rel="bookmark"><i class="fa-regular fa-book"></i> apostila específica</a></span></div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/camara-de-dom-inocencio-pi-abre-concurso-publico-com-salarios-de-ate-6000" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/camara-de-dom-inocencio-pi-abre-concurso-publico-com-salarios-de-ate-6000" title="Câmara de Dom Inocêncio - PI abre concurso público com salários de até R$ 6.000,00" rel="bookmark" style="display:block;">Câmara de Dom Inocêncio</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/043f700985472af374395c96170c2ac6.png" class="lazyload" title="Câmara de Dom Inocêncio - PI abre concurso público com salários de até R$ 6.000,00"></div>
+<div class="cc">PI</div>
+<div class="cd">6 vagas até R$ 6.000,00<br><span>Vários Cargos<br><span>Médio / Superior</span></span>
+</div><div class="ce"><span>13/11/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/camara-de-joca-marques-pi-abre-concurso-publico-com-oito-vagas-imediatas" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/camara-de-joca-marques-pi-abre-concurso-publico-com-oito-vagas-imediatas" title="Câmara de Joca Marques - PI abre concurso público com oito vagas imediatas" rel="bookmark" style="display:block;">Câmara de Joca Marques</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/e536539a139ec99747809469b4c8bc40.png" class="lazyload" title="Câmara de Joca Marques - PI abre concurso público com oito vagas imediatas"></div>
+<div class="cc">PI</div>
+<div class="cd">8 vagas até R$ 3.800,00<br><span>Vários Cargos<br><span>Fundamental / Médio / Superior</span></span>
+</div><div class="ce"><span>16/11/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/camara-de-sao-joao-do-piaui-pi-abre-concurso-publico-para-controlador-interno" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/camara-de-sao-joao-do-piaui-pi-abre-concurso-publico-para-controlador-interno" title="Câmara de São João do Piauí - PI abre concurso público para Controlador Interno" rel="bookmark" style="display:block;">Câmara de São João do Piauí</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/b24f338039072b0980b325999954f584.png" class="lazyload" title="Câmara de São João do Piauí - PI abre concurso público para Controlador Interno"></div>
+<div class="cc">PI</div>
+<div class="cd">1 vaga até R$ 4.052,50<br><span>Controlador Interno<br><span>Superior</span></span>
+</div><div class="ce"><span>30/11/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-de-belem-do-piaui-pi-abre-concurso-com-remuneracoes-de-ate-12000" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-belem-do-piaui-pi-abre-concurso-com-remuneracoes-de-ate-12000" title="Prefeitura de Belém do Piauí - PI abre concurso com remunerações de até R$ 12.000,00" rel="bookmark" style="display:block;">Prefeitura de Belém do Piauí</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/8d786876856a4089a23a786e2d2e2a6a.png" class="lazyload" title="Prefeitura de Belém do Piauí - PI abre concurso com remunerações de até R$ 12.000,00"></div>
+<div class="cc">PI</div>
+<div class="cd">49 vagas até R$ 12.000,00<br><span>Vários Cargos<br><span>Fundamental / Médio / Técnico / Superior</span></span>
+</div><div class="ce"><span>25/11/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-de-campo-grande-do-piaui-pi-abre-concurso-publico-para-diversos-cargos-e-cadastro-de-reserva" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-campo-grande-do-piaui-pi-abre-concurso-publico-para-diversos-cargos-e-cadastro-de-reserva" title="Prefeitura de Campo Grande do Piauí - PI abre concurso público para diversos cargos e cadastro de reserva" rel="bookmark" style="display:block;">Prefeitura de Campo Grande do Piauí</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/b25b3f701b5da68606457b36988df028.png" class="lazyload" title="Prefeitura de Campo Grande do Piauí - PI abre concurso público para diversos cargos e cadastro de reserva"></div>
+<div class="cc">PI</div>
+<div class="cd">90 vagas até R$ 8.257,00<br><span>Vários Cargos<br><span>Fundamental / Médio / Técnico / Superior</span></span>
+</div><div class="ce"><span>25/11/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-de-cristalandia-do-piaui-pi-abre-concurso-publico-para-diversos-cargos" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-cristalandia-do-piaui-pi-abre-concurso-publico-para-diversos-cargos" title="Prefeitura de Cristalândia do Piauí - PI abre concurso público para diversos cargos" rel="bookmark" style="display:block;">Prefeitura de Cristalândia do Piauí</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/3732606013d01001f2bdaf6a56bc0fb9.png" class="lazyload" title="Prefeitura de Cristalândia do Piauí - PI abre concurso público para diversos cargos"></div>
+<div class="cc">PI</div>
+<div class="cd">50 vagas até R$ 4.750,00<br><span>Vários Cargos<br><span>Médio / Técnico / Superior</span></span>
+</div><div class="ce"><span>23/11/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-de-francisco-macedo-pi-abre-concurso-publico-com-vagas-imediatas-e-cadastro-de-reserva" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-francisco-macedo-pi-abre-concurso-publico-com-vagas-imediatas-e-cadastro-de-reserva" title="Prefeitura de Francisco Macedo - PI abre concurso público com vagas imediatas e cadastro de reserva" rel="bookmark" style="display:block;">Prefeitura de Francisco Macedo</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/9c2b3072d2591c7a92993ea223295d3c.png" class="lazyload" title="Prefeitura de Francisco Macedo - PI abre concurso público com vagas imediatas e cadastro de reserva"></div>
+<div class="cc">PI</div>
+<div class="cd">49 vagas até R$ 4.318,18<br><span>Vários Cargos<br><span>Fundamental / Médio / Técnico / Superior</span></span>
+</div><div class="ce"><span>14/11/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-de-monsenhor-gil-pi-abre-concurso-publico-com-salarios-de-ate-8000" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-monsenhor-gil-pi-abre-concurso-publico-com-salarios-de-ate-8000" title="Prefeitura de Monsenhor Gil - PI abre concurso público com salários de até R$ 8.000,00" rel="bookmark" style="display:block;">Prefeitura de Monsenhor Gil</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/7675fd9163de554385cdc0c5811f09e2.png" class="lazyload" title="Prefeitura de Monsenhor Gil - PI abre concurso público com salários de até R$ 8.000,00"></div>
+<div class="cc">PI</div>
+<div class="cd">101 vagas até R$ 8.000,00<br><span>Vários Cargos<br><span>Fundamental / Médio / Técnico / Superior</span></span>
+</div><div class="ce"><span>23/11/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-de-sao-joao-do-piaui-pi-revoga-suspensao-de-processo-seletivo-para-agente-de-endemias-e-de-saude" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-sao-joao-do-piaui-pi-revoga-suspensao-de-processo-seletivo-para-agente-de-endemias-e-de-saude" title="Prefeitura de São João do Piauí - PI revoga suspensão de processo seletivo para Agente de Endemias e de Saúde" rel="bookmark" style="display:block;">Prefeitura de São João do Piauí</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/187be9efb34e1ee3ccec482a22f053c4.png" class="lazyload" title="Prefeitura de São João do Piauí - PI revoga suspensão de processo seletivo para Agente de Endemias e de Saúde"></div>
+<div class="cc">PI</div>
+<div class="cd">80 vagas até R$ 1.621,00<br><span>Agente de Combate às Endemias, Agente Comunitário de Saúde<br><span>Ensino Médio</span></span>
+</div><div class="ce"><span>15/11/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="ea" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/prefeitura-de-sao-juliao-pi-suspende-concurso-publico" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-sao-juliao-pi-suspende-concurso-publico" title="Prefeitura de São Julião - PI suspende concurso público" rel="bookmark" style="display:block;">Prefeitura de São Julião</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/b7b177067cb38696916e3b67dfc6ff84.png" class="lazyload" title="Prefeitura de São Julião - PI suspende concurso público"></div>
+<div class="cc">PI</div>
+<div class="cd">112 vagas até R$ 6.000,00<br><span>Vários Cargos<br><span>Fundamental / Médio / Técnico / Superior</span></span>
+</div><div class="ce"><span>Suspenso</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div style="padding:10px; margin:0 auto;"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-2622407619291980" data-ad-slot="4406933812" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
+<div id="RN" class="ua"><div class="uf">RIO GRANDE DO NORTE</div><div class="uc">Inscrição até:</div><div class="ud"></div></div>
+<div class="da" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/camara-de-mossoro-rn-abre-concurso-publico-com-salarios-de-ate-8810" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/camara-de-mossoro-rn-abre-concurso-publico-com-salarios-de-ate-8810" title="Câmara de Mossoró - RN abre concurso público com salários de até R$ 8.810,69" rel="bookmark" style="display:block;">Câmara de Mossoró</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/be6cca3358e792510686ebbbd4409574.png" class="lazyload" title="Câmara de Mossoró - RN abre concurso público com salários de até R$ 8.810,69"></div>
+<div class="cc">RN</div>
+<div class="cd">24 vagas até R$ 8.810,69<br><span>Vários Cargos<br><span>Médio / Técnico / Superior</span></span>
+</div><div class="ce"><span>12/11/2026</span></div>
+<div class="clear"></div>
+</div><span class="l_ap2"><a href="https://www.pciconcursos.com.br/apostilas/camara-de-mossoro-rn" rel="bookmark"><i class="fa-regular fa-book"></i> apostila específica</a></span></div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/camara-de-alto-do-rodrigues-rn-abre-concurso-publico-com-12-vagas" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/camara-de-alto-do-rodrigues-rn-abre-concurso-publico-com-12-vagas" title="Câmara de Alto do Rodrigues - RN abre concurso público com 12 vagas" rel="bookmark" style="display:block;">Câmara de Alto do Rodrigues</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/4303782960abb270cefe5c7949118fbc.png" class="lazyload" title="Câmara de Alto do Rodrigues - RN abre concurso público com 12 vagas"></div>
+<div class="cc">RN</div>
+<div class="cd">12 vagas até R$ 2.500,00<br><span>Vários Cargos<br><span>Fundamental / Médio</span></span>
+</div><div class="ce"><span>12/11 a<br>13/12/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+<div class="na" onclick="myClick(event)" data-url="https://www.pciconcursos.com.br/noticias/cref16-rn-abre-concurso-publico-para-profissionais-de-nivel-superior" style="cursor:pointer;">
+<div class="ca"><a href="https://www.pciconcursos.com.br/noticias/cref16-rn-abre-concurso-publico-para-profissionais-de-nivel-superior" title="CREF16 - RN abre concurso público para profissionais de nível superior" rel="bookmark" style="display:block;">CREF16/RN - Conselho Regional de Educação Física da 16ª Região</a>
+<div class="cb"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg==" data-src="https://cdn.pci.app.br/img/c/92644c390d365ed8dde399640957e0ce.png" class="lazyload" title="CREF16 - RN abre concurso público para profissionais de nível superior"></div>
+<div class="cc">RN</div>
+<div class="cd">3 vagas até R$ 4.169,55<br><span>Advogado, Contador, Agente de Licitações e Contratos<br><span>Superior</span></span>
+</div><div class="ce"><span>15/11/2026</span></div>
+<div class="clear"></div>
+</div>&nbsp;</div>
+
+    <p style="text-align:center; margin:0; padding:20px 0 0 0; font-family:Inter; font-size:14px; font-weight:bold; color:#205c98;">
+        VISITE PERIODICAMENTE -
+        ATUALIZAÇÃO DIÁRIA!!!</p>
+    <p style="text-align:center; margin:0; padding:16px 0 16px 0; font-family:Inter; font-size:12px; font-weight:bold; color:#205c98;">
+        Muito obrigado por
+        visitar nosso site, esperamos que goste do nosso trabalho.<br/>Se você gostou de nossa página tecle Ctrl+D e
+        adicione aos seus favoritos.<br/>Sua visita é muito importante e sempre bem-vinda.</p>
+    <div class="ads30"><div class="ads31"><ins class="adsbygoogle" style="display:inline-block;width:300px;height:250px" data-ad-client="ca-pub-2622407619291980" data-ad-slot="9825760010"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div></div>
+
+</div>    </div>
+    <div id="lateral">
+        <div id="lateralnoticias">
+            <ul id="lista_lateral_noticias" class="lateral_social">
+                <li><a href="https://www.pciconcursos.com.br/noticias/ibge-processo-seletivo-oferece-27279-vagas-para-recenseador"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg=="  data-src="https://cdn.pci.app.br/img/c/788d20f00f400723eae122e6486ffc40.png" style="height:35px; width:auto; max-width:60px;" class="lazyload"><br>IBGE: Processo Seletivo oferece 27.279 vagas para Recenseador</a></li>
+<li><a href="https://www.pciconcursos.com.br/noticias/inb-retifica-concurso-publico-para-cadastro-de-reserva-em-diversas-areas-de-atuacao"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg=="  data-src="https://cdn.pci.app.br/img/c/ad87d9849a327e7341729f14547baa20.png" style="height:35px; width:auto; max-width:60px;" class="lazyload"><br>INB retifica concurso público para cadastro de reserva em diversas áreas de atuação</a></li>
+<li><a href="https://www.pciconcursos.com.br/noticias/camara-dos-deputados-retifica-concurso-publico-para-analistas-legislativos"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg=="  data-src="https://cdn.pci.app.br/img/c/34b53b78b299df3380c95ab103751fa1.png" style="height:35px; width:auto; max-width:60px;" class="lazyload"><br>Câmara dos Deputados retifica concurso público para analistas legislativos</a></li>
+<li><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-suzano-sp-abre-concurso-publico-com-salarios-de-ate-12062"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg=="  data-src="https://cdn.pci.app.br/img/c/beab192201da0fa835a6181e2160354e.png" style="height:35px; width:auto; max-width:60px;" class="lazyload"><br>Prefeitura de Suzano - SP abre concurso público com salários de até R$ 12.062,91</a></li>
+<li><a href="https://www.pciconcursos.com.br/noticias/tjsp-abre-concursos-para-oficial-de-justica-e-escrevente-tecnico-judiciario"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg=="  data-src="https://cdn.pci.app.br/img/c/eda04dace7a00dc91f73ab602ab07ae1.png" style="height:35px; width:auto; max-width:60px;" class="lazyload"><br>TJSP abre concursos para Oficial de Justiça e Escrevente Técnico Judiciário</a></li>
+<li><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-matao-sp-abre-concurso-publico-com-salarios-de-ate-9717"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg=="  data-src="https://cdn.pci.app.br/img/c/c6897a9560abdf447ea970a8668077f0.png" style="height:35px; width:auto; max-width:60px;" class="lazyload"><br>Prefeitura de Matão - SP abre concurso público com salários de até R$ 9.717,96</a></li>
+<li><a href="https://www.pciconcursos.com.br/noticias/setec-campinas-sp-abre-concurso-publico-com-salarios-de-ate-10428"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg=="  data-src="https://cdn.pci.app.br/img/c/0015824285815959b92a34607c2ba88c.png" style="height:35px; width:auto; max-width:60px;" class="lazyload"><br>SETEC Campinas - SP abre concurso público com salários de até R$ 10.428,05</a></li>
+<li><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-sao-goncalo-rj-abre-concursos-para-guardas-municipais"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg=="  data-src="https://cdn.pci.app.br/img/c/dbb2a87eae8da19d1d1fa13f4821e4ba.png" style="height:35px; width:auto; max-width:60px;" class="lazyload"><br>Prefeitura de São Gonçalo - RJ abre concursos para Guardas Municipais</a></li>
+<li><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-paraguacu-mg-abre-concurso-publico-com-salarios-de-ate-20128"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg=="  data-src="https://cdn.pci.app.br/img/c/13827fa35802c6059f23529f9d6562aa.png" style="height:35px; width:auto; max-width:60px;" class="lazyload"><br>Prefeitura de Paraguaçu - MG abre concurso público com salários de até R$ 20.128,27</a></li>
+<li><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-santa-luzia-mg-abre-concurso-publico-com-salarios-de-ate-8628"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg=="  data-src="https://cdn.pci.app.br/img/c/235304f35049dd093385cd614f9c28c0.png" style="height:35px; width:auto; max-width:60px;" class="lazyload"><br>Prefeitura de Santa Luzia - MG abre concurso público com salários de até R$ 8.628,87</a></li>
+<li><a href="https://www.pciconcursos.com.br/noticias/hospital-municipal-dr-gil-alves-mg-abre-concurso-com-salarios-de-ate-7950"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg=="  data-src="https://cdn.pci.app.br/img/c/beca403b62bc376e3831605ce9b53744.png" style="height:35px; width:auto; max-width:60px;" class="lazyload"><br>Hospital Municipal Dr. Gil Alves - MG abre concurso com salários de até R$ 7.950,00</a></li>
+<li><a href="https://www.pciconcursos.com.br/noticias/pmmg-abre-concurso-com-90-vagas-para-o-curso-de-formacao-de-oficiais"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg=="  data-src="https://cdn.pci.app.br/img/c/481ff05e934b984bc49e944876cfa2fb.png" style="height:35px; width:auto; max-width:60px;" class="lazyload"><br>PMMG abre concurso com 90 vagas para o Curso de Formação de Oficiais</a></li>
+<li><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-contagem-mg-retifica-edital-de-concurso-publico"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg=="  data-src="https://cdn.pci.app.br/img/c/7de2c0dbeff437f4cd0052b4d16f8acf.png" style="height:35px; width:auto; max-width:60px;" class="lazyload"><br>Prefeitura de Contagem - MG retifica edital de concurso público</a></li>
+<li><a href="https://www.pciconcursos.com.br/noticias/banestes-e-banestes-seguros-es-retificam-concursos-para-cadastro-de-reserva"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg=="  data-src="https://cdn.pci.app.br/img/c/6a7d895cfca7b96c5e851719d02aef45.png" style="height:35px; width:auto; max-width:60px;" class="lazyload"><br>Banestes e Banestes Seguros - ES retificam concursos para cadastro de reserva</a></li>
+<li><a href="https://www.pciconcursos.com.br/noticias/trt4-rs-abre-concurso-publico-para-analistas-e-tecnicos-judiciarios"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg=="  data-src="https://cdn.pci.app.br/img/c/100c95848cde5327f4f736fe7c84841f.png" style="height:35px; width:auto; max-width:60px;" class="lazyload"><br>TRT4 - RS abre concurso público para analistas e técnicos judiciários</a></li>
+<li><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-aparecida-de-goiania-go-abre-concurso-publico-com-vagas-na-area-da-educacao"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg=="  data-src="https://cdn.pci.app.br/img/c/5f668bcb089e211beb1b13d900dedf68.png" style="height:35px; width:auto; max-width:60px;" class="lazyload"><br>Prefeitura de Aparecida de Goiânia - GO abre concurso público com vagas na área da educação</a></li>
+<li><a href="https://www.pciconcursos.com.br/noticias/camara-de-cuiaba-mt-abre-concurso-publico-com-salarios-de-ate-11629"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg=="  data-src="https://cdn.pci.app.br/img/c/a6bc72d59a5c2dbcec3881a8f0c3f9b1.png" style="height:35px; width:auto; max-width:60px;" class="lazyload"><br>Câmara de Cuiabá - MT abre concurso público com salários de até R$ 11.629,67</a></li>
+<li><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-porto-velho-ro-retifica-concurso-com-vagas-imediatas-e-cadastro-de-reserva"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg=="  data-src="https://cdn.pci.app.br/img/c/d8c77ce59b47897c0fa2e1bf1d81166a.png" style="height:35px; width:auto; max-width:60px;" class="lazyload"><br>Prefeitura de Porto Velho - RO retifica concurso com vagas imediatas e cadastro de reserva</a></li>
+<li><a href="https://www.pciconcursos.com.br/noticias/dpe-pb-abre-concurso-publico-com-salarios-de-ate-5197"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg=="  data-src="https://cdn.pci.app.br/img/c/cf2d489a1f98765ab1743a4e020ac5dd.png" style="height:35px; width:auto; max-width:60px;" class="lazyload"><br>DPE - PB abre concurso público com salários de até R$ 5.197,50</a></li>
+<li><a href="https://www.pciconcursos.com.br/noticias/secretaria-de-defesa-social-e-de-administracao-pe-retificam-concurso-para-a-policia-civil"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg=="  data-src="https://cdn.pci.app.br/img/c/36ff12caca1930152743d7eea8292080.png" style="height:35px; width:auto; max-width:60px;" class="lazyload"><br>Secretaria de Defesa Social e de Administração - PE retificam concurso para a Polícia Civil</a></li>
+<li><a href="https://www.pciconcursos.com.br/noticias/secretaria-de-defesa-social-pe-retifica-concurso-com-570-vagas-para-bombeiros"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg=="  data-src="https://cdn.pci.app.br/img/c/0c28e0a34e0063d114b5f2dfc14c3705.png" style="height:35px; width:auto; max-width:60px;" class="lazyload"><br>Secretaria de Defesa Social - PE retifica concurso com 570 vagas para Bombeiros</a></li>
+<li><a href="https://www.pciconcursos.com.br/noticias/pmpe-altera-periodo-de-inscricao-para-concurso-publico-de-soldados-e-oficiais"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg=="  data-src="https://cdn.pci.app.br/img/c/0c28e0a34e0063d114b5f2dfc14c3705.png" style="height:35px; width:auto; max-width:60px;" class="lazyload"><br>PMPE altera período de inscrição para concurso público de soldados e oficiais</a></li>
+<li><a href="https://www.pciconcursos.com.br/noticias/prefeitura-de-canto-do-buriti-pi-retifica-edital-de-concurso-publico"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg=="  data-src="https://cdn.pci.app.br/img/c/df59e3cd881de12af4235a4189375eb1.png" style="height:35px; width:auto; max-width:60px;" class="lazyload"><br>Prefeitura de Canto do Buriti - PI retifica edital de concurso público</a></li>
+<li><a href="https://www.pciconcursos.com.br/noticias/camara-de-mossoro-rn-abre-concurso-publico-com-salarios-de-ate-8810"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAADUlEQVQImWP4//8/AwAI/AL+hc2rNAAAAABJRU5ErkJggg=="  data-src="https://cdn.pci.app.br/img/c/be6cca3358e792510686ebbbd4409574.png" style="height:35px; width:auto; max-width:60px;" class="lazyload"><br>Câmara de Mossoró - RN abre concurso público com salários de até R$ 8.810,69</a></li>
+            </ul>
+        </div>
+    </div>
+    <div id="footer">
+        <div>
+            <div class="footer-politica-de-privacidade"><a href="https://www.pciconcursos.com.br/politica-de-privacidade">Política de
+                    Privacidade e Cancelamento</a></div>
+            <div class="footer-copyright">2000-2026 PCI Concursos ®</div>
+            <div class="footer-redes-sociais">
+                <a target="_blank" href="https://t.me/pciconcursos" style="background-color:#0088cc;"
+                   title="Telegram"><i class="fas fa-paper-plane" style="font-size:12px;"></i></a>
+                <a target="_blank" href="https://www.facebook.com/pciconcursos" style="background-color:#3b5998;"
+                   title="Facebook"><i class="fab fa-facebook-f" style="font-size:18px;"></i></a>
+                <a target="_blank" href="https://www.linkedin.com/company/pciconcursos/posts/"
+                   style="background-color:#0077B5;" title="Linkedin"><i class="fab fa-linkedin-in"
+                                                                         style="font-size:18px;"></i></a>
+                <a target="_blank" href="https://x.com/pciconcursos" style="background-color:#000000;" title="X"><i
+                            class="fab fa-x-twitter" style="font-size:16px;"></i></a>
+                <a target="_blank" href="https://www.instagram.com/pciconcursos_oficial"
+                   style="background-color:#C13584;" title="Instagram"><i class="fab fa-instagram"
+                                                                          style="font-size:18px; margin-top:1px;"></i></a>
+            </div>
+            <!-- <div class="footer-tel"><a href="https://www.pciconcursos.com.br/contato/">Atendimento /contato</a></div> -->
+            <div id="lgpd" style="display:none;"></div>
+        </div>
+    </div>
+</div>
+<script src="https://www.pciconcursos.com.br/js/jquery.slicknav.min.js"></script>
+<script src="https://www.pciconcursos.com.br/js/js.cookie.min.js"></script>
+<script src="https://www.pciconcursos.com.br/js/site.js?31993778"></script>
+<script src="https://www.pciconcursos.com.br/js/popper.min.js"></script>
+<script src="https://www.pciconcursos.com.br/js/bootstrap.js"></script>
+<script src="https://www.pciconcursos.com.br/js/concursos.js?31993778"></script>
+<script src="https://www.pciconcursos.com.br/js/mapasvg.js?31993778"></script>
+
+<script>if ('serviceWorker' in navigator && location.hostname === 'www.pciconcursos.com.br') { navigator.serviceWorker.register('/sw.js').catch(() => {}); }</script>
+<script src="https://www.pciconcursos.com.br/js/lazy.js" defer></script>
+<script src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2622407619291980" crossorigin="anonymous" defer></script>
+<script src="https://www.googletagmanager.com/gtag/js?id=G-ELMBY7KMP0" defer></script>
+<script>window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-ELMBY7KMP0');
+</script></body>
+</html>

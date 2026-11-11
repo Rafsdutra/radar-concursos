@@ -1,0 +1,41 @@
+# Radar de Concursos
+
+Especificação completa: `prompt-radar-concursos.md` (entrega em fases; Fases 1 a 3 concluídas).
+
+## Coleta (regras não negociáveis)
+- Nunca contornar captcha/desafio anti-bot nem robots.txt: a fonte é desativada com o motivo.
+- Toda requisição de coleta passa pelo `PoliteHttpClient`; testes de adapter usam fixtures salvas
+  em `tests/Fixtures/` com `Http::preventStrayRequests()`.
+
+## Ambiente
+- O host **não** tem PHP/Composer. Todo comando PHP roda no container:
+  `docker compose run --rm -T app <comando>` (ex.: `php artisan ...`, `./vendor/bin/pest`).
+- Node roda no host (`npm run lint|type-check|build`) ou no serviço `vite` (perfil dev).
+- Postgres exposto no host na porta 54320 (a 5432 está ocupada na máquina).
+- Nesta máquina `PHP_OPCACHE_VALIDATE_TIMESTAMPS=0`: depois de editar PHP, rode
+  `docker compose restart app horizon` (senão o app/worker usa o código antigo).
+- Rebuild da imagem: confira a linha "naming to" no output; `tail -1` já escondeu um build quebrado.
+
+## Armadilhas conhecidas
+- Não use `env_file` no Compose: variáveis em `$_SERVER` vencem o `<env force>` do PHPUnit
+  e os testes acabariam rodando no banco de desenvolvimento.
+- `Model::shouldBeStrict()` está ativo fora de produção: as factories precisam declarar
+  as colunas que o código lê (ex.: colunas de 2FA do User).
+- Busca textual: coluna gerada `concursos.search` (config `pt_unaccent`), alimentada por
+  `search_text`; use `f_unaccent()` (IMMUTABLE) em índices, nunca `unaccent()` direto.
+- O filtro por cargo tem duas implementações (Domain\Filtering\CargoFilter em PHP,
+  Infrastructure\Persistence\ConcursoListingQuery em SQL): mudou uma, mude a outra; o teste de
+  paridade acusa divergência.
+
+## Arquitetura (ver README → Arquitetura)
+- Domain puro; Application = casos de uso + portas (sem facades/helpers globais); Infrastructure
+  implementa as portas; Http/Console só chamam casos de uso. `tests/Unit/ArchitectureTest.php` falha
+  se uma camada usar o que não deve.
+- Nova dependência externa num caso de uso = nova porta em `Application/Contracts` + implementação em
+  `Infrastructure` + binding no `ArchitectureServiceProvider`.
+- Estilo PER-CS (Pint preset "per") com strict_types obrigatório.
+- Cuidado ao gerar PHP via `printf`/`sed` no Git Bash: `\E`, `\M` etc. viram escapes. Use o Write.
+
+## Qualidade (antes de concluir qualquer mudança)
+- `./vendor/bin/pint --test`, `./vendor/bin/phpstan analyse --memory-limit=1G`, `./vendor/bin/pest`
+- `npm run lint && npm run type-check && npm run format:check`

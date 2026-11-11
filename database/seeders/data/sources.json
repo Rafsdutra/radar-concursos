@@ -1,0 +1,61 @@
+[
+  {
+    "slug": "pci-concursos",
+    "nome": "PCI Concursos",
+    "tipo": "agregador",
+    "adapter_class": "App\\Infrastructure\\Sources\\Adapters\\Aggregators\\PciConcursosAdapter",
+    "base_url": "https://www.pciconcursos.com.br",
+    "prioridade": 10,
+    "ativa": true,
+    "verificacao": "2026-11-11: robots.txt permite /concursos/ e /noticias/; proíbe /pdf/ e *.php. Links de edital atrás de captcha (não coletados).",
+    "config": {"ufs": ["PR", "SC", "RS", "MA"]}
+  },
+  {
+    "slug": "concursos-no-brasil",
+    "nome": "Concursos no Brasil",
+    "tipo": "agregador",
+    "adapter_class": "App\\Infrastructure\\Sources\\Adapters\\Aggregators\\ConcursosNoBrasilAdapter",
+    "base_url": "https://concursosnobrasil.com",
+    "prioridade": 20,
+    "ativa": true,
+    "verificacao": "2026-11-11: robots.txt só proíbe /wp-admin/.",
+    "config": {"ufs": ["PR", "SC", "RS", "MA"]}
+  },
+  {
+    "slug": "jc-concursos",
+    "nome": "JC Concursos",
+    "tipo": "agregador",
+    "adapter_class": "App\\Infrastructure\\Sources\\Adapters\\Aggregators\\JcConcursosAdapter",
+    "base_url": "https://jcconcursos.com.br",
+    "prioridade": 25,
+    "ativa": false,
+    "disabled_reason": "Páginas protegidas por desafio anti-bot (Cloudflare); coleta automatizada não é possível sem contornar a proteção.",
+    "config": {"ufs": ["PR", "SC", "RS", "MA"]}
+  },
+  {
+    "slug": "querido-diario",
+    "nome": "Querido Diário (OKBR)",
+    "tipo": "diario_oficial",
+    "adapter_class": "App\\Infrastructure\\Sources\\Adapters\\QueridoDiarioAdapter",
+    "base_url": "https://api.queridodiario.org.br",
+    "prioridade": 30,
+    "ativa": true,
+    "verificacao": "2026-11-11: robots.txt permite UA genéricos (Content-Signal search=yes). API migrou para api.queridodiario.org.br e estava respondendo 503.",
+    "config": {
+      "ufs": ["PR", "SC", "RS", "MA"],
+      "termos": ["concurso público", "edital de abertura", "processo seletivo"],
+      "dias_retroativos": 3
+    }
+  },
+  {
+    "slug": "manual",
+    "nome": "Cadastro manual",
+    "tipo": "manual",
+    "adapter_class": "App\\Infrastructure\\Sources\\Adapters\\ManualAdapter",
+    "base_url": null,
+    "prioridade": 0,
+    "ativa": false,
+    "disabled_reason": "Cadastro pela URL do edital entra na Fase 5 (junto da extração de PDF).",
+    "config": {}
+  }
+]

@@ -1,0 +1,14 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Application\Contracts;
+
+/** Porta: tarefas em segundo plano (implementada com a fila do Laravel). */
+interface JobScheduler
+{
+    /** @param  array{ufs?: list<string>, force?: bool, recheck?: bool, limit?: int|null}  $options */
+    public function runSource(int $sourceId, string $trigger, array $options = []): void;
+
+    public function reclassifyAll(): void;
+}

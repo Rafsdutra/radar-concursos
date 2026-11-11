@@ -1,0 +1,78 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Domain\Concursos\Dedup;
+
+use App\Domain\Concursos\Fingerprint;
+
+/**
+ * Decide qual candidato (se algum) é o mesmo concurso que chegou.
+ *
+ * Reprovam na hora: tipos diferentes (concurso × processo seletivo), números de edital
+ * diferentes ou fim de inscrição a mais de 60 dias. Entre os demais, pontua similaridade
+ * do órgão, sobreposição de cargos (Jaccard), mesma data de fim e mesmo edital.
+ */
+final class DuplicatePolicy
+{
+    public const float MIN_ORGAO_SIMILARITY = 0.55;
+
+    public const float MIN_SCORE = 0.6;
+
+    private const string PLACEHOLDER = 'varios cargos';
+
+    /** @param  list<DuplicateCandidate>  $candidates */
+    public function best(IncomingConcurso $incoming, array $candidates): ?DuplicateCandidate
+    {
+        $best = null;
+        $bestScore = 0.0;
+        foreach ($candidates as $candidate) {
+            $score = $this->score($incoming, $candidate);
+            if ($score !== null && $score > $bestScore) {
+                $best = $candidate;
+                $bestScore = $score;
+            }
+        }
+
+        return $bestScore >= self::MIN_SCORE ? $best : null;
+    }
+
+    public function score(IncomingConcurso $in, DuplicateCandidate $c): ?float
+    {
+        if ($c->tipo !== $in->tipo || $c->orgaoSimilarity < self::MIN_ORGAO_SIMILARITY) {
+            return null;
+        }
+
+        $a = Fingerprint::normalizeEdital($in->numeroEdital);
+        $b = Fingerprint::normalizeEdital($c->numeroEdital);
+        if ($a !== null && $b !== null && $a !== $b) {
+            return null;
+        }
+
+        if ($in->inscricaoFim !== null && $c->inscricaoFim !== null && abs($in->inscricaoFim->diffInDays($c->inscricaoFim)) > 60) {
+            return null;
+        }
+
+        $score = $c->orgaoSimilarity * 0.6;
+
+        // Sobreposição de cargos (Jaccard). Sem cargos de um dos lados: neutro.
+        $existing = array_values(array_filter($c->cargoKeys, static fn(string $k) => $k !== self::PLACEHOLDER));
+        $incoming = array_values(array_filter($in->cargoKeys, static fn(string $k) => $k !== self::PLACEHOLDER));
+        if ($existing === [] || $incoming === []) {
+            $score += 0.15;
+        } else {
+            $inter = count(array_intersect($existing, $incoming));
+            $union = count(array_unique([...$existing, ...$incoming]));
+            $score += 0.3 * ($union > 0 ? $inter / $union : 0);
+        }
+
+        if ($in->inscricaoFim !== null && $c->inscricaoFim !== null && $in->inscricaoFim->isSameDay($c->inscricaoFim)) {
+            $score += 0.1;
+        }
+        if ($a !== null && $a === $b) {
+            $score += 0.2;
+        }
+
+        return $score;
+    }
+}

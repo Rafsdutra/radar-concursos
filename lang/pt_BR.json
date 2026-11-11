@@ -1,0 +1,8 @@
+{
+    "The provided password was incorrect.": "A senha informada está incorreta.",
+    "The provided two factor authentication code was invalid.": "O código de verificação em duas etapas é inválido.",
+    "The provided password does not match your current password.": "A senha informada não confere com a senha atual.",
+    "The :attribute must be at least :length characters.": "O campo :attribute deve ter pelo menos :length caracteres.",
+    "The :attribute must be at least :length characters and contain at least one number.": "O campo :attribute deve ter pelo menos :length caracteres e um número.",
+    "Too Many Attempts.": "Muitas tentativas. Aguarde um pouco."
+}

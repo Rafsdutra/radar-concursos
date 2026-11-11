@@ -1,0 +1,15 @@
+includes:
+    - vendor/larastan/larastan/extension.neon
+
+parameters:
+    level: 6
+    paths:
+        - app
+        - config
+        - database
+        - routes
+    excludePaths:
+        - database/migrations/*_create_push_subscriptions_table.php
+        - database/migrations/*_increase_push_subscriptions_endpoint_length.php
+    tmpDir: storage/framework/cache/phpstan
+    treatPhpDocTypesAsCertain: false

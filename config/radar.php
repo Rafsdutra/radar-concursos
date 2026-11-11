@@ -1,0 +1,40 @@
+<?php
+
+declare(strict_types=1);
+
+return [
+    'admin' => [
+        'name' => env('ADMIN_NAME', 'Admin'),
+        'email' => env('ADMIN_EMAIL', 'admin@radar.local'),
+        'password' => env('ADMIN_PASSWORD', ''),
+    ],
+
+    // Permite que novos usuários se cadastrem sozinhos (desligue em produção se for uso pessoal).
+    'registration_enabled' => (bool) env('REGISTRATION_ENABLED', true),
+
+    'scraper' => [
+        'user_agent' => env('SCRAPER_USER_AGENT', 'RadarConcursosBot/1.0'),
+        'contact' => env('SCRAPER_CONTACT'),
+        'min_delay_ms' => (int) env('SCRAPER_MIN_DELAY_MS', 3000),
+        'max_delay_ms' => (int) env('SCRAPER_MAX_DELAY_MS', 5000),
+        'timeout' => (int) env('SCRAPER_TIMEOUT', 30),
+        'retries' => (int) env('SCRAPER_RETRIES', 3),
+        'raw_disk' => env('SCRAPER_RAW_DISK', 'local'),
+    ],
+
+    'health' => [
+        // Sem sucesso há mais de N horas → alerta ao admin
+        'max_hours_without_success' => (int) env('SOURCE_MAX_HOURS_WITHOUT_SUCCESS', 24),
+    ],
+
+    'llm' => [
+        'enabled' => (bool) env('LLM_EXTRACTION_ENABLED', false),
+        'api_key' => env('ANTHROPIC_API_KEY'),
+        'model' => env('LLM_MODEL', 'claude-haiku-5-5'),
+    ],
+
+    'notifications' => [
+        'digest_time' => env('DIGEST_TIME', '07:00'),
+        'timezone' => 'America/Sao_Paulo',
+    ],
+];

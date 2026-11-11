@@ -1,0 +1,61 @@
+<?php
+
+declare(strict_types=1);
+
+use App\Domain\Concursos\Bancas\BancaCandidate;
+use App\Domain\Concursos\Bancas\BancaMatcher;
+use App\Domain\Concursos\Dedup\DuplicateCandidate;
+use App\Domain\Concursos\Dedup\DuplicatePolicy;
+use App\Domain\Concursos\Dedup\IncomingConcurso;
+use Carbon\CarbonImmutable;
+
+beforeEach(function () {
+    $this->policy = new DuplicatePolicy();
+    $this->fim = CarbonImmutable::parse('2026-11-25');
+});
+
+it('reconhece o mesmo concurso vindo de outra fonte', function () {
+    $incoming = new IncomingConcurso('concurso_publico', null, $this->fim, ['analista de sistemas', 'psicologo']);
+    $candidate = new DuplicateCandidate(7, 0.95, 'concurso_publico', null, $this->fim, ['analista de sistemas']);
+
+    expect($this->policy->best($incoming, [$candidate])?->concursoId)->toBe(7);
+});
+
+it('separa concurso público de processo seletivo do mesmo órgão', function () {
+    $incoming = new IncomingConcurso('processo_seletivo', null, $this->fim);
+    $candidate = new DuplicateCandidate(7, 1.0, 'concurso_publico', null, $this->fim);
+
+    expect($this->policy->best($incoming, [$candidate]))->toBeNull();
+});
+
+it('separa editais diferentes e períodos muito distantes', function () {
+    $edital1 = new DuplicateCandidate(1, 1.0, 'concurso_publico', '01/2026', $this->fim);
+    $distante = new DuplicateCandidate(2, 1.0, 'concurso_publico', null, $this->fim->addDays(90));
+
+    expect($this->policy->best(new IncomingConcurso('concurso_publico', '02/2026', $this->fim), [$edital1]))->toBeNull()
+        ->and($this->policy->best(new IncomingConcurso('concurso_publico', null, $this->fim), [$distante]))->toBeNull();
+});
+
+it('escolhe o candidato com maior pontuação', function () {
+    $incoming = new IncomingConcurso('concurso_publico', '05/2026', $this->fim, ['contador']);
+    $fraco = new DuplicateCandidate(1, 0.6, 'concurso_publico', null, null, ['medico']);
+    $forte = new DuplicateCandidate(2, 0.9, 'concurso_publico', '5/2026', $this->fim, ['contador']);
+
+    expect($this->policy->best($incoming, [$fraco, $forte])?->concursoId)->toBe(2);
+});
+
+it('identifica a banca pelo domínio, pelo nome alternativo ou pela sigla', function (string $texto, array $links, ?int $esperado) {
+    $bancas = [
+        new BancaCandidate(1, 'Consulpam', 'CONSULPAM', 'https://www.consulpam.com.br'),
+        new BancaCandidate(2, 'Fundação Getulio Vargas', 'FGV', 'https://conhecimento.fgv.br/concursos', ['fundacao getulio vargas']),
+        new BancaCandidate(3, 'Fundatec', 'FUNDATEC', 'https://www.fundatec.org.br'),
+    ];
+
+    expect((new BancaMatcher())->match($texto, $links, $bancas)?->id)->toBe($esperado);
+})->with([
+    'domínio no texto' => ['Inscrições pelo site www.consulpam.com.br', [], 1],
+    'domínio no link' => ['Veja o edital', ['https://conhecimento.fgv.br/concursos/x'], 2],
+    'nome alternativo' => ['organizado pela Fundação Getulio Vargas', [], 2],
+    'sigla' => ['banca: FUNDATEC', [], 3],
+    'nenhuma' => ['banca a definir', [], null],
+]);

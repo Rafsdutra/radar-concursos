@@ -1,0 +1,67 @@
+<?php
+
+declare(strict_types=1);
+
+use App\Domain\Concursos\TitleSignals;
+use App\Domain\Enums\ConcursoStatus;
+use App\Domain\Enums\Esfera;
+use App\Domain\Enums\Poder;
+use App\Domain\Normalization\OrgaoClassifier;
+use App\Domain\Normalization\TiDetector;
+
+it('gera chave canônica de órgão para deduplicação', function (string $nome, string $expected) {
+    expect(OrgaoClassifier::canonical($nome))->toBe($expected);
+})->with([
+    ['PMC - Prefeitura de Curitiba', 'prefeitura de curitiba'],
+    ['Prefeitura Municipal de Curitiba - PR', 'prefeitura de curitiba'],
+    ['Câmara Municipal de Chapecó (SC)', 'camara de chapeco'],
+    ['Prefeitura do Rio Grande', 'prefeitura de rio grande'],
+]);
+
+it('classifica esfera e poder', function (string $nome, ?Esfera $esfera, Poder $poder) {
+    expect(OrgaoClassifier::esfera($nome))->toBe($esfera)
+        ->and(OrgaoClassifier::poder($nome))->toBe($poder);
+})->with([
+    ['Prefeitura de Quedas do Iguaçu', Esfera::Municipal, Poder::Executivo],
+    ['Câmara de Quatro Barras', Esfera::Municipal, Poder::Legislativo],
+    ['Tribunal de Justiça do Paraná', Esfera::Estadual, Poder::Judiciario],
+    ['DETRAN PR', Esfera::Estadual, Poder::Executivo],
+    ['IFPR - Instituto Federal do Paraná', Esfera::Federal, Poder::Executivo],
+    ['IBGE', Esfera::Federal, Poder::Executivo],
+    ['Ministério Público do Estado do Maranhão', Esfera::Estadual, Poder::MinisterioPublico],
+    ['Tribunal de Contas do Estado de Santa Catarina', Esfera::Estadual, Poder::TribunalDeContas],
+]);
+
+it('extrai o município do nome do órgão', function () {
+    expect(OrgaoClassifier::municipioFromNome('Prefeitura de Quedas do Iguaçu'))->toBe('Quedas do Iguaçu')
+        ->and(OrgaoClassifier::municipioFromNome('Câmara Municipal de São José dos Pinhais - PR'))->toBe('São José dos Pinhais')
+        ->and(OrgaoClassifier::municipioFromNome('IBGE'))->toBeNull();
+});
+
+it('detecta cargos de TI', function (string $cargo, bool $expected) {
+    expect(TiDetector::isTi($cargo))->toBe($expected);
+})->with([
+    ['Analista de Sistemas', true],
+    ['Técnico em Informática', true],
+    ['Analista de Tecnologia da Informação', true],
+    ['Desenvolvedor Full Stack', true],
+    ['Analista de Segurança da Informação', true],
+    ['Administrador de Banco de Dados', true],
+    ['Professor de Matemática', false],
+    ['Agente Administrativo', false],
+    ['Técnico em Enfermagem', false],
+    ['Professor de Informática', false],
+    ['Instrutor de Informática', false],
+]);
+
+it('lê sinais de status e tipo em manchetes', function (string $title, ?ConcursoStatus $status, string $tipo) {
+    expect(TitleSignals::status($title))->toBe($status)
+        ->and(TitleSignals::tipo($title))->toBe($tipo);
+})->with([
+    ['Câmara de Quatro Barras - PR reabre inscrições para concurso público', ConcursoStatus::EditalPublicado, TitleSignals::TIPO_CONCURSO],
+    ['Concurso DETRAN Paraná deverá ter edital publicado em breve', ConcursoStatus::Previsto, TitleSignals::TIPO_CONCURSO],
+    ['Concurso CGU é autorizado com 60 vagas', ConcursoStatus::Autorizado, TitleSignals::TIPO_CONCURSO],
+    ['Ministério da Saúde define banca organizadora de próximo seletivo', ConcursoStatus::BancaDefinida, TitleSignals::TIPO_SELETIVO],
+    ['Prefeitura de X suspende concurso', ConcursoStatus::Suspenso, TitleSignals::TIPO_CONCURSO],
+    ['Prefeitura de Curitiba - PR retifica concursos públicos', ConcursoStatus::EditalPublicado, TitleSignals::TIPO_CONCURSO],
+]);
