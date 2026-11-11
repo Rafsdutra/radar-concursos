@@ -11,4 +11,7 @@ interface JobScheduler
     public function runSource(int $sourceId, string $trigger, array $options = []): void;
 
     public function reclassifyAll(): void;
+
+    /** Despacha os alertas pendentes (eventos novos e pushes adiados). */
+    public function dispatchAlerts(): void;
 }

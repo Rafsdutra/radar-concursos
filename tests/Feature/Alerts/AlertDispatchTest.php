@@ -1,0 +1,275 @@
+<?php
+
+declare(strict_types=1);
+
+use App\Application\Concursos\ConcursoClassifier;
+use App\Application\Contracts\AlertSender;
+use App\Application\Notifications\AlertSourceFailure;
+use App\Application\Notifications\DispatchConcursoEvents;
+use App\Application\Notifications\FlushDeferredAlerts;
+use App\Application\Notifications\SendDailyDigests;
+use App\Application\Notifications\SendScheduledReminders;
+use App\Application\Users\ProvisionUserDefaults;
+use App\Domain\Enums\ConcursoEventType;
+use App\Domain\Enums\ConcursoStatus;
+use App\Domain\Enums\DeliveryStatus;
+use App\Domain\Enums\Escolaridade;
+use App\Domain\Enums\NotificationChannel;
+use App\Domain\Enums\NotificationType;
+use App\Domain\Enums\SourceRunStatus;
+use App\Domain\Enums\StatusPessoal;
+use App\Models\Cargo;
+use App\Models\Concurso;
+use App\Models\ConcursoEvent;
+use App\Models\NotificationDelivery;
+use App\Models\NotificationPreference;
+use App\Models\Orgao;
+use App\Models\Source;
+use App\Models\SourceRun;
+use App\Models\User;
+use App\Models\UserConcurso;
+use Carbon\CarbonImmutable;
+use Database\Seeders\SettingsSeeder;
+use Database\Seeders\UfSeeder;
+use Tests\Support\FakeAlertSender;
+
+beforeEach(function () {
+    $this->seed([UfSeeder::class, SettingsSeeder::class]);
+    $this->sender = new FakeAlertSender();
+    $this->app->instance(AlertSender::class, $this->sender);
+
+    $this->user = User::factory()->create();
+    app(ProvisionUserDefaults::class)($this->user);
+    $this->user->refresh();
+});
+
+function alertConcurso(array $cargo = [], array $concurso = []): Concurso
+{
+    $o = Orgao::query()->where('nome', 'Prefeitura de Curitiba')->first()
+        ?? Orgao::factory()->create(['nome' => 'Prefeitura de Curitiba', 'uf' => 'PR']);
+    $c = Concurso::factory()->for($o)->create(['uf' => 'PR', 'status' => ConcursoStatus::InscricoesAbertas, ...$concurso]);
+    Cargo::factory()->for($c)->create([
+        'nome' => 'Analista de Sistemas', 'escolaridade' => Escolaridade::Superior,
+        'salario_base' => 700000, 'remuneracao_total' => 700000, 'salario_estimado' => false, ...$cargo,
+    ]);
+    app(ConcursoClassifier::class)->classify($c);
+    $c->save();
+
+    return $c->fresh();
+}
+
+function alertEvent(Concurso $c, ConcursoEventType $type, array $payload = [], ?DateTimeInterface $at = null): ConcursoEvent
+{
+    return ConcursoEvent::query()->create([
+        'concurso_id' => $c->id, 'type' => $type, 'payload' => $payload, 'occurred_at' => $at ?? now(),
+    ]);
+}
+
+function dispatchAlerts(): ?array
+{
+    return app(DispatchConcursoEvents::class)();
+}
+
+it('alerta concurso novo compatível: sininho na hora, e-mail no resumo e push só com dispositivo', function () {
+    $c = alertConcurso();
+    $e = alertEvent($c, ConcursoEventType::Descoberto);
+
+    expect(dispatchAlerts())->toBe(['events' => 1, 'alerts' => 1])
+        ->and($this->sender->sentTo($this->user))->toBe(['novo_concurso@database']);
+
+    $msg = $this->sender->sent[0]['message'];
+    expect($msg->title)->toBe('Novo concurso (TI): Prefeitura de Curitiba')
+        ->and($msg->body)->toContain('Analista de Sistemas')->toContain('R$ 7.000,00')
+        ->and($msg->prioritario)->toBeTrue()
+        ->and($msg->path)->toBe("/concursos/{$c->id}");
+
+    $statuses = NotificationDelivery::query()->where('user_id', $this->user->id)->pluck('status', 'channel')->map->value->all();
+    expect($statuses)->toBe(['database' => 'sent', 'mail' => 'queued_digest'])
+        ->and($e->fresh()->dispatched_at)->not->toBeNull();
+});
+
+it('nunca entrega o mesmo evento duas vezes no mesmo canal', function () {
+    $c = alertConcurso();
+    $e = alertEvent($c, ConcursoEventType::Descoberto);
+    dispatchAlerts();
+
+    // Reprocessar (ex.: job repetido) não reenvia.
+    $e->forceFill(['dispatched_at' => null])->save();
+    dispatchAlerts();
+
+    expect($this->sender->sentTo($this->user))->toBe(['novo_concurso@database'])
+        ->and(NotificationDelivery::query()->count())->toBe(2);
+});
+
+it('não alerta quem não tem perfil compatível, quem desligou o alerta do perfil nem quem descartou', function () {
+    $c = alertConcurso(['salario_base' => 200000, 'remuneracao_total' => 200000]); // abaixo do mínimo
+    alertEvent($c, ConcursoEventType::Descoberto);
+    dispatchAlerts();
+    expect($this->sender->sent)->toBe([]);
+
+    $c2 = alertConcurso();
+    UserConcurso::query()->create(['user_id' => $this->user->id, 'concurso_id' => $c2->id, 'status_pessoal' => StatusPessoal::Descartado]);
+    alertEvent($c2, ConcursoEventType::Descoberto);
+    dispatchAlerts();
+    expect($this->sender->sent)->toBe([]);
+
+    $this->user->filterProfiles()->update(['notify' => false]);
+    alertEvent(alertConcurso(), ConcursoEventType::Descoberto);
+    dispatchAlerts();
+    expect($this->sender->sent)->toBe([]);
+});
+
+it('avisa alteração relevante só em concurso favoritado', function () {
+    $c = alertConcurso();
+    alertEvent($c, ConcursoEventType::DatasInscricaoAlteradas, ['de' => ['fim' => '2026-11-20'], 'para' => ['fim' => '2026-11-30']]);
+    dispatchAlerts();
+    expect($this->sender->sent)->toBe([]);
+
+    UserConcurso::query()->create(['user_id' => $this->user->id, 'concurso_id' => $c->id, 'favorito' => true]);
+    alertEvent($c, ConcursoEventType::DatasInscricaoAlteradas, ['de' => ['fim' => '2026-11-20'], 'para' => ['fim' => '2026-11-30']]);
+    dispatchAlerts();
+
+    // Alteração em favorito: e-mail na hora (padrão), além do sininho.
+    expect($this->sender->sentTo($this->user))->toBe(['alteracao_favorito@database', 'alteracao_favorito@mail'])
+        ->and($this->sender->sent[0]['message']->body)->toContain('fim das inscrições: 20/11/2026 → 30/11/2026');
+});
+
+it('manda um alerta só por concurso quando vários eventos chegam juntos', function () {
+    $c = alertConcurso();
+    alertEvent($c, ConcursoEventType::Descoberto);
+    alertEvent($c, ConcursoEventType::InscricoesAbertas);
+    dispatchAlerts();
+
+    expect($this->sender->sentTo($this->user))->toBe(['novo_concurso@database']);
+});
+
+it('ignora eventos antigos, mas os marca como despachados', function () {
+    $e = alertEvent(alertConcurso(), ConcursoEventType::Descoberto, at: now()->subDays(5));
+    dispatchAlerts();
+
+    expect($this->sender->sent)->toBe([])
+        ->and($e->fresh()->dispatched_at)->not->toBeNull();
+});
+
+it('adia o push no horário de silêncio e envia quando ele acaba', function () {
+    $this->travelTo(CarbonImmutable::parse('2026-11-11 23:30', 'America/Sao_Paulo'));
+    $this->user->forceFill(['quiet_hours_start' => '22:00', 'quiet_hours_end' => '07:00'])->save();
+    NotificationPreference::query()->where('user_id', $this->user->id)->where('channel', 'webpush')->update(['enabled' => true]);
+    $this->sender->pushTargets[$this->user->id] = true;
+
+    alertEvent(alertConcurso(), ConcursoEventType::Descoberto);
+    dispatchAlerts();
+
+    $push = NotificationDelivery::query()->where('channel', 'webpush')->firstOrFail();
+    expect($this->sender->sentTo($this->user))->toBe(['novo_concurso@database'])
+        ->and($push->status)->toBe(DeliveryStatus::Deferred)
+        ->and($push->available_at?->setTimezone('America/Sao_Paulo')->format('Y-m-d H:i'))->toBe('2026-11-12 07:00');
+
+    $this->travelTo(CarbonImmutable::parse('2026-11-12 06:59', 'America/Sao_Paulo'));
+    expect(app(FlushDeferredAlerts::class)())->toBe(0);
+
+    $this->travelTo(CarbonImmutable::parse('2026-11-12 07:05', 'America/Sao_Paulo'));
+    expect(app(FlushDeferredAlerts::class)())->toBe(1)
+        ->and($this->sender->sentTo($this->user))->toBe(['novo_concurso@database', 'novo_concurso@webpush'])
+        ->and($push->fresh()->status)->toBe(DeliveryStatus::Sent);
+});
+
+it('registra a falha de um canal sem impedir os outros', function () {
+    NotificationPreference::query()->where('user_id', $this->user->id)
+        ->where('notification_type', 'novo_concurso')->where('channel', 'mail')->update(['frequency' => 'imediato']);
+    $this->sender->failing = ['mail'];
+
+    alertEvent(alertConcurso(), ConcursoEventType::Descoberto);
+    dispatchAlerts();
+
+    $mail = NotificationDelivery::query()->where('channel', 'mail')->firstOrFail();
+    expect($this->sender->sentTo($this->user))->toBe(['novo_concurso@database'])
+        ->and($mail->status)->toBe(DeliveryStatus::Failed)
+        ->and($mail->error)->toContain('Falha simulada');
+});
+
+it('envia o resumo diário no horário do usuário, com os prioritários primeiro', function () {
+    alertEvent(alertConcurso(['nome' => 'Agente Administrativo', 'escolaridade' => Escolaridade::Medio]), ConcursoEventType::Descoberto);
+    alertEvent(alertConcurso(), ConcursoEventType::Descoberto);
+    dispatchAlerts();
+
+    $this->travelTo(CarbonImmutable::parse('2026-11-12 06:00', 'America/Sao_Paulo'));
+    expect(app(SendDailyDigests::class)())->toBe(0);
+
+    $this->travelTo(CarbonImmutable::parse('2026-11-12 07:00', 'America/Sao_Paulo'));
+    expect(app(SendDailyDigests::class)())->toBe(1)
+        ->and($this->sender->digests)->toHaveCount(1)
+        ->and($this->sender->digests[0]['messages'][0]->prioritario)->toBeTrue()
+        ->and(NotificationDelivery::query()->where('status', 'queued_digest')->count())->toBe(0);
+
+    // Nada novo: não manda resumo vazio.
+    expect(app(SendDailyDigests::class)(force: true))->toBe(0);
+});
+
+it('lembra o prazo de favoritos e a prova de quem está inscrito, uma vez por dia', function () {
+    $this->travelTo(CarbonImmutable::parse('2026-11-11 08:00', 'America/Sao_Paulo'));
+    $prazo = alertConcurso(concurso: ['inscricao_fim' => '2026-11-14']);
+    $prova = alertConcurso(concurso: ['inscricao_fim' => '2026-11-01', 'data_prova' => '2026-11-12']);
+    $longe = alertConcurso(concurso: ['inscricao_fim' => '2026-11-20']);
+    UserConcurso::query()->create(['user_id' => $this->user->id, 'concurso_id' => $prazo->id, 'favorito' => true]);
+    UserConcurso::query()->create(['user_id' => $this->user->id, 'concurso_id' => $prova->id, 'status_pessoal' => StatusPessoal::Inscrito]);
+    UserConcurso::query()->create(['user_id' => $this->user->id, 'concurso_id' => $longe->id, 'favorito' => true]);
+
+    expect(app(SendScheduledReminders::class)())->toBe(2);
+    app(SendScheduledReminders::class)();
+
+    $titles = array_values(array_unique(array_map(fn(array $s) => $s['message']->title, $this->sender->sent)));
+    expect($this->sender->sentTo($this->user))->toBe([
+        'prazo_inscricao@database', 'prazo_inscricao@mail', 'prova_proxima@database', 'prova_proxima@mail',
+    ])->and($titles)->toBe(['Inscrições terminam em 3 dias: Prefeitura de Curitiba', 'Prova é amanhã: Prefeitura de Curitiba']);
+});
+
+it('avisa os admins na primeira falha de uma fonte, não nas seguintes', function () {
+    $admin = User::factory()->admin()->create();
+    app(ProvisionUserDefaults::class)($admin);
+    $source = Source::factory()->create(['nome' => 'PCI', 'consecutive_failures' => 1, 'last_error' => 'HTTP 500']);
+    $failedRun = fn() => SourceRun::query()->create([
+        'source_id' => $source->id, 'trigger' => 'schedule', 'status' => SourceRunStatus::Failed, 'started_at' => now(),
+        'errors' => [], 'items_read' => 0, 'items_new' => 0, 'items_updated' => 0, 'items_skipped' => 0, 'errors_count' => 1,
+    ]);
+
+    app(AlertSourceFailure::class)($source, $failedRun());
+    $source->consecutive_failures = 2;
+    app(AlertSourceFailure::class)($source, $failedRun());
+
+    expect($this->sender->sentTo($admin))->toBe(['falha_fonte@database', 'falha_fonte@mail'])
+        ->and($this->sender->sentTo($this->user))->toBe([])
+        ->and($this->sender->sent[0]['message']->title)->toBe('Fonte com falha: PCI');
+});
+
+it('o primeiro dispositivo liga o push para os tipos que o usuário já recebe no app', function () {
+    expect(NotificationPreference::query()->where('user_id', $this->user->id)->where('channel', 'webpush')->where('enabled', true)->count())->toBe(0);
+
+    $this->actingAs($this->user)->postJson(route('push.subscribe'), [
+        'endpoint' => 'https://fcm.googleapis.com/fcm/send/abc',
+        'keys' => ['p256dh' => 'BKey', 'auth' => 'authToken'],
+        'content_encoding' => 'aes128gcm',
+    ])->assertOk();
+
+    $enabled = NotificationPreference::query()->where('user_id', $this->user->id)->where('channel', 'webpush')->where('enabled', true)
+        ->pluck('notification_type')->map->value->sort()->values()->all();
+    expect($this->user->pushSubscriptions()->count())->toBe(1)
+        ->and($enabled)->toContain(NotificationType::NovoConcurso->value)
+        ->and($enabled)->not->toContain(NotificationType::FalhaFonte->value);
+
+    $this->actingAs($this->user)->deleteJson(route('push.unsubscribe'), ['endpoint' => 'https://fcm.googleapis.com/fcm/send/abc'])->assertOk();
+    expect($this->user->pushSubscriptions()->count())->toBe(0);
+});
+
+it('rejeita o push de teste sem dispositivo', function () {
+    $this->actingAs($this->user)->from(route('notifications.index'))->post(route('push.test'))
+        ->assertRedirect(route('notifications.index'))
+        ->assertSessionHas('error');
+});
+
+it('o canal padrão de entrega do teste é o push', function () {
+    $this->sender->pushTargets[$this->user->id] = true;
+    $this->actingAs($this->user)->post(route('push.test'))->assertSessionHas('success');
+
+    expect($this->sender->sent[0]['channel'])->toBe(NotificationChannel::WebPush->value);
+});

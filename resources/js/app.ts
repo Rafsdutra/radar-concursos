@@ -11,10 +11,12 @@ import { ZiggyVue } from 'ziggy-js';
 
 import { setupEcho } from './lib/echo';
 import { ptBR } from './lib/primevue-pt-br';
+import { registerServiceWorker } from './lib/push';
 
 const appName = import.meta.env.VITE_APP_NAME || 'Radar de Concursos';
 
 setupEcho();
+registerServiceWorker();
 
 void createInertiaApp({
     title: (title) => (title ? `${title} · ${appName}` : appName),

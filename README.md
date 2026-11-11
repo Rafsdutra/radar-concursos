@@ -13,7 +13,7 @@ PostgreSQL 16 (FTS `pt_unaccent` + `pg_trgm`) · Redis + Horizon · Reverb · Do
 | 1 | Fundação: Docker, auth + 2FA, schema, seeds, CI | ✅ |
 | 2 | Coleta MVP: adapters, normalização, dedup, backfill | ✅ |
 | 3 | Dashboard MVP: listagem, detalhe, favoritos, perfis de filtro | ✅ |
-| 4 | Alertas (database, e-mail, Web Push, Reverb) | — |
+| 4 | Alertas (database, e-mail, Web Push, Reverb) | ✅ |
 | 5 | Mais fontes, PDF, LLM, health check, calendário | — |
 | 6 | Polimento, E2E, deploy | — |
 
@@ -190,3 +190,19 @@ status por data às 0h10 e limpeza de snapshots semanal.
 
 O filtro por cargo existe em PHP (`CargoFilter`, usado na classificação) e em SQL (`ConcursoQuery`, usado na listagem);
 `tests/Feature/Listing/ConcursoQueryParityTest.php` garante que os dois concordam.
+
+## Alertas
+
+- **Eventos → alertas** (`DispatchConcursoEvents`, a cada 5 min e logo após cada coleta com novidades):
+  - *Novo concurso compatível* com algum perfil com alerta ligado (TI e Técnico em Enfermagem com destaque).
+  - *Edital publicado* e *Inscrições abertas* (compatíveis ou favoritos).
+  - *Alteração em favorito* (datas, prova, salário, vagas, retificação, status).
+  - Um alerta por concurso e usuário por lote; eventos com mais de 48 h (`ALERTS_MAX_EVENT_AGE_HOURS`) são só marcados.
+- **Lembretes** (08:00): prazo de inscrição para favoritos/interessados e prova para inscritos, nos dias escolhidos (padrão 7, 3, 1).
+- **Falha em fonte:** admins são avisados na primeira falha da sequência ou quando a fonte é desativada.
+- **Canais:** sininho (`database` + Reverb em tempo real), Web Push (PWA, VAPID) e e-mail. O e-mail pode sair na hora ou no
+  resumo diário (no horário do usuário, padrão 07:00). Push no horário de silêncio é adiado até o fim do silêncio.
+- **Idempotência:** `notification_deliveries.idempotency_key` = sha256(usuário|tipo|referência|canal), única.
+- **Chaves VAPID:** `php artisan webpush:vapid` (grava no `.env`). No iPhone o push só funciona com a PWA na tela de início.
+- **Comandos manuais:** `alerts:dispatch`, `alerts:reminders`, `alerts:digest --force`. Os e-mails de desenvolvimento
+  aparecem no Mailpit (http://localhost:8025).

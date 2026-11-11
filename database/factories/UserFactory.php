@@ -30,6 +30,12 @@ class UserFactory extends Factory
             'two_factor_secret' => null,
             'two_factor_recovery_codes' => null,
             'two_factor_confirmed_at' => null,
+            // Preferências (declaradas porque Model::shouldBeStrict() exige os atributos lidos)
+            'timezone' => 'America/Sao_Paulo',
+            'quiet_hours_start' => null,
+            'quiet_hours_end' => null,
+            'digest_time' => '07:00',
+            'deadline_reminder_days' => null,
         ];
     }
 

@@ -36,5 +36,7 @@ return [
     'notifications' => [
         'digest_time' => env('DIGEST_TIME', '07:00'),
         'timezone' => 'America/Sao_Paulo',
+        // Eventos mais velhos que isso (ex.: reprocessamento) são marcados sem alertar.
+        'max_event_age_hours' => (int) env('ALERTS_MAX_EVENT_AGE_HOURS', 48),
     ],
 ];

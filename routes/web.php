@@ -8,6 +8,8 @@ use App\Http\Controllers\ConcursoController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\FilterProfileController;
 use App\Http\Controllers\MunicipioSearchController;
+use App\Http\Controllers\NotificationController;
+use App\Http\Controllers\PushSubscriptionController;
 use App\Http\Controllers\Settings\SecurityController;
 use App\Http\Controllers\TrackingController;
 use Illuminate\Support\Facades\Route;
@@ -28,6 +30,14 @@ Route::middleware(['auth', 'throttle:web'])->group(function () {
     Route::delete('/filtros/{profile}', [FilterProfileController::class, 'destroy'])->name('filter-profiles.destroy');
 
     Route::get('/municipios', MunicipioSearchController::class)->name('municipios.search');
+
+    Route::get('/notificacoes', [NotificationController::class, 'index'])->name('notifications.index');
+    Route::get('/notificacoes/{id}/abrir', [NotificationController::class, 'open'])->whereUuid('id')->name('notifications.open');
+    Route::post('/notificacoes/lidas', [NotificationController::class, 'readAll'])->name('notifications.read-all');
+    Route::put('/notificacoes/preferencias', [NotificationController::class, 'updateSettings'])->name('notifications.settings');
+    Route::post('/push/subscriptions', [PushSubscriptionController::class, 'store'])->name('push.subscribe');
+    Route::delete('/push/subscriptions', [PushSubscriptionController::class, 'destroy'])->name('push.unsubscribe');
+    Route::post('/push/teste', [PushSubscriptionController::class, 'test'])->middleware('throttle:5,1')->name('push.test');
 
     Route::get('/settings/security', SecurityController::class)->name('settings.security');
 

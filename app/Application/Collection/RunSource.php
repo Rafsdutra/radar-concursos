@@ -11,7 +11,9 @@ use App\Application\Collection\Contracts\SourceAdapter;
 use App\Application\Collection\Exceptions\BlockedByBotProtectionException;
 use App\Application\Collection\Exceptions\RobotsDisallowedException;
 use App\Application\Collection\Exceptions\SkipItemException;
+use App\Application\Contracts\JobScheduler;
 use App\Application\Contracts\Mutex;
+use App\Application\Notifications\AlertSourceFailure;
 use App\Domain\Enums\SourceRunStatus;
 use App\Models\Source;
 use App\Models\SourceRun;
@@ -41,6 +43,8 @@ final readonly class RunSource
         private Mutex $mutex,
         private ClockInterface $clock,
         private LoggerInterface $logger,
+        private AlertSourceFailure $alertFailure,
+        private JobScheduler $jobs,
     ) {}
 
     /**
@@ -95,6 +99,11 @@ final readonly class RunSource
         ])->save();
 
         $this->health->update($source, $run, $fatal?->getMessage() ?? ($errors[0]['message'] ?? null), $disableReason, $this->now());
+        ($this->alertFailure)($source, $run, $disableReason);
+        if ($run->items_new > 0 || $run->items_updated > 0) {
+            // Alerta logo após a coleta, sem esperar o próximo ciclo do agendador.
+            $this->jobs->dispatchAlerts();
+        }
 
         $this->logger->info('source.run.finish', [...$context,
             'status' => $run->status->value, 'read' => $run->items_read, 'new' => $run->items_new,

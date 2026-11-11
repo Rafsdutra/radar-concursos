@@ -6,6 +6,7 @@ namespace App\Providers;
 
 use App\Application\Collection\Contracts\AdapterResolver;
 use App\Application\Collection\SourceHealthEvaluator;
+use App\Application\Contracts\AlertSender;
 use App\Application\Contracts\BancaCatalog;
 use App\Application\Contracts\ConcursoSearch;
 use App\Application\Contracts\DuplicateCandidateFinder;
@@ -14,6 +15,8 @@ use App\Application\Contracts\InterestCriteriaRepository;
 use App\Application\Contracts\JobScheduler;
 use App\Application\Contracts\Mutex;
 use App\Application\Contracts\TransactionRunner;
+use App\Application\Notifications\DispatchConcursoEvents;
+use App\Infrastructure\Notifications\LaravelAlertSender;
 use App\Infrastructure\Persistence\ConcursoListingQuery;
 use App\Infrastructure\Persistence\DatabaseTransactionRunner;
 use App\Infrastructure\Persistence\EloquentBancaCatalog;
@@ -74,6 +77,12 @@ final class ArchitectureServiceProvider extends ServiceProvider
             $app->make(ClockInterface::class),
             (int) $app->make(Config::class)->get('radar.health.max_hours_without_success', 24),
         ));
+
+        $this->app->bind(AlertSender::class, LaravelAlertSender::class);
+        $this->app->when(LaravelAlertSender::class)->needs('$appUrl')
+            ->give(fn(Application $app) => (string) $app->make(Config::class)->get('app.url'));
+        $this->app->when(DispatchConcursoEvents::class)->needs('$maxEventAgeHours')
+            ->give(fn(Application $app) => (int) $app->make(Config::class)->get('radar.notifications.max_event_age_hours', 48));
 
         $this->app->bind(ScraperSettings::class, fn(Application $app) => ScraperSettings::fromArray((array) $app->make(Config::class)->get('radar.scraper', [])));
 

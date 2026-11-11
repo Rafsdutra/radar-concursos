@@ -4,9 +4,10 @@ import Button from 'primevue/button';
 import OverlayBadge from 'primevue/overlaybadge';
 import Toast from 'primevue/toast';
 import { useToast } from 'primevue/usetoast';
-import { computed, watch } from 'vue';
+import { computed, onMounted, watch } from 'vue';
 
 import { useTheme } from '@/composables/useTheme';
+import { onAlert } from '@/lib/realtime';
 
 defineProps<{ title: string }>();
 
@@ -37,6 +38,7 @@ const nav: NavItem[] = [
         match: 'filter-profiles.*',
         mobile: true,
     },
+    { label: 'Alertas', icon: 'pi pi-bell', route: 'notifications.index', match: 'notifications.*' },
     { label: 'Fontes', icon: 'pi pi-server', route: 'admin.sources.index', match: 'admin.sources.*', adminOnly: true },
     { label: 'Critérios', icon: 'pi pi-cog', route: 'admin.criteria.edit', match: 'admin.criteria.*', adminOnly: true },
     { label: 'Conta', icon: 'pi pi-user', route: 'settings.security', match: 'settings.*', mobile: true },
@@ -48,6 +50,20 @@ const mobileNav = computed(() => visibleNav.value.filter((item) => item.mobile))
 function isActive(item: NavItem): boolean {
     return route().current(item.match);
 }
+
+onMounted(() => {
+    const id = user.value?.id;
+    if (!id) return;
+    onAlert(id, (alert) => {
+        toast.add({
+            severity: alert.prioritario ? 'success' : 'info',
+            summary: alert.title,
+            detail: alert.body,
+            life: 8000,
+        });
+        router.reload({ only: ['unreadNotifications'] });
+    });
+});
 
 function logout(): void {
     router.post('/logout');
@@ -124,15 +140,17 @@ watch(
                         aria-label="Alternar tema"
                         @click="toggleTheme"
                     />
-                    <OverlayBadge
-                        v-if="page.props.unreadNotifications > 0"
-                        :value="page.props.unreadNotifications"
-                        severity="danger"
-                        size="small"
-                    >
-                        <Button icon="pi pi-bell" text rounded severity="secondary" aria-label="Notificações" />
-                    </OverlayBadge>
-                    <Button v-else icon="pi pi-bell" text rounded severity="secondary" aria-label="Notificações" />
+                    <Link :href="route('notifications.index')" aria-label="Notificações">
+                        <OverlayBadge
+                            v-if="page.props.unreadNotifications > 0"
+                            :value="page.props.unreadNotifications > 99 ? '99+' : page.props.unreadNotifications"
+                            severity="danger"
+                            size="small"
+                        >
+                            <Button as="span" icon="pi pi-bell" text rounded severity="secondary" />
+                        </OverlayBadge>
+                        <Button v-else as="span" icon="pi pi-bell" text rounded severity="secondary" />
+                    </Link>
                 </div>
             </header>
 
