@@ -90,6 +90,12 @@ function eventDetail(e: ConcursoDetail['events'][number]): string | null {
                         <ConcursoStatusTag :status="c.status" :label="c.status_label" />
                         <Tag v-if="c.has_ti" value="Tem cargo de TI" severity="info" icon="pi pi-desktop" />
                         <Tag
+                            v-if="c.has_tec_enfermagem"
+                            value="Tem cargo de Técnico em Enfermagem"
+                            severity="info"
+                            icon="pi pi-heart"
+                        />
+                        <Tag
                             v-if="c.dias_restantes !== null && c.dias_restantes >= 0"
                             :value="`Inscrições: ${prazoLabel(c.dias_restantes)}`"
                             :severity="prazoSeverity(c.dias_restantes)"
@@ -134,6 +140,11 @@ function eventDetail(e: ConcursoDetail['events'][number]): string | null {
                                         {{ cargo.nome }}
                                         <span v-if="cargo.is_ti" class="ml-1 text-xs font-semibold text-primary"
                                             >TI</span
+                                        >
+                                        <span
+                                            v-if="cargo.is_tec_enfermagem"
+                                            class="ml-1 text-xs font-semibold text-primary"
+                                            >Téc. Enfermagem</span
                                         >
                                     </p>
                                     <p class="text-xs text-surface-500">

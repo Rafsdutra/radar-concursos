@@ -38,7 +38,7 @@ class ConcursoIndexRequest extends FormRequest
             'salario_min' => ['nullable', 'integer', 'min:0', 'max:200000'],
             'status' => ['nullable', 'array'],
             'status.*' => [Rule::in([...ConcursoStatus::values(), 'ativos', 'todos'])],
-            'ti' => ['nullable', 'boolean'],
+            'prioritarios' => ['nullable', 'boolean'],
             'banca' => ['nullable', 'integer', 'exists:bancas,id'],
             'tipo' => ['nullable', Rule::in(['concurso_publico', 'processo_seletivo'])],
             'prazo' => ['nullable', 'integer', Rule::in([3, 7, 15, 30])],
@@ -57,7 +57,7 @@ class ConcursoIndexRequest extends FormRequest
         if (isset($data['uf'])) {
             $data['uf'] = array_map('mb_strtoupper', (array) $data['uf']);
         }
-        foreach (['ti', 'favoritos', 'mostrar_descartados'] as $bool) {
+        foreach (['prioritarios', 'favoritos', 'mostrar_descartados'] as $bool) {
             if (isset($data[$bool])) {
                 $data[$bool] = filter_var($data[$bool], FILTER_VALIDATE_BOOLEAN);
             }

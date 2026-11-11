@@ -26,13 +26,14 @@ export interface ConcursoSummary {
     salario_faixa_min: number | null;
     salario_faixa_max: number | null;
     has_ti: boolean;
+    has_tec_enfermagem: boolean;
     first_seen_at: string;
     tracking: Tracking | null;
 }
 
 export interface ConcursoCard extends ConcursoSummary {
     cargos_total: number;
-    cargos_destaque: { nome: string; is_ti: boolean; filtro: FiltroCargo }[];
+    cargos_destaque: { nome: string; is_ti: boolean; is_tec_enfermagem: boolean; filtro: FiltroCargo }[];
     cargos_destaque_total: number;
 }
 
@@ -40,6 +41,7 @@ export interface CargoDetail {
     id: number;
     nome: string;
     is_ti: boolean;
+    is_tec_enfermagem: boolean;
     escolaridade: string | null;
     escolaridade_label: string | null;
     formacao: string | null;
@@ -108,7 +110,7 @@ export interface CriteriaForm {
     incluir_a_confirmar: boolean;
     formacoes: string[];
     formacoes_excecoes: string[];
-    apenas_ti: boolean;
+    apenas_prioritarios: boolean;
     municipios: number[];
     palavras_chave: string[];
 }

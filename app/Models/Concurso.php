@@ -40,6 +40,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  * @property int|null $vagas_total
  * @property int|null $salario_max_centavos
  * @property bool $has_ti
+ * @property bool $has_tec_enfermagem
  * @property bool $matches_filter
  * @property bool $has_a_confirmar
  * @property string $fingerprint
@@ -64,7 +65,7 @@ class Concurso extends Model
         'orgao_id', 'banca_id', 'uf', 'municipio_id', 'esfera', 'poder', 'status', 'titulo', 'resumo',
         'numero_edital', 'ano', 'url_edital', 'url_inscricao', 'url_pagina', 'inscricao_inicio',
         'inscricao_fim', 'data_prova', 'taxa_min_centavos', 'taxa_max_centavos', 'vagas_total',
-        'salario_max_centavos', 'has_ti', 'matches_filter', 'has_a_confirmar', 'fingerprint',
+        'salario_max_centavos', 'has_ti', 'has_tec_enfermagem', 'matches_filter', 'has_a_confirmar', 'fingerprint',
         'search_text', 'confianca', 'needs_review', 'review_reasons', 'first_seen_at', 'last_checked_at',
         'status_changed_at', 'tipo', 'salario_faixa_min', 'salario_faixa_max',
     ];
@@ -87,6 +88,7 @@ class Concurso extends Model
             'inscricao_fim' => 'date',
             'data_prova' => 'date',
             'has_ti' => 'boolean',
+            'has_tec_enfermagem' => 'boolean',
             'matches_filter' => 'boolean',
             'has_a_confirmar' => 'boolean',
             'needs_review' => 'boolean',

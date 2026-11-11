@@ -13,7 +13,7 @@ defineProps<{ concurso: ConcursoCard }>();
 <template>
     <article
         class="relative flex flex-col gap-2 rounded-xl border border-surface-200 bg-surface-0 p-4 transition-shadow hover:shadow-md dark:border-surface-800 dark:bg-surface-900"
-        :class="{ 'border-l-4 border-l-primary': concurso.has_ti }"
+        :class="{ 'border-l-4 border-l-primary': concurso.has_ti || concurso.has_tec_enfermagem }"
     >
         <div class="flex items-start gap-2">
             <div class="min-w-0 flex-1">
@@ -39,6 +39,7 @@ defineProps<{ concurso: ConcursoCard }>();
         <div class="flex flex-wrap items-center gap-1.5">
             <ConcursoStatusTag :status="concurso.status" :label="concurso.status_label" />
             <Tag v-if="concurso.has_ti" value="TI" severity="info" icon="pi pi-desktop" />
+            <Tag v-if="concurso.has_tec_enfermagem" value="Téc. Enfermagem" severity="info" icon="pi pi-heart" />
             <Tag
                 v-if="concurso.dias_restantes !== null && concurso.dias_restantes >= 0"
                 :value="`Inscrições: ${prazoLabel(concurso.dias_restantes)}`"
@@ -65,6 +66,7 @@ defineProps<{ concurso: ConcursoCard }>();
                 />
                 <span class="truncate">{{ c.nome }}</span>
                 <span v-if="c.is_ti" class="text-xs font-medium text-primary">TI</span>
+                <span v-if="c.is_tec_enfermagem" class="text-xs font-medium text-primary">Téc. Enf.</span>
             </li>
             <li
                 v-if="concurso.cargos_destaque_total > concurso.cargos_destaque.length"

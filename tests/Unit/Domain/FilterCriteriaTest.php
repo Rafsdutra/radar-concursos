@@ -15,8 +15,8 @@ it('tem os critérios padrão da especificação', function () {
         ->and($c->salarioMinimoCentavos)->toBe(400_000)
         ->and($c->faixaModo)->toBe(FaixaSalarialModo::Maximo)
         ->and($c->incluirAConfirmar)->toBeTrue()
-        ->and(array_map(fn($f) => $f->value, $c->formacoes))->toBe(['qualquer_area', 'ti'])
-        ->and($c->formacoesExcecoes)->toBe(['técnico em enfermagem']);
+        ->and(array_map(fn($f) => $f->value, $c->formacoes))->toBe(['qualquer_area', 'ti', 'tecnico_enfermagem'])
+        ->and($c->formacoesExcecoes)->toBe([]);
 });
 
 it('faz round-trip entre array e objeto', function () {
@@ -26,7 +26,7 @@ it('faz round-trip entre array e objeto', function () {
         salarioMinimoCentavos: 650_000,
         salarioCampo: SalarioCampo::SalarioBase,
         faixaModo: FaixaSalarialModo::Minimo,
-        apenasTi: true,
+        apenasPrioritarios: true,
     );
 
     expect(FilterCriteria::fromArray($c->toArray()))->toEqual($c);

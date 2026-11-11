@@ -18,7 +18,7 @@ export interface ConcursoFilterValues {
     escolaridade?: string[];
     salario_min?: number;
     status?: string[];
-    ti?: boolean;
+    prioritarios?: boolean;
     banca?: number;
     tipo?: string;
     prazo?: number;
@@ -85,8 +85,8 @@ const id = (name: string) => `${props.idPrefix}-${name}`;
             <ToggleSwitch v-model="form.favoritos" />
         </label>
         <label class="flex items-center justify-between gap-2 text-sm font-medium">
-            Só cargos de TI
-            <ToggleSwitch v-model="form.ti" />
+            Só TI e Téc. Enfermagem
+            <ToggleSwitch v-model="form.prioritarios" />
         </label>
 
         <div>

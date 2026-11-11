@@ -89,7 +89,7 @@ watch(
 
 function summary(c: Criteria): string {
     const parts = [c.ufs.join(', '), `a partir de ${money(c.salario_minimo * 100, true)}`];
-    if (c.apenas_ti) parts.push('só TI');
+    if (c.apenas_prioritarios) parts.push('só TI e téc. enfermagem');
     if (c.palavras_chave.length) parts.push(`"${c.palavras_chave.join('", "')}"`);
     return parts.join(' · ');
 }

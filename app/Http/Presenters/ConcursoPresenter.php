@@ -32,7 +32,7 @@ final class ConcursoPresenter
         ]);
         $destaque = $cargos
             ->filter(fn(array $x) => $x['result'] !== FilterResult::NoMatch)
-            ->sortByDesc(fn(array $x) => [(int) $x['cargo']->is_ti, $this->bestSalary($x['cargo'])])
+            ->sortByDesc(fn(array $x) => [(int) self::prioritario($x['cargo']), $this->bestSalary($x['cargo'])])
             ->values();
 
         return [
@@ -41,6 +41,7 @@ final class ConcursoPresenter
             'cargos_destaque' => $destaque->take(3)->map(fn(array $x) => [
                 'nome' => $x['cargo']->nome,
                 'is_ti' => $x['cargo']->is_ti,
+                'is_tec_enfermagem' => $x['cargo']->is_tec_enfermagem,
                 'filtro' => $x['result']->value,
             ])->all(),
             'cargos_destaque_total' => $destaque->count(),
@@ -69,7 +70,7 @@ final class ConcursoPresenter
             'last_checked_at' => $c->last_checked_at?->toIso8601String(),
             'cargos' => $c->cargos
                 ->map(fn(Cargo $cargo) => $this->cargo($cargo, $this->filter->evaluate(FilterFacts::cargo($cargo), FilterFacts::concurso($c), $criteria)))
-                ->sortBy([['filtro_ordem', 'asc'], ['is_ti', 'desc'], ['nome', 'asc']])
+                ->sortBy([['filtro_ordem', 'asc'], ['prioritario', 'desc'], ['nome', 'asc']])
                 ->values()->all(),
             'documents' => $c->documents->map(fn(Document $d) => [
                 'id' => $d->id,
@@ -121,6 +122,7 @@ final class ConcursoPresenter
             'salario_faixa_min' => $c->getAttribute('salario_faixa_min'),
             'salario_faixa_max' => $c->getAttribute('salario_faixa_max'),
             'has_ti' => $c->has_ti,
+            'has_tec_enfermagem' => $c->has_tec_enfermagem,
             'first_seen_at' => $c->first_seen_at->toIso8601String(),
         ];
     }
@@ -132,6 +134,8 @@ final class ConcursoPresenter
             'id' => $cargo->id,
             'nome' => $cargo->nome,
             'is_ti' => $cargo->is_ti,
+            'is_tec_enfermagem' => $cargo->is_tec_enfermagem,
+            'prioritario' => self::prioritario($cargo),
             'escolaridade' => $cargo->escolaridade?->value,
             'escolaridade_label' => $cargo->escolaridade?->label(),
             'formacao' => $cargo->formacao?->value,
@@ -161,6 +165,12 @@ final class ConcursoPresenter
             'status_pessoal' => $t->status_pessoal?->value,
             'anotacoes' => $t->anotacoes,
         ];
+    }
+
+    /** Áreas prioritárias (TI e Técnico em Enfermagem) vêm primeiro. */
+    private static function prioritario(Cargo $c): bool
+    {
+        return $c->is_ti || $c->is_tec_enfermagem;
     }
 
     private function bestSalary(Cargo $c): int

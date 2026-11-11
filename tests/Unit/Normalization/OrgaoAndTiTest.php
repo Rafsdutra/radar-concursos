@@ -7,6 +7,7 @@ use App\Domain\Enums\ConcursoStatus;
 use App\Domain\Enums\Esfera;
 use App\Domain\Enums\Poder;
 use App\Domain\Normalization\OrgaoClassifier;
+use App\Domain\Normalization\TecnicoEnfermagemDetector;
 use App\Domain\Normalization\TiDetector;
 
 it('gera chave canônica de órgão para deduplicação', function (string $nome, string $expected) {
@@ -52,6 +53,18 @@ it('detecta cargos de TI', function (string $cargo, bool $expected) {
     ['Técnico em Enfermagem', false],
     ['Professor de Informática', false],
     ['Instrutor de Informática', false],
+]);
+
+it('detecta cargos de Técnico em Enfermagem', function (string $cargo, bool $expected) {
+    expect(TecnicoEnfermagemDetector::matches($cargo))->toBe($expected);
+})->with([
+    ['Técnico em Enfermagem', true],
+    ['Técnico de Enfermagem I', true],
+    ['TÉCNICO(A) DE ENFERMAGEM', true],
+    ['Téc. em Enfermagem do Trabalho', true],
+    ['Enfermeiro', false],
+    ['Auxiliar de Enfermagem', false],
+    ['Técnico em Radiologia', false],
 ]);
 
 it('lê sinais de status e tipo em manchetes', function (string $title, ?ConcursoStatus $status, string $tipo) {

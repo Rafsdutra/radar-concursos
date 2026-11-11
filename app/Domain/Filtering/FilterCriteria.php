@@ -17,7 +17,7 @@ use JsonSerializable;
  */
 final readonly class FilterCriteria implements JsonSerializable
 {
-    public const array DEFAULT_EXCECOES = ['técnico em enfermagem'];
+    public const array DEFAULT_EXCECOES = [];
 
     /**
      * @param  list<string>  $ufs  siglas
@@ -25,8 +25,8 @@ final readonly class FilterCriteria implements JsonSerializable
      * @param  list<Esfera>  $esferas
      * @param  list<int>  $municipios  códigos IBGE (vazio = todos)
      * @param  list<string>  $palavrasChave  termos que o cargo deve conter (vazio = qualquer)
-     * @param  list<Formacao>  $formacoes  formações exigidas aceitas (padrão: qualquer área + TI)
-     * @param  list<string>  $formacoesExcecoes  cargos de formação específica aceitos mesmo assim (ex.: "técnico em enfermagem")
+     * @param  list<Formacao>  $formacoes  formações exigidas aceitas (padrão: qualquer área + TI + técnico em enfermagem)
+     * @param  list<string>  $formacoesExcecoes  cargos de formação específica aceitos mesmo assim (ex.: "técnico em radiologia")
      */
     public function __construct(
         public array $ufs = ['PR', 'SC', 'RS', 'MA'],
@@ -35,11 +35,12 @@ final readonly class FilterCriteria implements JsonSerializable
         public SalarioCampo $salarioCampo = SalarioCampo::RemuneracaoTotal,
         public FaixaSalarialModo $faixaModo = FaixaSalarialModo::Maximo,
         public bool $incluirAConfirmar = true,
-        public bool $apenasTi = false,
+        /** Só cargos das áreas prioritárias (TI e Técnico em Enfermagem). */
+        public bool $apenasPrioritarios = false,
         public array $esferas = [Esfera::Municipal, Esfera::Estadual, Esfera::Federal],
         public array $municipios = [],
         public array $palavrasChave = [],
-        public array $formacoes = [Formacao::QualquerArea, Formacao::Ti],
+        public array $formacoes = [Formacao::QualquerArea, Formacao::Ti, Formacao::TecnicoEnfermagem],
         public array $formacoesExcecoes = self::DEFAULT_EXCECOES,
     ) {}
 
@@ -69,7 +70,8 @@ final readonly class FilterCriteria implements JsonSerializable
             faixaModo: FaixaSalarialModo::tryFrom((string) ($data['faixa_modo'] ?? '')) ?? $d->faixaModo,
             // "incluir_salario_desconhecido" era o nome antigo (antes de a aba cobrir também a formação)
             incluirAConfirmar: (bool) ($data['incluir_a_confirmar'] ?? $data['incluir_salario_desconhecido'] ?? $d->incluirAConfirmar),
-            apenasTi: (bool) ($data['apenas_ti'] ?? $d->apenasTi),
+            // "apenas_ti" era o nome antigo (antes de Técnico em Enfermagem virar área prioritária)
+            apenasPrioritarios: (bool) ($data['apenas_prioritarios'] ?? $data['apenas_ti'] ?? $d->apenasPrioritarios),
             esferas: array_values(array_filter(array_map(
                 static fn($v) => $v instanceof Esfera ? $v : Esfera::tryFrom((string) $v),
                 (array) ($data['esferas'] ?? $d->esferas),
@@ -94,7 +96,7 @@ final readonly class FilterCriteria implements JsonSerializable
             'salario_campo' => $this->salarioCampo->value,
             'faixa_modo' => $this->faixaModo->value,
             'incluir_a_confirmar' => $this->incluirAConfirmar,
-            'apenas_ti' => $this->apenasTi,
+            'apenas_prioritarios' => $this->apenasPrioritarios,
             'esferas' => array_map(static fn(Esfera $e) => $e->value, $this->esferas),
             'municipios' => $this->municipios,
             'palavras_chave' => $this->palavrasChave,

@@ -36,7 +36,7 @@ final class CargoFilter
             }
         }
 
-        if ($criteria->apenasTi && ! $cargo->isTi) {
+        if ($criteria->apenasPrioritarios && ! $cargo->isPrioritario()) {
             return FilterResult::NoMatch;
         }
 
@@ -54,7 +54,7 @@ final class CargoFilter
 
         // Salário
         $salarioConhecido = true;
-        if ($criteria->salarioMinimoCentavos > 0) {
+        if (self::aplicaSalarioMinimo($cargo, $criteria)) {
             $value = self::effectiveSalary($cargo, $criteria);
             if ($value !== null) {
                 if ($value < $criteria->salarioMinimoCentavos) {
@@ -73,6 +73,12 @@ final class CargoFilter
         }
 
         return $criteria->incluirAConfirmar ? FilterResult::AConfirmar : FilterResult::NoMatch;
+    }
+
+    /** Técnico em Enfermagem não tem salário mínimo: entra com qualquer salário, até desconhecido. */
+    public static function aplicaSalarioMinimo(CargoFacts $cargo, FilterCriteria $criteria): bool
+    {
+        return $criteria->salarioMinimoCentavos > 0 && ! $cargo->isTecEnfermagem;
     }
 
     /**

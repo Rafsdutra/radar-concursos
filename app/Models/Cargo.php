@@ -21,6 +21,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property string $nome_normalizado
  * @property string|null $area
  * @property bool $is_ti
+ * @property bool $is_tec_enfermagem
  * @property Escolaridade|null $escolaridade
  * @property int|null $vagas
  * @property bool $cadastro_reserva
@@ -46,7 +47,7 @@ class Cargo extends Model
 
     /** @var list<string> */
     protected $fillable = [
-        'concurso_id', 'nome', 'nome_normalizado', 'area', 'is_ti', 'escolaridade', 'vagas',
+        'concurso_id', 'nome', 'nome_normalizado', 'area', 'is_ti', 'is_tec_enfermagem', 'escolaridade', 'vagas',
         'cadastro_reserva', 'salario_base', 'remuneracao_total', 'salario_min', 'salario_max',
         'salario_desconhecido', 'salario_texto', 'jornada', 'lotacao', 'matches_filter', 'confianca', 'filter_status', 'salario_estimado',
         'formacao', 'formacao_declarada',
@@ -57,6 +58,7 @@ class Cargo extends Model
     {
         return [
             'is_ti' => 'boolean',
+            'is_tec_enfermagem' => 'boolean',
             'escolaridade' => Escolaridade::class,
             'cadastro_reserva' => 'boolean',
             'salario_desconhecido' => 'boolean',

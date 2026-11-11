@@ -16,6 +16,7 @@ final readonly class CargoFacts
         public string $nome,
         public ?Escolaridade $escolaridade = null,
         public bool $isTi = false,
+        public bool $isTecEnfermagem = false,
         public ?Formacao $formacao = null,
         public ?int $salarioBase = null,
         public ?int $remuneracaoTotal = null,
@@ -24,4 +25,10 @@ final readonly class CargoFacts
         /** salarioMin/Max vieram da faixa do concurso, não do cargo */
         public bool $salarioEstimado = false,
     ) {}
+
+    /** Áreas prioritárias: TI e Técnico em Enfermagem. */
+    public function isPrioritario(): bool
+    {
+        return $this->isTi || $this->isTecEnfermagem;
+    }
 }

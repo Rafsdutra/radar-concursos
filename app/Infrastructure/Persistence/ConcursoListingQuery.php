@@ -50,7 +50,7 @@ final class ConcursoListingQuery implements ConcursoSearch
         $cargoFilters = array_filter([
             'escolaridade' => $filters['escolaridade'] ?? null,
             'salario_min' => $filters['salario_min'] ?? null,
-            'ti' => $filters['ti'] ?? null,
+            'prioritarios' => $filters['prioritarios'] ?? null,
         ], static fn($v) => $v !== null && $v !== [] && $v !== false);
 
         if ($cargoMode !== null || $cargoFilters !== []) {
@@ -110,8 +110,8 @@ final class ConcursoListingQuery implements ConcursoSearch
         $aceitos = $this->escolaridadesAceitas($c->escolaridades);
         $q->where(fn(QueryBuilder $w) => $w->whereNull('cargos.escolaridade')->orWhereIn('cargos.escolaridade', $aceitos ?: ['__none__']));
 
-        if ($c->apenasTi) {
-            $q->where('cargos.is_ti', true);
+        if ($c->apenasPrioritarios) {
+            $q->where(fn(QueryBuilder $w) => $w->where('cargos.is_ti', true)->orWhere('cargos.is_tec_enfermagem', true));
         }
 
         if ($c->palavrasChave !== []) {
@@ -125,21 +125,21 @@ final class ConcursoListingQuery implements ConcursoSearch
             });
         }
 
-        // Formação exigida: aceita, exceção (ex.: técnico em enfermagem) ou desconhecida (= a confirmar)
+        // Formação exigida: aceita, exceção (lista livre de cargos) ou desconhecida (= a confirmar)
         [$exc, $excBindings] = $this->excecoesSql($c);
         $aceitas = '{' . implode(',', array_map(static fn(Formacao $f) => $f->value, $c->formacoes)) . '}';
         $formacaoFalha = "(cargos.formacao is not null and not (cargos.formacao = any(?::text[])) and not {$exc})";
         $formacaoFalhaBindings = [$aceitas, ...$excBindings];
         $formacaoConhecida = "(cargos.formacao is not null or {$exc})";
 
-        // Salário
+        // Salário (Técnico em Enfermagem é isento do mínimo; espelha CargoFilter::aplicaSalarioMinimo())
         $min = $c->salarioMinimoCentavos;
         if ($min > 0) {
             $value = $this->effectiveSalarySql($c);
-            $salarioFalha = "((({$value}) is not null and ({$value}) < ?)"
-                . " or (({$value}) is null and cargos.salario_estimado and cargos.salario_max is not null and cargos.salario_max < ?))";
+            $salarioFalha = "(not cargos.is_tec_enfermagem and ((({$value}) is not null and ({$value}) < ?)"
+                . " or (({$value}) is null and cargos.salario_estimado and cargos.salario_max is not null and cargos.salario_max < ?)))";
             $salarioFalhaBindings = [$min, $min];
-            $salarioConhecido = "(({$value}) is not null)";
+            $salarioConhecido = "(cargos.is_tec_enfermagem or ({$value}) is not null)";
         } else {
             $salarioFalha = 'false';
             $salarioFalhaBindings = [];
@@ -202,8 +202,8 @@ final class ConcursoListingQuery implements ConcursoSearch
             // Em reais na URL; compara com o maior valor conhecido do cargo (inclui teto estimado).
             $q->whereRaw('coalesce(cargos.remuneracao_total, cargos.salario_base, cargos.salario_max, cargos.salario_min) >= ?', [(int) $f['salario_min'] * 100]);
         }
-        if (! empty($f['ti'])) {
-            $q->where('cargos.is_ti', true);
+        if (! empty($f['prioritarios'])) {
+            $q->where(fn(QueryBuilder $w) => $w->where('cargos.is_ti', true)->orWhere('cargos.is_tec_enfermagem', true));
         }
     }
 
@@ -276,8 +276,8 @@ final class ConcursoListingQuery implements ConcursoSearch
             'salario' => $query->orderByRaw('concursos.salario_max_centavos desc nulls last'),
             'prazo' => $query->orderByRaw('concursos.inscricao_fim asc nulls last'),
             'recentes' => $query->orderByDesc('concursos.first_seen_at'),
-            // Padrão: TI primeiro (prioridade da especificação), depois os mais recentes.
-            default => $query->orderByDesc('concursos.has_ti')->orderByDesc('concursos.first_seen_at'),
+            // Padrão: áreas prioritárias (TI e Técnico em Enfermagem) primeiro, depois os mais recentes.
+            default => $query->orderByRaw('(concursos.has_ti or concursos.has_tec_enfermagem) desc')->orderByDesc('concursos.first_seen_at'),
         };
         $query->orderByDesc('concursos.id');
     }

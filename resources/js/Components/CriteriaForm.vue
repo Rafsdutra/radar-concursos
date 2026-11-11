@@ -91,7 +91,7 @@ const id = (name: string) => `${props.idPrefix}-${name}`;
                 :input-id="id('excecoes')"
                 multiple
                 :typeahead="false"
-                placeholder="Nome do cargo e Enter (ex.: técnico em enfermagem)"
+                placeholder="Nome do cargo e Enter (ex.: técnico em radiologia)"
                 fluid
             />
             <FieldError :message="err('formacoes_excecoes')" />
@@ -181,10 +181,10 @@ const id = (name: string) => `${props.idPrefix}-${name}`;
 
         <label class="flex items-center justify-between gap-3 text-sm">
             <span>
-                <span class="font-medium">Somente cargos de TI</span>
-                <span class="block text-xs text-surface-500">Desligado: TI só ganha destaque.</span>
+                <span class="font-medium">Somente TI e Técnico em Enfermagem</span>
+                <span class="block text-xs text-surface-500">Desligado: essas áreas só ganham destaque.</span>
             </span>
-            <ToggleSwitch v-model="model.apenas_ti" />
+            <ToggleSwitch v-model="model.apenas_prioritarios" />
         </label>
     </div>
 </template>

@@ -11,6 +11,7 @@ use App\Domain\Filtering\FilterCriteria;
 use App\Domain\Filtering\FilterResult;
 use App\Domain\Normalization\EscolaridadeParser;
 use App\Domain\Normalization\FormacaoClassifier;
+use App\Domain\Normalization\TecnicoEnfermagemDetector;
 use App\Domain\Normalization\TiDetector;
 use App\Models\Cargo;
 use App\Models\Concurso;
@@ -40,9 +41,10 @@ final readonly class ConcursoClassifier
         foreach ($concurso->cargos as $cargo) {
             // Derivados do nome: recalculados para acompanhar melhorias dos detectores.
             $cargo->is_ti = TiDetector::isTi($cargo->nome, $cargo->area);
+            $cargo->is_tec_enfermagem = ! $cargo->is_ti && TecnicoEnfermagemDetector::matches($cargo->nome);
             $cargo->escolaridade ??= EscolaridadeParser::inferFromCargo($cargo->nome);
             $cargo->formacao = $cargo->formacao_declarada
-                ?? FormacaoClassifier::classify($cargo->nome, $cargo->escolaridade, $cargo->is_ti);
+                ?? FormacaoClassifier::classify($cargo->nome, $cargo->escolaridade, $cargo->is_ti, $cargo->is_tec_enfermagem);
             $result = $this->filter->evaluate(FilterFacts::cargo($cargo), $concursoFacts, $criteria);
             $cargo->setAttribute('filter_status', $result->value);
             $cargo->matches_filter = $result === FilterResult::Match;
@@ -54,7 +56,8 @@ final readonly class ConcursoClassifier
             $anyUnknown = $anyUnknown || $result === FilterResult::AConfirmar;
 
             if ($result !== FilterResult::NoMatch) {
-                if (CargoFilter::effectiveSalary(FilterFacts::cargo($cargo), $criteria) === null && $criteria->salarioMinimoCentavos > 0) {
+                $facts = FilterFacts::cargo($cargo);
+                if (CargoFilter::aplicaSalarioMinimo($facts, $criteria) && CargoFilter::effectiveSalary($facts, $criteria) === null) {
                     $reasons['salario_desconhecido'] = true;
                 }
                 if ($cargo->formacao === null) {
@@ -76,6 +79,7 @@ final readonly class ConcursoClassifier
         $concurso->matches_filter = $anyMatch;
         $concurso->has_a_confirmar = $anyUnknown;
         $concurso->has_ti = $concurso->cargos->contains(fn(Cargo $c) => $c->is_ti);
+        $concurso->has_tec_enfermagem = $concurso->cargos->contains(fn(Cargo $c) => $c->is_tec_enfermagem);
         $concurso->review_reasons = array_keys($reasons);
         $concurso->needs_review = $reasons !== [];
 

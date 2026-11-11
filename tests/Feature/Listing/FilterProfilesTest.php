@@ -27,9 +27,9 @@ function criteriaPayload(array $overrides = []): array
         'salario_campo' => 'remuneracao_total',
         'faixa_modo' => 'max',
         'incluir_a_confirmar' => true,
-        'formacoes' => ['qualquer_area', 'ti'],
-        'formacoes_excecoes' => ['técnico em enfermagem'],
-        'apenas_ti' => true,
+        'formacoes' => ['qualquer_area', 'ti', 'tecnico_enfermagem'],
+        'formacoes_excecoes' => ['técnico em radiologia'],
+        'apenas_prioritarios' => true,
         'municipios' => [],
         'palavras_chave' => ['analista'],
         ...$overrides,
@@ -44,7 +44,7 @@ it('cria perfil guardando o salário em centavos e o primeiro vira padrão', fun
     $p = FilterProfile::query()->where('user_id', $this->user->id)->firstOrFail();
     expect($p->is_default)->toBeTrue()
         ->and($p->filter_criteria->salarioMinimoCentavos)->toBe(550000)
-        ->and($p->filter_criteria->apenasTi)->toBeTrue()
+        ->and($p->filter_criteria->apenasPrioritarios)->toBeTrue()
         ->and($p->filter_criteria->palavrasChave)->toBe(['analista']);
 });
 

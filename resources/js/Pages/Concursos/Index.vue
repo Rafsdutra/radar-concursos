@@ -53,7 +53,7 @@ const FILTER_KEYS = [
     'escolaridade',
     'salario_min',
     'status',
-    'ti',
+    'prioritarios',
     'banca',
     'tipo',
     'prazo',

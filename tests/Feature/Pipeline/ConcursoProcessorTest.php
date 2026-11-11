@@ -138,7 +138,7 @@ it('aceita só superior de TI ou de qualquer área, e médio sem curso específi
         'Médico Clínico Geral' => 'no_match',
         'Professor de Matemática' => 'no_match',
         'Técnico em Contabilidade' => 'no_match',     // médio técnico específico
-        'Técnico em Enfermagem' => 'match',          // exceção configurada
+        'Técnico em Enfermagem' => 'match',          // área prioritária, como TI
     ]);
 });
 

@@ -51,8 +51,11 @@ beforeEach(function () {
     $mk(['uf' => null, 'esfera' => Esfera::Federal], ['nome' => 'Recenseador', 'escolaridade' => Escolaridade::Medio, ...$qa, ...$sal(400000)]);
     $mk(['uf' => 'PR', 'esfera' => Esfera::Estadual], ['nome' => 'Escrivão', 'escolaridade' => Escolaridade::Superior, ...$qa, ...$sal(800000)]);
     // Formação
+    $mk(['uf' => 'PR'], ['nome' => 'Técnico de Enfermagem I', 'is_tec_enfermagem' => true, 'escolaridade' => Escolaridade::Tecnico, 'formacao' => Formacao::TecnicoEnfermagem, ...$sal(250000)]);
+    $mk(['uf' => 'RS'], ['nome' => 'Técnico em Enfermagem Socorrista', 'is_tec_enfermagem' => true, 'escolaridade' => Escolaridade::Tecnico, 'formacao' => Formacao::TecnicoEnfermagem, ...$sal(null, null, 180000, 300000, true)]);
+    $mk(['uf' => 'RS'], ['nome' => 'Técnico em Radiologia', 'escolaridade' => Escolaridade::Tecnico, 'formacao' => Formacao::Especifica, ...$sal(450000)]);
     $mk(['uf' => 'PR'], ['nome' => 'Médico Clínico', 'escolaridade' => Escolaridade::Superior, 'formacao' => Formacao::Especifica, ...$sal(1500000)]);
-    $mk(['uf' => 'SC'], ['nome' => 'Técnico em Enfermagem', 'escolaridade' => Escolaridade::Tecnico, 'formacao' => Formacao::Especifica, ...$sal(450000)]);
+    $mk(['uf' => 'SC'], ['nome' => 'Técnico em Enfermagem', 'is_tec_enfermagem' => true, 'escolaridade' => Escolaridade::Tecnico, 'formacao' => Formacao::TecnicoEnfermagem, ...$sal(450000)]);
     $mk(['uf' => 'RS'], ['nome' => 'Analista Legislativo', 'escolaridade' => Escolaridade::Superior, 'formacao' => null, ...$sal(700000)]);
     $mk(['uf' => 'RS'], ['nome' => 'Analista Judiciário', 'escolaridade' => Escolaridade::Superior, 'formacao' => null, ...$sal(300000)]);
     $mk(['uf' => 'MA'], ['nome' => 'Vários cargos', 'escolaridade' => Escolaridade::Superior, 'formacao' => null, ...$sal(null, null, null, 800000, true)]);
@@ -88,23 +91,25 @@ it('SQL e PHP concordam no filtro por cargo', function (FilterCriteria $criteria
     'padrão' => fn() => FilterCriteria::defaults(),
     'salário base' => fn() => new FilterCriteria(salarioCampo: SalarioCampo::SalarioBase),
     'faixa pelo mínimo' => fn() => new FilterCriteria(faixaModo: FaixaSalarialModo::Minimo),
-    'só TI' => fn() => new FilterCriteria(apenasTi: true),
+    'só áreas prioritárias' => fn() => new FilterCriteria(apenasPrioritarios: true),
     'só superior, só estadual' => fn() => new FilterCriteria(escolaridades: [Escolaridade::Superior], esferas: [Esfera::Estadual]),
     'sem salário mínimo' => fn() => new FilterCriteria(salarioMinimoCentavos: 0),
     'sem aba de desconhecido' => fn() => new FilterCriteria(incluirAConfirmar: false),
     'palavra-chave' => fn() => new FilterCriteria(palavrasChave: ['analista']),
     'só PR' => fn() => new FilterCriteria(ufs: ['PR']),
     'aceita formação específica' => fn() => new FilterCriteria(formacoes: [Formacao::QualquerArea, Formacao::Ti, Formacao::Especifica]),
-    'sem exceções' => fn() => new FilterCriteria(formacoesExcecoes: []),
+    'com exceção' => fn() => new FilterCriteria(formacoesExcecoes: ['técnico em radiologia']),
+    'sem técnico em enfermagem' => fn() => new FilterCriteria(formacoes: [Formacao::QualquerArea, Formacao::Ti]),
     'só TI como formação' => fn() => new FilterCriteria(formacoes: [Formacao::Ti]),
 ]);
 
-it('aplica a exceção de formação (técnico em enfermagem) e descarta formação específica', function () {
+it('aceita técnico em enfermagem (sem salário mínimo) e descarta formação específica', function () {
     $names = fn(string $tab) => Concurso::query()->whereIn('id', sqlIds(FilterCriteria::defaults(), $tab))
         ->with('cargos')->get()->flatMap->cargos->pluck('nome')->all();
 
-    expect($names(ConcursoListingQuery::TAB_PADRAO))->toContain('Técnico em Enfermagem', 'Analista de Sistemas', 'Escrivão')
+    expect($names(ConcursoListingQuery::TAB_PADRAO))->toContain('Técnico em Enfermagem', 'Técnico de Enfermagem I', 'Técnico em Enfermagem Socorrista', 'Analista de Sistemas', 'Escrivão')
         ->not->toContain('Médico Clínico')
+        ->not->toContain('Técnico em Radiologia')
         ->and($names(ConcursoListingQuery::TAB_DESCONHECIDO))->toContain('Analista Legislativo', 'Vários cargos')
         ->not->toContain('Analista Judiciário'); // salário conhecido abaixo do mínimo reprova mesmo sem formação
 });

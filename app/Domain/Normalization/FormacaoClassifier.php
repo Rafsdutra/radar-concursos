@@ -10,7 +10,7 @@ use App\Domain\Enums\Formacao;
 /**
  * Infere a formação exigida por um cargo a partir do nome e da escolaridade.
  *
- * - TI (pelo TiDetector) → TI.
+ * - TI (pelo TiDetector) → TI; Técnico em Enfermagem (TecnicoEnfermagemDetector) → técnico em enfermagem.
  * - Nomes que exigem formação própria (Médico, Professor, Engenheiro, Técnico em X...) → específica.
  * - Nomes de carreiras que aceitam qualquer graduação/curso (Analista Administrativo, Escrivão,
  *   Agente de Polícia, Soldado...) → qualquer área.
@@ -51,10 +51,13 @@ final class FormacaoClassifier
         . '|auxiliar de sala|atendente de creche|auxiliar de creche|secretari[oa] de escola|cuidador|atendente de (atendimento|balcao)|agente de saude'
         . ')/';
 
-    public static function classify(string $cargo, ?Escolaridade $escolaridade, bool $isTi): ?Formacao
+    public static function classify(string $cargo, ?Escolaridade $escolaridade, bool $isTi, bool $isTecEnfermagem = false): ?Formacao
     {
         if ($isTi) {
             return Formacao::Ti;
+        }
+        if ($isTecEnfermagem) {
+            return Formacao::TecnicoEnfermagem;
         }
 
         $t = TextNormalizer::normalize($cargo);

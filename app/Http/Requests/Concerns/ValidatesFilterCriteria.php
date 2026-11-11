@@ -37,7 +37,7 @@ trait ValidatesFilterCriteria
             'criteria.formacoes.*' => [Rule::in(Formacao::values())],
             'criteria.formacoes_excecoes' => ['nullable', 'array', 'max:20'],
             'criteria.formacoes_excecoes.*' => ['string', 'min:3', 'max:80'],
-            'criteria.apenas_ti' => ['required', 'boolean'],
+            'criteria.apenas_prioritarios' => ['required', 'boolean'],
             'criteria.municipios' => ['nullable', 'array', 'max:100'],
             'criteria.municipios.*' => ['integer', 'exists:municipios,ibge_id'],
             'criteria.palavras_chave' => ['nullable', 'array', 'max:20'],

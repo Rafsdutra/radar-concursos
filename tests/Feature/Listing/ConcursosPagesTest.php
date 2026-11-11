@@ -57,6 +57,30 @@ it('lista na aba padrão só os compatíveis em andamento, com TI primeiro', fun
     expect(listingIds())->toBe([$this->ti->id, $this->sc->id]);
 });
 
+it('trata técnico em enfermagem como TI: aceito, destacado, primeiro na lista e no filtro de prioritários', function () {
+    $o = Orgao::factory()->create(['nome' => 'Hospital Municipal de Chapecó', 'uf' => 'SC']);
+    $enf = Concurso::factory()->for($o)->create([
+        'uf' => 'SC', 'titulo' => 'Concurso Hospital', 'search_text' => 'hospital', 'status' => ConcursoStatus::InscricoesAbertas,
+        'first_seen_at' => now()->subDays(10),
+    ]);
+    Cargo::factory()->for($enf)->create([
+        'nome' => 'Técnico em Enfermagem', 'escolaridade' => Escolaridade::Tecnico,
+        'salario_base' => 450000, 'remuneracao_total' => 450000, 'salario_estimado' => false,
+    ]);
+    app(ConcursoClassifier::class)->classify($enf);
+    $enf->save();
+
+    expect($enf->has_tec_enfermagem)->toBeTrue()
+        ->and($enf->has_ti)->toBeFalse()
+        ->and(listingIds())->toBe([$this->ti->id, $enf->id, $this->sc->id])
+        ->and(listingIds(['prioritarios' => 1]))->toBe([$this->ti->id, $enf->id]);
+
+    $this->actingAs($this->user)->get(route('concursos.index'))
+        ->assertInertia(fn(Assert $page) => $page
+            ->where('concursos.data.1.has_tec_enfermagem', true)
+            ->where('concursos.data.1.cargos_destaque.0.is_tec_enfermagem', true));
+});
+
 it('separa os de salário desconhecido em outra aba e conta as abas', function () {
     expect(listingIds(['tab' => 'desconhecido']))->toBe([$this->desconhecido->id]);
 
@@ -69,7 +93,7 @@ it('separa os de salário desconhecido em outra aba e conta as abas', function (
 
 it('filtra por UF, TI, salário, prazo e busca textual', function () {
     expect(listingIds(['uf' => ['SC']]))->toBe([$this->sc->id])
-        ->and(listingIds(['ti' => 1]))->toBe([$this->ti->id])
+        ->and(listingIds(['prioritarios' => 1]))->toBe([$this->ti->id])
         ->and(listingIds(['salario_min' => 6000]))->toBe([$this->ti->id])
         ->and(listingIds(['prazo' => 3]))->toBe([$this->ti->id])
         ->and(listingIds(['q' => 'joinville']))->toBe([$this->sc->id])

@@ -16,7 +16,9 @@ enum Formacao: string
     case QualquerArea = 'qualquer_area';
     /** Tecnologia da Informação. */
     case Ti = 'ti';
-    /** Exige formação específica fora de TI (ex.: Médico, Professor, Técnico em Contabilidade). */
+    /** Técnico em Enfermagem: área prioritária, no mesmo patamar de TI. */
+    case TecnicoEnfermagem = 'tecnico_enfermagem';
+    /** Exige formação específica fora das áreas acima (ex.: Médico, Professor, Técnico em Contabilidade). */
     case Especifica = 'especifica';
 
     public function label(): string
@@ -24,6 +26,7 @@ enum Formacao: string
         return match ($this) {
             self::QualquerArea => 'Qualquer área',
             self::Ti => 'TI',
+            self::TecnicoEnfermagem => 'Técnico em Enfermagem',
             self::Especifica => 'Formação específica',
         };
     }

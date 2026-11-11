@@ -6,15 +6,19 @@ use App\Domain\Enums\Escolaridade as E;
 use App\Domain\Enums\Formacao as F;
 use App\Domain\Normalization\EscolaridadeParser;
 use App\Domain\Normalization\FormacaoClassifier;
+use App\Domain\Normalization\TecnicoEnfermagemDetector;
 use App\Domain\Normalization\TiDetector;
 use App\Infrastructure\Sources\Extraction\NewsTextExtractor;
 
 it('classifica a formação exigida pelo cargo', function (string $cargo, ?E $esc, ?F $expected) {
-    expect(FormacaoClassifier::classify($cargo, $esc, TiDetector::isTi($cargo)))->toBe($expected);
+    expect(FormacaoClassifier::classify($cargo, $esc, TiDetector::isTi($cargo), TecnicoEnfermagemDetector::matches($cargo)))->toBe($expected);
 })->with([
     // TI
     ['Analista de Sistemas', E::Superior, F::Ti],
     ['Técnico em Informática', E::Tecnico, F::Ti],
+    // Técnico em Enfermagem (área prioritária, como TI)
+    ['Técnico em Enfermagem', E::Tecnico, F::TecnicoEnfermagem],
+    ['Técnico(a) de Enfermagem', E::Tecnico, F::TecnicoEnfermagem],
     // Qualquer área
     ['Analista Administrativo', E::Superior, F::QualquerArea],
     ['Escrivão de Polícia', E::Superior, F::QualquerArea],
@@ -33,7 +37,8 @@ it('classifica a formação exigida pelo cargo', function (string $cargo, ?E $es
     ['Engenheiro Civil', E::Superior, F::Especifica],
     ['Advogado', E::Superior, F::Especifica],
     ['Contador', E::Superior, F::Especifica],
-    ['Técnico em Enfermagem', E::Tecnico, F::Especifica],
+    ['Enfermeiro', E::Superior, F::Especifica],
+    ['Auxiliar de Enfermagem', E::Medio, F::Especifica],
     ['Técnico em Contabilidade', E::Tecnico, F::Especifica],
     ['Língua Portuguesa', null, F::Especifica],
     ['Atendente de Consultório Dentário', null, F::Especifica],

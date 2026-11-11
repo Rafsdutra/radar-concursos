@@ -20,6 +20,7 @@ final class FilterFacts
             nome: $cargo->nome,
             escolaridade: $cargo->escolaridade,
             isTi: $cargo->is_ti,
+            isTecEnfermagem: $cargo->is_tec_enfermagem,
             formacao: $cargo->formacao,
             salarioBase: $cargo->salario_base,
             remuneracaoTotal: $cargo->remuneracao_total,
