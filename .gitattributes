@@ -9,3 +9,6 @@
 /.github export-ignore
 CHANGELOG.md export-ignore
 .styleci.yml export-ignore
+
+# Fixtures de coleta: guardar exatamente os bytes capturados (sem normalizar fim de linha)
+tests/Fixtures/** -text
