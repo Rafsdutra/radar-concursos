@@ -81,7 +81,8 @@ final readonly class ConcursoClassifier
         $concurso->has_ti = $concurso->cargos->contains(fn(Cargo $c) => $c->is_ti);
         $concurso->has_tec_enfermagem = $concurso->cargos->contains(fn(Cargo $c) => $c->is_tec_enfermagem);
         $concurso->review_reasons = array_keys($reasons);
-        $concurso->needs_review = $reasons !== [];
+        // Revisado manualmente: sai da fila (os motivos continuam visíveis no detalhe).
+        $concurso->needs_review = $reasons !== [] && $concurso->reviewed_at === null;
 
         $somaVagas = (int) $concurso->cargos->sum(fn(Cargo $c) => (int) $c->vagas);
         if ($somaVagas > 0 && ($concurso->vagas_total === null || $somaVagas > $concurso->vagas_total)) {

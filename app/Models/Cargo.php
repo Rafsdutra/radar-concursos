@@ -39,6 +39,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property bool $salario_estimado
  * @property Formacao|null $formacao
  * @property Formacao|null $formacao_declarada
+ * @property array<string, int> $field_authority
  */
 class Cargo extends Model
 {
@@ -50,7 +51,7 @@ class Cargo extends Model
         'concurso_id', 'nome', 'nome_normalizado', 'area', 'is_ti', 'is_tec_enfermagem', 'escolaridade', 'vagas',
         'cadastro_reserva', 'salario_base', 'remuneracao_total', 'salario_min', 'salario_max',
         'salario_desconhecido', 'salario_texto', 'jornada', 'lotacao', 'matches_filter', 'confianca', 'filter_status', 'salario_estimado',
-        'formacao', 'formacao_declarada',
+        'formacao', 'formacao_declarada', 'field_authority',
     ];
 
     /** @return array<string, string> */
@@ -67,6 +68,7 @@ class Cargo extends Model
             'formacao' => Formacao::class,
             'formacao_declarada' => Formacao::class,
             'confianca' => 'decimal:2',
+            'field_authority' => 'array',
         ];
     }
 

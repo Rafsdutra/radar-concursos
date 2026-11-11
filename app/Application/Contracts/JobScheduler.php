@@ -14,4 +14,10 @@ interface JobScheduler
 
     /** Despacha os alertas pendentes (eventos novos e pushes adiados). */
     public function dispatchAlerts(): void;
+
+    /** Processa os editais/retificações pendentes (download + extração). */
+    public function processPendingDocuments(): void;
+
+    /** Extração estruturada via LLM das lacunas de um edital (se habilitada). */
+    public function extractWithLlm(int $documentId): void;
 }

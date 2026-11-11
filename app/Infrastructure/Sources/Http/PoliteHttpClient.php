@@ -187,6 +187,10 @@ class PoliteHttpClient
 
     private function isBotChallenge(Response $response): bool
     {
+        // AWS WAF (ex.: 202 vazio com x-amzn-waf-action: challenge)
+        if (in_array(mb_strtolower((string) $response->header('x-amzn-waf-action')), ['challenge', 'captcha'], true)) {
+            return true;
+        }
         if (! in_array($response->status(), [403, 429, 503], true)) {
             return false;
         }

@@ -8,7 +8,14 @@
     "prioridade": 10,
     "ativa": true,
     "verificacao": "2026-11-11: robots.txt permite /concursos/ e /noticias/; proíbe /pdf/ e *.php. Links de edital atrás de captcha (não coletados).",
-    "config": {"ufs": ["PR", "SC", "RS", "MA"]}
+    "config": {
+      "ufs": [
+        "PR",
+        "SC",
+        "RS",
+        "MA"
+      ]
+    }
   },
   {
     "slug": "concursos-no-brasil",
@@ -19,7 +26,14 @@
     "prioridade": 20,
     "ativa": true,
     "verificacao": "2026-11-11: robots.txt só proíbe /wp-admin/.",
-    "config": {"ufs": ["PR", "SC", "RS", "MA"]}
+    "config": {
+      "ufs": [
+        "PR",
+        "SC",
+        "RS",
+        "MA"
+      ]
+    }
   },
   {
     "slug": "jc-concursos",
@@ -30,7 +44,14 @@
     "prioridade": 25,
     "ativa": false,
     "disabled_reason": "Páginas protegidas por desafio anti-bot (Cloudflare); coleta automatizada não é possível sem contornar a proteção.",
-    "config": {"ufs": ["PR", "SC", "RS", "MA"]}
+    "config": {
+      "ufs": [
+        "PR",
+        "SC",
+        "RS",
+        "MA"
+      ]
+    }
   },
   {
     "slug": "querido-diario",
@@ -42,8 +63,17 @@
     "ativa": true,
     "verificacao": "2026-11-11: robots.txt permite UA genéricos (Content-Signal search=yes). API migrou para api.queridodiario.org.br e estava respondendo 503.",
     "config": {
-      "ufs": ["PR", "SC", "RS", "MA"],
-      "termos": ["concurso público", "edital de abertura", "processo seletivo"],
+      "ufs": [
+        "PR",
+        "SC",
+        "RS",
+        "MA"
+      ],
+      "termos": [
+        "concurso público",
+        "edital de abertura",
+        "processo seletivo"
+      ],
       "dias_retroativos": 3
     }
   },
@@ -55,7 +85,139 @@
     "base_url": null,
     "prioridade": 0,
     "ativa": false,
-    "disabled_reason": "Cadastro pela URL do edital entra na Fase 5 (junto da extração de PDF).",
+    "disabled_reason": "Fonte interna: cadastro manual pela URL do edital (Admin → Revisão).",
+    "config": {}
+  },
+  {
+    "slug": "objetiva",
+    "nome": "Objetiva Concursos",
+    "tipo": "banca",
+    "adapter_class": "App\\Infrastructure\\Sources\\Adapters\\Bancas\\ObjetivaAdapter",
+    "base_url": "https://concursos.objetivas.com.br",
+    "prioridade": 40,
+    "ativa": true,
+    "verificacao": "2026-11-11: robots.txt proíbe /admin/, /painel/ e /uploads/; listagem (/index/) e detalhe (/informacoes/) liberados. Editais em anexos-r2.selecao.net.br.",
+    "config": {
+      "ufs": [
+        "PR",
+        "SC",
+        "RS",
+        "MA"
+      ],
+      "listing_paths": [
+        "/index/abertos/",
+        "/index/1/"
+      ]
+    }
+  },
+  {
+    "slug": "la-salle",
+    "nome": "Fundação La Salle",
+    "tipo": "banca",
+    "adapter_class": "App\\Infrastructure\\Sources\\Adapters\\Bancas\\LaSalleAdapter",
+    "base_url": "https://fundacaolasalle.org.br",
+    "prioridade": 41,
+    "ativa": true,
+    "verificacao": "2026-11-11: robots.txt só proíbe /wp-admin/. Listagem pela API REST do WordPress (tipo concurso).",
+    "config": {
+      "ufs": [
+        "PR",
+        "SC",
+        "RS",
+        "MA"
+      ],
+      "default_uf": "RS",
+      "max_age_days": 150
+    }
+  },
+  {
+    "slug": "fundacao-sousandrade",
+    "nome": "Fundação Sousândrade",
+    "tipo": "banca",
+    "adapter_class": "App\\Infrastructure\\Sources\\Adapters\\Bancas\\SousandradeAdapter",
+    "base_url": "https://fsadu.org.br",
+    "prioridade": 42,
+    "ativa": true,
+    "verificacao": "2026-11-11: robots.txt Allow: / para agentes genéricos (Content-Signal search=yes, ai-train=no) em fsadu.org.br e fsaduconcursos.org.br.",
+    "config": {
+      "max_age_days": 150
+    }
+  },
+  {
+    "slug": "fundatec",
+    "nome": "Fundatec",
+    "tipo": "banca",
+    "adapter_class": "App\\Infrastructure\\Sources\\Adapters\\Bancas\\FundatecAdapter",
+    "base_url": "https://www.fundatec.org.br",
+    "prioridade": 43,
+    "ativa": false,
+    "disabled_reason": "Site protegido por desafio anti-bot (AWS WAF: x-amzn-waf-action: challenge); coleta automatizada não é possível sem contornar a proteção.",
+    "config": {}
+  },
+  {
+    "slug": "legalle",
+    "nome": "Legalle Concursos",
+    "tipo": "banca",
+    "adapter_class": "App\\Infrastructure\\Sources\\Adapters\\Bancas\\LegalleAdapter",
+    "base_url": "https://www.legalleconcursos.com.br",
+    "prioridade": 44,
+    "ativa": false,
+    "disabled_reason": "robots.txt proíbe a coleta (User-agent: * / Disallow: /).",
+    "config": {}
+  },
+  {
+    "slug": "instituto-aocp",
+    "nome": "Instituto AOCP",
+    "tipo": "banca",
+    "adapter_class": "App\\Infrastructure\\Sources\\Adapters\\Bancas\\AocpAdapter",
+    "base_url": "https://www.institutoaocp.org.br",
+    "prioridade": 45,
+    "ativa": false,
+    "disabled_reason": "Site protegido por desafio anti-bot (Cloudflare, HTTP 403).",
+    "config": {}
+  },
+  {
+    "slug": "fepese",
+    "nome": "FEPESE",
+    "tipo": "banca",
+    "adapter_class": "App\\Infrastructure\\Sources\\Adapters\\Bancas\\FepeseAdapter",
+    "base_url": "https://www.fepese.org.br",
+    "prioridade": 46,
+    "ativa": false,
+    "disabled_reason": "Site não respondeu às requisições (conexão recusada) na verificação de 11/2026.",
+    "config": {}
+  },
+  {
+    "slug": "ieses",
+    "nome": "IESES",
+    "tipo": "banca",
+    "adapter_class": "App\\Infrastructure\\Sources\\Adapters\\Bancas\\IesesAdapter",
+    "base_url": "https://www.concursos.ieses.org",
+    "prioridade": 47,
+    "ativa": false,
+    "disabled_reason": "Adapter ainda não implementado: a listagem é montada por JavaScript (exigiria navegador headless).",
+    "config": {}
+  },
+  {
+    "slug": "nc-ufpr",
+    "nome": "NC-UFPR",
+    "tipo": "banca",
+    "adapter_class": "App\\Infrastructure\\Sources\\Adapters\\Bancas\\NcUfprAdapter",
+    "base_url": "https://servicos.nc.ufpr.br",
+    "prioridade": 48,
+    "ativa": false,
+    "disabled_reason": "Adapter ainda não implementado (portal em /PortalNC/ a analisar).",
+    "config": {}
+  },
+  {
+    "slug": "editais",
+    "nome": "Editais (PDF)",
+    "tipo": "documento",
+    "adapter_class": "",
+    "base_url": null,
+    "prioridade": 90,
+    "ativa": false,
+    "disabled_reason": "Fonte interna: documentos baixados a partir dos links das outras fontes.",
     "config": {}
   }
 ]

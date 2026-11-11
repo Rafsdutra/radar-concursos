@@ -26,8 +26,10 @@ it('semeia UFs, municípios do IBGE, bancas, fontes, critérios e admin', functi
         ->and(Municipio::query()->where('uf', 'MA')->count())->toBe(217)
         ->and(Banca::query()->where('sigla', 'FUNDATEC')->exists())->toBeTrue()
         ->and(Source::query()->where('slug', 'querido-diario')->exists())->toBeTrue()
-        ->and(Source::query()->where('ativa', true)->pluck('slug')->sort()->values()->all())->toBe(['concursos-no-brasil', 'pci-concursos', 'querido-diario'])
+        ->and(Source::query()->where('ativa', true)->pluck('slug')->sort()->values()->all())->toBe(['concursos-no-brasil', 'fundacao-sousandrade', 'la-salle', 'objetiva', 'pci-concursos', 'querido-diario'])
         ->and(Source::query()->where('slug', 'jc-concursos')->value('disabled_reason'))->toContain('anti-bot')
+        ->and(Source::query()->where('slug', 'fundatec')->value('disabled_reason'))->toContain('AWS WAF')
+        ->and(Source::query()->where('slug', 'legalle')->value('disabled_reason'))->toContain('robots.txt')
         ->and(Setting::interestCriteria()->salarioMinimoCentavos)->toBe(400_000);
 
     $admin = User::query()->where('email', 'admin@test.local')->firstOrFail();

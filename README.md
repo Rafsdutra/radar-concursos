@@ -14,7 +14,7 @@ PostgreSQL 16 (FTS `pt_unaccent` + `pg_trgm`) · Redis + Horizon · Reverb · Do
 | 2 | Coleta MVP: adapters, normalização, dedup, backfill | ✅ |
 | 3 | Dashboard MVP: listagem, detalhe, favoritos, perfis de filtro | ✅ |
 | 4 | Alertas (database, e-mail, Web Push, Reverb) | ✅ |
-| 5 | Mais fontes, PDF, LLM, health check, calendário | — |
+| 5 | Mais fontes, PDF, LLM, health check, calendário | ✅ |
 | 6 | Polimento, E2E, deploy | — |
 
 ## Setup (desenvolvimento)
@@ -136,6 +136,12 @@ não existe, então edições feitas pelo painel são preservadas.
 | Concursos no Brasil | agregador | inclui previstos e federais com vagas na UF |
 | Querido Diário | diário oficial | API v1 (`api.queridodiario.org.br`); cobertura parcial registrada por coleta; registros com baixa confiança |
 | JC Concursos | — | desativada: páginas atrás de desafio anti-bot (Cloudflare) |
+| Objetiva Concursos | banca (RS) | listagem de inscrições abertas/em andamento; editais em PDF (anexos-r2.selecao.net.br) |
+| Fundação La Salle | banca (RS) | listagem pela API REST do WordPress; só concursos modificados nos últimos 150 dias |
+| Fundação Sousândrade | banca (MA) | cards da página inicial + publicações (PDF) de cada concurso |
+| Fundatec, Instituto AOCP | — | desativadas: desafio anti-bot (AWS WAF / Cloudflare) |
+| Legalle | — | desativada: robots.txt proíbe a coleta |
+| FEPESE, IESES, NC-UFPR | — | desativadas: sem resposta / listagem por JavaScript / adapter pendente |
 
 Pipeline de cada item: `listagem → detalhe → normalização → deduplicação → merge → cargos →
 filtro por cargo → fontes/documentos → eventos (mudanças) → versão`.
@@ -164,12 +170,38 @@ php artisan concursos:reclassify                        # reaplica os critérios
 Agendamento: agregadores a cada 3 h, diários oficiais às 7h30, reverificação dos concursos ativos às 5h,
 status por data às 0h10 e limpeza de snapshots semanal.
 
+### Editais (PDF)
+
+Os links de edital e retificação citados pelas fontes viram `documents`. A fila de documentos
+(`ProcessDocumentsJob`, a cada 15 min e logo após cada coleta) baixa o PDF pelo mesmo cliente educado,
+extrai o texto com `pdftotext -layout` (reserva: `smalot/pdfparser`) e lê por regras o quadro de cargos
+(vagas, cadastro reserva, escolaridade, vencimento, carga horária), o cronograma (inscrições e prova),
+as taxas e o nº do edital (`EditalTextParser`).
+
+- **Autoridade dos dados:** fonte < edital < revisão manual (`concursos/cargos.field_authority`). Uma
+  coleta posterior nunca sobrescreve o que veio do edital, nem o que foi corrigido à mão.
+- **Retificação:** documento novo de retificação, ou edital substituído (hash diferente), gera evento
+  e alerta para quem favoritou. Editais de concursos ativos são reverificados toda semana.
+- **PDF escaneado / robots.txt:** o documento fica só com o link e o motivo (`documents.error`).
+- **LLM (opcional):** com `LLM_EXTRACTION_ENABLED=true` e `ANTHROPIC_API_KEY`, editais em que a leitura
+  por regras deixou lacunas são enviados à API da Anthropic (`LLM_MODEL`, padrão `claude-opus-5-5`) com
+  saída JSON restrita por schema. O resultado **não** é aplicado direto: vira sugestão na Revisão.
+  Limite diário `LLM_DAILY_LIMIT`; texto acima de `LLM_MAX_INPUT_CHARS` é cortado e isso aparece na sugestão.
+
+```bash
+php artisan documents:process [--id=12] [--limit=20]   # pendentes (ou um documento, forçando)
+php artisan documents:recheck [--days=7]               # volta editais de concursos ativos para a fila
+php artisan sources:health                             # fontes ativas sem sucesso há 24 h → admin
+```
+
 ### Como criar um adapter
 
 1. Crie uma classe em `app/Infrastructure/Sources/Adapters` implementando `SourceAdapter`
    (`App\Application\Collection\Contracts`) ou estendendo `AbstractHtmlAdapter`: `fetchListing()` devolve `RawItem`s, `fetchDetail()` devolve um `RawConcurso`,
    `health()` um `SourceHealth`. Use sempre `PoliteHttpClient` para requisições.
 2. Para texto de notícia, use `NewsTextExtractor` (cargos, faixa salarial, datas, taxa, nº do edital).
+   Para bancas, estenda `AbstractBancaAdapter`: liste as publicações (PDF) e deixe a fila de documentos
+   ler o edital.
 3. Lance `SkipItemException` para itens que não são abertura de concurso.
 4. Salve páginas reais em `tests/Fixtures/` e teste o parse sem rede (`Http::preventStrayRequests()`).
 5. Verifique robots.txt e termos de uso e registre a fonte em `database/seeders/data/sources.json`
@@ -185,6 +217,11 @@ status por data às 0h10 e limpeza de snapshots semanal.
   (favorito, interessado/inscrito/descartado, anotações). Descartados somem da listagem.
 - **Perfis de filtro:** cada usuário tem um ou mais; o padrão vale para a listagem e o início. Prévia ao vivo do número de
   concursos ao editar.
+- **Calendário:** abertura e fim das inscrições e provas do mês (compatíveis com o perfil, favoritos ou
+  "inscrito"); grade no computador, lista por dia no celular. Cada concurso tem um `.ics` para a agenda.
+- **Admin → Revisão:** fila dos concursos com extração incompleta (salário, formação, escolaridade, cargos
+  ou baixa confiança), com o texto do edital ao lado. A correção manual tira o concurso da fila e nunca é
+  sobrescrita. Também cadastra um concurso pela URL do edital e aplica/descarta sugestões do LLM.
 - **Admin → Critérios globais:** definem `matches_filter`, a fila de revisão e o perfil inicial de novos usuários; salvar
   reclassifica tudo em fila.
 

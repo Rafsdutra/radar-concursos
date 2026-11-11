@@ -2,8 +2,11 @@
 
 declare(strict_types=1);
 
+use App\Http\Controllers\Admin\DocumentController;
 use App\Http\Controllers\Admin\InterestCriteriaController;
+use App\Http\Controllers\Admin\ReviewController;
 use App\Http\Controllers\Admin\SourceController;
+use App\Http\Controllers\CalendarController;
 use App\Http\Controllers\ConcursoController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\FilterProfileController;
@@ -31,6 +34,9 @@ Route::middleware(['auth', 'throttle:web'])->group(function () {
 
     Route::get('/municipios', MunicipioSearchController::class)->name('municipios.search');
 
+    Route::get('/calendario', [CalendarController::class, 'index'])->name('calendar.index');
+    Route::get('/concursos/{concurso}/agenda.ics', [CalendarController::class, 'ics'])->name('concursos.ics');
+
     Route::get('/notificacoes', [NotificationController::class, 'index'])->name('notifications.index');
     Route::get('/notificacoes/{id}/abrir', [NotificationController::class, 'open'])->whereUuid('id')->name('notifications.open');
     Route::post('/notificacoes/lidas', [NotificationController::class, 'readAll'])->name('notifications.read-all');
@@ -49,5 +55,13 @@ Route::middleware(['auth', 'throttle:web'])->group(function () {
 
         Route::get('/criterios', [InterestCriteriaController::class, 'edit'])->name('criteria.edit');
         Route::put('/criterios', [InterestCriteriaController::class, 'update'])->name('criteria.update');
+
+        Route::get('/revisao', [ReviewController::class, 'index'])->name('review.index');
+        Route::post('/revisao', [ReviewController::class, 'store'])->middleware('throttle:10,1')->name('review.store');
+        Route::get('/revisao/{concurso}', [ReviewController::class, 'show'])->name('review.show');
+        Route::put('/revisao/{concurso}', [ReviewController::class, 'update'])->name('review.update');
+        Route::post('/sugestoes/{suggestion}/aplicar', [ReviewController::class, 'applySuggestion'])->name('suggestions.apply');
+        Route::post('/sugestoes/{suggestion}/descartar', [ReviewController::class, 'rejectSuggestion'])->name('suggestions.reject');
+        Route::post('/documentos/{document}/reprocessar', [DocumentController::class, 'reprocess'])->middleware('throttle:10,1')->name('documents.reprocess');
     });
 });

@@ -17,6 +17,9 @@ use App\Application\Contracts\TransactionRunner;
 use App\Domain\Concursos\Bancas\BancaMatcher;
 use App\Domain\Concursos\Changes\DetectedChange;
 use App\Domain\Enums\ConcursoEventType;
+use App\Domain\Enums\DataAuthority;
+use App\Domain\Enums\SourceType;
+use App\Models\Concurso;
 use App\Models\ConcursoEvent;
 use App\Models\Source;
 use Carbon\CarbonImmutable;
@@ -46,16 +49,26 @@ final readonly class ProcessCollectedConcurso
         private LoggerInterface $logger,
     ) {}
 
-    public function process(RawConcurso $raw, Source $source, ?string $listingHash = null, ?CarbonImmutable $today = null): ProcessResult
-    {
+    /**
+     * @param  DataAuthority  $authority  edital/revisão não são sobrescritos por fontes de autoridade menor
+     * @param  Concurso|null  $target  concurso já conhecido (ex.: documento de um concurso): pula a deduplicação
+     */
+    public function process(
+        RawConcurso $raw,
+        Source $source,
+        ?string $listingHash = null,
+        ?CarbonImmutable $today = null,
+        DataAuthority $authority = DataAuthority::Fonte,
+        ?Concurso $target = null,
+    ): ProcessResult {
         $now = CarbonImmutable::instance($this->clock->now());
         if ($today !== null) {
             $now = $today->setTimeFrom($now);
         }
         $normalized = $this->normalizer->normalize($raw, $now->startOfDay());
 
-        return $this->transactions->run(function () use ($raw, $source, $listingHash, $now, $normalized): ProcessResult {
-            $existing = $this->existing->find($source, $raw, $normalized, $now);
+        return $this->transactions->run(function () use ($raw, $source, $listingHash, $now, $normalized, $authority, $target): ProcessResult {
+            $existing = $target?->fresh() ?? $this->existing->find($source, $raw, $normalized, $now);
             $before = $existing !== null ? $this->changes->snapshot($existing) : null;
             $created = $existing === null;
 
@@ -65,10 +78,10 @@ final readonly class ProcessCollectedConcurso
                 $raw->links,
                 $this->bancas->active(),
             );
-            $this->merger->merge($concurso, $raw, $normalized, $banca?->id, $now);
+            $this->merger->merge($concurso, $raw, $normalized, $banca?->id, $now, $authority);
             $concurso->save();
 
-            $this->cargos->sync($concurso, $raw);
+            $this->cargos->sync($concurso, $raw, $authority);
             $concurso->unsetRelation('cargos');
             $this->classifier->classify($concurso);
             $concurso->save();
@@ -79,7 +92,8 @@ final readonly class ProcessCollectedConcurso
             if ($created) {
                 $extra[] = new DetectedChange(ConcursoEventType::Descoberto, ['titulo' => $concurso->titulo, 'fonte' => $source->slug, 'url' => $raw->url]);
             } else {
-                if ($provenance->isNewLink) {
+                // Documento (edital) não é "nova fonte" na linha do tempo.
+                if ($provenance->isNewLink && $source->tipo !== SourceType::Documento) {
                     $extra[] = new DetectedChange(ConcursoEventType::NovaFonte, ['fonte' => $source->slug, 'url' => $raw->url]);
                 }
                 if ($raw->retificacao && ($provenance->isNewLink || $provenance->rawChanged)) {

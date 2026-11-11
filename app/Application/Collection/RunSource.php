@@ -103,6 +103,8 @@ final readonly class RunSource
         if ($run->items_new > 0 || $run->items_updated > 0) {
             // Alerta logo após a coleta, sem esperar o próximo ciclo do agendador.
             $this->jobs->dispatchAlerts();
+            // Editais citados pelos itens novos/atualizados.
+            $this->jobs->processPendingDocuments();
         }
 
         $this->logger->info('source.run.finish', [...$context,

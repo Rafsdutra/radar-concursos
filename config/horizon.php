@@ -216,7 +216,7 @@ return [
         // Coleta: 1 processo (educado com os sites; o rate limit por domínio também vale entre workers)
         'supervisor-scraping' => [
             'connection' => 'redis',
-            'queue' => ['scraping'],
+            'queue' => ['scraping', 'documents'],
             'balance' => 'simple',
             'maxProcesses' => 1,
             'maxTime' => 0,

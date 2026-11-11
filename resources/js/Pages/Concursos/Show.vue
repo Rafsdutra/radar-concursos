@@ -83,6 +83,14 @@ function eventDetail(e: ConcursoDetail['events'][number]): string | null {
                                 <span v-if="c.tipo === 'processo_seletivo'"> · Processo seletivo</span>
                             </p>
                         </div>
+                        <a
+                            :href="route('concursos.ics', c.id)"
+                            class="p-button p-button-text p-button-rounded p-button-secondary p-button-icon-only"
+                            title="Adicionar à agenda (.ics)"
+                            aria-label="Adicionar à agenda"
+                        >
+                            <i class="pi pi-calendar-plus" />
+                        </a>
                         <FavoriteButton :concurso-id="c.id" :favorito="c.tracking?.favorito ?? false" size="large" />
                     </div>
                     <p class="mt-2 text-sm">{{ c.titulo }}</p>

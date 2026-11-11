@@ -12,6 +12,8 @@ enum SourceType: string
     case Banca = 'banca';
     case DiarioOficial = 'diario_oficial';
     case Manual = 'manual';
+    /** Editais e retificações (PDF) baixados a partir dos links das outras fontes. */
+    case Documento = 'documento';
 
     public function label(): string
     {
@@ -20,6 +22,7 @@ enum SourceType: string
             self::Banca => 'Banca',
             self::DiarioOficial => 'Diário oficial',
             self::Manual => 'Manual',
+            self::Documento => 'Editais (PDF)',
         };
     }
 
@@ -30,7 +33,7 @@ enum SourceType: string
             self::Agregador => 180,
             self::Banca => 360,
             self::DiarioOficial => 1440,
-            self::Manual => 0,
+            self::Manual, self::Documento => 0,
         };
     }
 }

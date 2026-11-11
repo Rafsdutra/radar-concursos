@@ -1,6 +1,6 @@
 # Radar de Concursos
 
-Especificação completa: `prompt-radar-concursos.md` (entrega em fases; Fases 1 a 4 concluídas).
+Especificação completa: `prompt-radar-concursos.md` (entrega em fases; Fases 1 a 5 concluídas).
 
 ## Coleta (regras não negociáveis)
 - Nunca contornar captcha/desafio anti-bot nem robots.txt: a fonte é desativada com o motivo.
@@ -17,6 +17,9 @@ Especificação completa: `prompt-radar-concursos.md` (entrega em fases; Fases 1
 - Rebuild da imagem: confira a linha "naming to" no output; `tail -1` já escondeu um build quebrado.
 
 ## Armadilhas conhecidas
+- Autoridade dos dados (fonte < edital < manual) em `field_authority`: o merge e o `CargoSynchronizer`
+  checam `DataAuthority::canOverwrite`; código novo que grava campos de concurso/cargo deve respeitar isso.
+- Composer neste Windows: unzip estoura o tempo padrão; use `-e COMPOSER_PROCESS_TIMEOUT=2400`.
 - Não use `env_file` no Compose: variáveis em `$_SERVER` vencem o `<env force>` do PHPUnit
   e os testes acabariam rodando no banco de desenvolvimento.
 - `Model::shouldBeStrict()` está ativo fora de produção: as factories precisam declarar

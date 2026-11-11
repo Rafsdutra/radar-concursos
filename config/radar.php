@@ -27,10 +27,19 @@ return [
         'max_hours_without_success' => (int) env('SOURCE_MAX_HOURS_WITHOUT_SUCCESS', 24),
     ],
 
+    'documents' => [
+        // Baixar e ler editais/retificações (PDF) citados pelas fontes.
+        'enabled' => (bool) env('DOCUMENTS_PROCESSING_ENABLED', true),
+    ],
+
     'llm' => [
+        // Extração estruturada via LLM para as lacunas da leitura por regras (desligada por padrão).
         'enabled' => (bool) env('LLM_EXTRACTION_ENABLED', false),
         'api_key' => env('ANTHROPIC_API_KEY'),
-        'model' => env('LLM_MODEL', 'claude-haiku-5-5'),
+        'model' => env('LLM_MODEL', 'claude-opus-5-5'),
+        'daily_limit' => (int) env('LLM_DAILY_LIMIT', 50),
+        'max_input_chars' => (int) env('LLM_MAX_INPUT_CHARS', 200000),
+        'timeout' => (int) env('LLM_TIMEOUT', 120),
     ],
 
     'notifications' => [

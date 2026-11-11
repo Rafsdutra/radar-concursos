@@ -24,13 +24,16 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property CarbonInterface|null $published_at
  * @property CarbonInterface|null $fetched_at
  * @property CarbonInterface|null $processed_at
+ * @property int $attempts
+ * @property string|null $error
+ * @property string $status
  */
 class Document extends Model
 {
     /** @var list<string> */
     protected $fillable = [
         'concurso_id', 'tipo', 'titulo', 'url', 'hash', 'path', 'mime', 'size_bytes', 'texto',
-        'extractor', 'published_at', 'fetched_at', 'processed_at',
+        'extractor', 'published_at', 'fetched_at', 'processed_at', 'attempts', 'error', 'status',
     ];
 
     /** @var list<string> */

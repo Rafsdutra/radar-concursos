@@ -38,9 +38,17 @@ const nav: NavItem[] = [
         match: 'filter-profiles.*',
         mobile: true,
     },
+    { label: 'Calendário', icon: 'pi pi-calendar', route: 'calendar.index', match: 'calendar.*', mobile: true },
     { label: 'Alertas', icon: 'pi pi-bell', route: 'notifications.index', match: 'notifications.*' },
     { label: 'Fontes', icon: 'pi pi-server', route: 'admin.sources.index', match: 'admin.sources.*', adminOnly: true },
     { label: 'Critérios', icon: 'pi pi-cog', route: 'admin.criteria.edit', match: 'admin.criteria.*', adminOnly: true },
+    {
+        label: 'Revisão',
+        icon: 'pi pi-check-square',
+        route: 'admin.review.index',
+        match: 'admin.review.*',
+        adminOnly: true,
+    },
     { label: 'Conta', icon: 'pi pi-user', route: 'settings.security', match: 'settings.*', mobile: true },
 ];
 

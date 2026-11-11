@@ -7,13 +7,16 @@ namespace App\Application\Collection\Pipeline;
 use App\Application\Collection\DTO\RawConcurso;
 use App\Domain\Concursos\Fingerprint;
 use App\Domain\Concursos\StatusResolver;
+use App\Domain\Enums\DataAuthority;
 use App\Models\Concurso;
 use App\Models\Orgao;
 use Carbon\CarbonImmutable;
 
 /**
  * Etapa 3: cria o concurso ou incorpora a informação nova ao existente.
- * Valores novos não nulos prevalecem; o status só muda por transições válidas da máquina de estados.
+ * Valores novos não nulos prevalecem, desde que a autoridade de quem informa (fonte < edital < revisão
+ * manual) seja igual ou maior que a de quem definiu o campo antes; o status só muda por transições
+ * válidas da máquina de estados.
  */
 final class ConcursoMerger
 {
@@ -39,10 +42,10 @@ final class ConcursoMerger
         ]);
     }
 
-    public function merge(Concurso $concurso, RawConcurso $raw, NormalizedConcurso $n, ?int $bancaId, CarbonImmutable $now): void
+    public function merge(Concurso $concurso, RawConcurso $raw, NormalizedConcurso $n, ?int $bancaId, CarbonImmutable $now, DataAuthority $authority = DataAuthority::Fonte): void
     {
         $created = ! $concurso->exists;
-        $this->mergeFields($concurso, $raw, $bancaId, $n->municipioId);
+        $this->mergeFields($concurso, $raw, $bancaId, $n->municipioId, $authority);
 
         if (! $created && $raw->confianca > (float) $concurso->confianca) {
             $concurso->confianca = (string) $raw->confianca;
@@ -67,7 +70,7 @@ final class ConcursoMerger
         $concurso->last_checked_at = $now;
     }
 
-    private function mergeFields(Concurso $concurso, RawConcurso $raw, ?int $bancaId, ?int $municipioId): void
+    private function mergeFields(Concurso $concurso, RawConcurso $raw, ?int $bancaId, ?int $municipioId, DataAuthority $authority): void
     {
         $incoming = [
             'banca_id' => $bancaId,
@@ -92,14 +95,19 @@ final class ConcursoMerger
 
         // Novo período de inscrição sem data de início: não mantém um início antigo incoerente.
         if ($raw->inscricaoFim !== null && $raw->inscricaoInicio === null
+            && $authority->canOverwrite((array) ($concurso->field_authority ?? []), 'inscricao_inicio')
             && $concurso->inscricao_inicio !== null && $concurso->inscricao_inicio->gt($raw->inscricaoFim)) {
             $concurso->inscricao_inicio = null;
         }
 
+        /** @var array<string, int> $stamps */
+        $stamps = (array) ($concurso->field_authority ?? []);
         foreach ($incoming as $field => $value) {
-            if ($value !== null) {
+            if ($value !== null && $authority->canOverwrite($stamps, $field)) {
                 $concurso->setAttribute($field, $value);
+                $stamps = $authority->stamp($stamps, $field);
             }
         }
+        $concurso->field_authority = $stamps;
     }
 }

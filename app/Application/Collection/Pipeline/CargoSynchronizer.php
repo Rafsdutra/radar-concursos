@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Application\Collection\Pipeline;
 
 use App\Application\Collection\DTO\RawConcurso;
+use App\Domain\Enums\DataAuthority;
 use App\Domain\Enums\Escolaridade;
 use App\Domain\Normalization\EscolaridadeParser;
 use App\Domain\Normalization\SalaryInfo;
@@ -16,12 +17,13 @@ use Illuminate\Support\Collection;
 /**
  * Etapa 4: incorpora os cargos informados pela fonte (nunca apaga os já conhecidos),
  * cria um cargo genérico quando a fonte não lista nenhum e estima salários pela faixa do concurso.
+ * Campos definidos por autoridade maior (edital, revisão manual) não são sobrescritos.
  */
 final class CargoSynchronizer
 {
     public const string PLACEHOLDER = 'Vários cargos';
 
-    public function sync(Concurso $concurso, RawConcurso $raw): void
+    public function sync(Concurso $concurso, RawConcurso $raw, DataAuthority $authority = DataAuthority::Fonte): void
     {
         /** @var Collection<string, Cargo> $cargos */
         $cargos = $concurso->cargos()->get()->keyBy('nome_normalizado');
@@ -36,26 +38,41 @@ final class CargoSynchronizer
         foreach ($raw->cargos as $rc) {
             $key = TextNormalizer::normalize($rc->nome);
             $cargo = $cargos->get($key) ?? new Cargo(['concurso_id' => $concurso->id, 'nome' => mb_substr($rc->nome, 0, 255)]);
+            /** @var array<string, int> $stamps */
+            $stamps = (array) ($cargo->field_authority ?? []);
+            $can = static fn(string $field) => $authority->canOverwrite($stamps, $field);
+            $touched = [];
 
-            if ($rc->vagas !== null) {
+            if ($rc->vagas !== null && $can('vagas')) {
                 $cargo->vagas = $rc->vagas;
+                $touched[] = 'vagas';
             }
             $cargo->cadastro_reserva = $cargo->cadastro_reserva || $rc->cadastroReserva;
             $escolaridade = $rc->escolaridade ?? EscolaridadeParser::inferFromCargo($rc->nome) ?? $singleLevel;
-            if ($escolaridade !== null && ($cargo->escolaridade === null || $rc->escolaridade !== null)) {
+            if ($escolaridade !== null && ($cargo->escolaridade === null || $rc->escolaridade !== null) && $can('escolaridade')) {
                 $cargo->escolaridade = $escolaridade;
-            }
-            if ($rc->formacao !== null) {
-                $cargo->formacao_declarada = $rc->formacao;
-            }
-            if ($rc->salario !== null && ! $rc->salario->isUnknown()) {
-                $this->applyOwnSalary($cargo, $rc->salario);
-            }
-            foreach (['jornada' => $rc->jornada, 'area' => $rc->area, 'lotacao' => $rc->lotacao] as $field => $value) {
-                if ($value !== null) {
-                    $cargo->setAttribute($field, $value);
+                if ($rc->escolaridade !== null) {
+                    $touched[] = 'escolaridade';
                 }
             }
+            if ($rc->formacao !== null && $can('formacao')) {
+                $cargo->formacao_declarada = $rc->formacao;
+                $touched[] = 'formacao';
+            }
+            if ($rc->salario !== null && ! $rc->salario->isUnknown() && $can('salario')) {
+                $this->applyOwnSalary($cargo, $rc->salario);
+                $touched[] = 'salario';
+            }
+            foreach (['jornada' => $rc->jornada, 'area' => $rc->area, 'lotacao' => $rc->lotacao] as $field => $value) {
+                if ($value !== null && $can($field)) {
+                    $cargo->setAttribute($field, $value);
+                    $touched[] = $field;
+                }
+            }
+            foreach ($touched as $field) {
+                $stamps = $authority->stamp($stamps, $field);
+            }
+            $cargo->field_authority = $stamps;
             $cargo->save();
             $cargos->put($key, $cargo);
         }

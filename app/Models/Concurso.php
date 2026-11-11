@@ -54,6 +54,9 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  * @property string $tipo
  * @property int|null $salario_faixa_min
  * @property int|null $salario_faixa_max
+ * @property array<string, int> $field_authority
+ * @property CarbonInterface|null $reviewed_at
+ * @property int|null $reviewed_by
  */
 class Concurso extends Model
 {
@@ -67,7 +70,8 @@ class Concurso extends Model
         'inscricao_fim', 'data_prova', 'taxa_min_centavos', 'taxa_max_centavos', 'vagas_total',
         'salario_max_centavos', 'has_ti', 'has_tec_enfermagem', 'matches_filter', 'has_a_confirmar', 'fingerprint',
         'search_text', 'confianca', 'needs_review', 'review_reasons', 'first_seen_at', 'last_checked_at',
-        'status_changed_at', 'tipo', 'salario_faixa_min', 'salario_faixa_max',
+        'status_changed_at', 'tipo', 'salario_faixa_min', 'salario_faixa_max', 'field_authority',
+        'reviewed_at', 'reviewed_by',
     ];
 
     /**
@@ -97,6 +101,8 @@ class Concurso extends Model
             'first_seen_at' => 'datetime',
             'last_checked_at' => 'datetime',
             'status_changed_at' => 'datetime',
+            'field_authority' => 'array',
+            'reviewed_at' => 'datetime',
         ];
     }
 
