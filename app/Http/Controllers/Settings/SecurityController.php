@@ -6,7 +6,7 @@ namespace App\Http\Controllers\Settings;
 
 use App\Http\Controllers\Controller;
 use App\Models\User;
-use Illuminate\Http\Request;
+use Illuminate\Container\Attributes\CurrentUser;
 use Inertia\Inertia;
 use Inertia\Response;
 
@@ -16,11 +16,10 @@ use Inertia\Response;
  */
 class SecurityController extends Controller
 {
-    public function __invoke(Request $request): Response
-    {
-        /** @var User $user */
-        $user = $request->user();
-
+    public function __invoke(
+        #[CurrentUser]
+        User $user,
+    ): Response {
         return Inertia::render('Settings/Security', [
             'twoFactorEnabled' => $user->two_factor_secret !== null,
             'twoFactorConfirmed' => $user->two_factor_confirmed_at !== null,

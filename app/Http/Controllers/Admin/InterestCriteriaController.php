@@ -4,14 +4,13 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers\Admin;
 
-use App\Application\Contracts\InterestCriteriaRepository;
+use App\Application\Filtering\CriteriaOptions;
+use App\Application\Filtering\GetInterestCriteria;
 use App\Application\Filtering\UpdateInterestCriteria;
 use App\Http\Controllers\Controller;
-use App\Http\Controllers\FilterProfileController;
-use App\Http\Requests\FilterCriteriaRules;
-use App\Models\Municipio;
+use App\Http\Presenters\FilterCriteriaPresenter;
+use App\Http\Requests\FilterCriteriaRequest;
 use Illuminate\Http\RedirectResponse;
-use Illuminate\Http\Request;
 use Inertia\Inertia;
 use Inertia\Response;
 
@@ -21,24 +20,20 @@ use Inertia\Response;
  */
 class InterestCriteriaController extends Controller
 {
-    public function __construct(private readonly InterestCriteriaRepository $criteria) {}
-
-    public function edit(): Response
+    public function edit(GetInterestCriteria $getCriteria, CriteriaOptions $options, FilterCriteriaPresenter $presenter): Response
     {
-        $criteria = $this->criteria->get();
+        ['criteria' => $criteria, 'municipios' => $municipios] = $getCriteria();
 
         return Inertia::render('Admin/Criteria', [
-            'criteria' => FilterCriteriaRules::toForm($criteria),
-            'options' => FilterProfileController::criteriaOptions(),
-            'municipios' => Municipio::query()->whereIn('ibge_id', $criteria->municipios)->get(['ibge_id', 'nome', 'uf']),
+            'criteria' => $presenter->form($criteria),
+            'options' => $options(),
+            'municipios' => $municipios,
         ]);
     }
 
-    public function update(Request $request, UpdateInterestCriteria $updateCriteria): RedirectResponse
+    public function update(FilterCriteriaRequest $request, UpdateInterestCriteria $updateCriteria): RedirectResponse
     {
-        $data = $request->validate(FilterCriteriaRules::rules());
-
-        $updateCriteria(FilterCriteriaRules::toCriteria($data['criteria']));
+        $updateCriteria($request->criteria());
 
         return back()->with('success', 'Critérios salvos. A reclassificação dos concursos foi enfileirada.');
     }

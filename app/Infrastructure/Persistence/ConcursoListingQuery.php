@@ -246,6 +246,10 @@ final class ConcursoListingQuery implements ConcursoSearch
                 ->whereBetween('concursos.inscricao_fim', [today()->toDateString(), today()->addDays($dias)->toDateString()]);
         }
 
+        if (! empty($f['descobertos_desde'])) {
+            $query->where('concursos.first_seen_at', '>=', $f['descobertos_desde']);
+        }
+
         if (isset($f['q']) && trim((string) $f['q']) !== '') {
             $query->search((string) $f['q']);
         }

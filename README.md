@@ -71,10 +71,14 @@ app/
 │   ├── Contracts/     portas: ConcursoSearch, InterestCriteriaRepository, TransactionRunner, Mutex,
 │   │                  JobScheduler, Geography, BancaCatalog, DuplicateCandidateFinder
 │   ├── Collection/    RunSource, ProcessCollectedConcurso (+ Pipeline/ com uma etapa por classe),
-│   │                  ManageSources; Contracts/ (SourceAdapter, AdapterResolver) e DTO/
-│   ├── Concursos/     ConcursoClassifier, ChangeRecorder, StatusRefresher, ReclassifyConcursos
-│   ├── Filtering/     CriteriaResolver, ManageFilterProfiles, UpdateInterestCriteria
-│   ├── Tracking/      UpdateTracking
+│   │                  ManageSources, SourceQueries, SourceHealthEvaluator; Contracts/ (SourceAdapter, AdapterResolver) e DTO/
+│   ├── Concursos/     ConcursoClassifier, ChangeRecorder, StatusRefresher, ReclassifyConcursos;
+│   │                  leituras: ListConcursos, GetConcursoDetail, ListingFilterOptions
+│   ├── Dashboard/     GetDashboard
+│   ├── Geography/     SearchMunicipios, MunicipioRef
+│   ├── Filtering/     CriteriaResolver, ManageFilterProfiles, UpdateInterestCriteria; leituras:
+│   │                  ListFilterProfiles, CriteriaMatchCounter, CriteriaOptions, GetInterestCriteria
+│   ├── Tracking/      UpdateTracking, TrackingLookup
 │   └── Users/         ProvisionUserDefaults
 ├── Infrastructure/    implementações das portas
 │   ├── Persistence/   ConcursoListingQuery (SQL), repositórios Eloquent, transações (advisory lock)
@@ -82,7 +86,9 @@ app/
 │   ├── Queue/         QueueJobScheduler
 │   └── Support/       SystemClock (PSR-20), CacheMutex
 ├── Models/            Eloquent (persistência)
-├── Http/ Console/ Jobs/   entrega: validam a entrada e chamam casos de uso
+├── Http/              entrega: Controllers finos, Requests/ (FormRequest: validação + conversão
+│                      para DTO/critérios), Presenters/ (formato das páginas Inertia)
+├── Console/ Jobs/     entrega: chamam casos de uso
 └── Providers/ArchitectureServiceProvider.php   composição: liga cada porta à implementação
 ```
 
@@ -91,8 +97,12 @@ app/
 - `Domain` não usa Laravel, Eloquent, helpers globais nem outras camadas; classes finais.
 - `Application` não usa `Infrastructure`, `Http`/`Console`/`Jobs`, facades nem helpers globais
   (`now()`, `config()`...): recebe tudo por injeção (relógio PSR-20, logger PSR-3, portas).
-- `Http`/`Console` não acessam `Infrastructure` nem `DB` diretamente. Escritas passam por casos de uso;
-  leituras para exibição podem consultar os models (CQRS leve).
+- `Http`/`Console` não acessam `Infrastructure` nem `DB` diretamente.
+- Controllers são finos: recebem um `FormRequest` (nada de `IlluminateHttpRequest`/`validate()` inline),
+  o usuário via `#[CurrentUser]`, chamam um caso de uso (escrita) ou serviço de leitura da Application
+  e entregam o resultado a um Presenter. Não consultam o banco nem as portas diretamente.
+- Erros de regra de negócio não têm try/catch nos controllers: `BusinessRuleViolation` vira flash
+  "error" (ou 422 em JSON) e `NotFound` vira 404, em `bootstrap/app.php`.
 - Portas são interfaces; a implementação é escolhida só no `ArchitectureServiceProvider`.
 
 **SOLID na prática:**

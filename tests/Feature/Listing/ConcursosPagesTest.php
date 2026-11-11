@@ -148,3 +148,14 @@ it('mostra o início com números e prazos da semana', function () {
             ->has('prazos', 1)
             ->where('prazos.0.id', $this->ti->id));
 });
+
+it('conta como novos só os descobertos nas últimas 24h e 7 dias', function () {
+    $this->sc->forceFill(['first_seen_at' => now()->subDays(3)])->save();
+
+    $this->actingAs($this->user)->get(route('dashboard'))
+        ->assertInertia(fn(Assert $page) => $page
+            ->where('stats.novos_24h', 1)
+            ->where('stats.novos_7d', 2)
+            ->has('porUf', 5)
+            ->where('porUf.4.uf', 'BR'));
+});

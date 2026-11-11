@@ -38,6 +38,15 @@ arch('a entrega (HTTP e console) não acessa a infraestrutura diretamente')
     ->expect(['App\Http', 'App\Console'])
     ->not->toUse(['App\Infrastructure', 'Illuminate\Support\Facades\DB']);
 
+arch('controllers são finos: validação em FormRequest, consultas e regras na Application')
+    ->expect('App\Http\Controllers')
+    ->not->toUse([
+        'Illuminate\Http\Request', 'Illuminate\Database', 'Illuminate\Support\Facades',
+        'App\Models\Uf', 'App\Models\Banca', 'App\Models\Municipio', 'App\Models\UserConcurso',
+        'App\Models\SourceRun', 'App\Models\Setting', 'App\Domain\Normalization',
+        'App\Application\Contracts',
+    ]);
+
 arch('a infraestrutura não depende da camada de entrega')
     ->expect('App\Infrastructure')
     ->not->toUse(['App\Http', 'App\Console']);

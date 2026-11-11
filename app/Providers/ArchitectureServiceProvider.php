@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Providers;
 
 use App\Application\Collection\Contracts\AdapterResolver;
+use App\Application\Collection\SourceHealthEvaluator;
 use App\Application\Contracts\BancaCatalog;
 use App\Application\Contracts\ConcursoSearch;
 use App\Application\Contracts\DuplicateCandidateFinder;
@@ -68,6 +69,11 @@ final class ArchitectureServiceProvider extends ServiceProvider
 
             return new CacheMutex($store);
         });
+
+        $this->app->bind(SourceHealthEvaluator::class, fn(Application $app) => new SourceHealthEvaluator(
+            $app->make(ClockInterface::class),
+            (int) $app->make(Config::class)->get('radar.health.max_hours_without_success', 24),
+        ));
 
         $this->app->bind(ScraperSettings::class, fn(Application $app) => ScraperSettings::fromArray((array) $app->make(Config::class)->get('radar.scraper', [])));
 

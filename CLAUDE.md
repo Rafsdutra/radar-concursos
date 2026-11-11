@@ -31,6 +31,9 @@ Especificação completa: `prompt-radar-concursos.md` (entrega em fases; Fases 1
 - Domain puro; Application = casos de uso + portas (sem facades/helpers globais); Infrastructure
   implementa as portas; Http/Console só chamam casos de uso. `tests/Unit/ArchitectureTest.php` falha
   se uma camada usar o que não deve.
+- Controllers finos: FormRequest para validar, serviço da Application para regras/consultas
+  (Concursos/, Dashboard/, Filtering/...), Presenter para o formato da página. Exceções da Application
+  são traduzidas em `bootstrap/app.php` (sem try/catch no controller).
 - Nova dependência externa num caso de uso = nova porta em `Application/Contracts` + implementação em
   `Infrastructure` + binding no `ArchitectureServiceProvider`.
 - Estilo PER-CS (Pint preset "per") com strict_types obrigatório.

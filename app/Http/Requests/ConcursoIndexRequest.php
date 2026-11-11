@@ -66,4 +66,12 @@ class ConcursoIndexRequest extends FormRequest
 
         return array_filter($data, static fn($v) => $v !== null && $v !== [] && $v !== '' && $v !== false);
     }
+
+    /** Município filtrado (para exibir o rótulo no autocomplete). */
+    public function municipioId(): ?int
+    {
+        $id = $this->validated('municipio');
+
+        return $id === null ? null : (int) $id;
+    }
 }

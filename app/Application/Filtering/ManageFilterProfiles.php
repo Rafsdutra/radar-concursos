@@ -6,7 +6,6 @@ namespace App\Application\Filtering;
 
 use App\Application\Contracts\TransactionRunner;
 use App\Application\Exceptions\BusinessRuleViolation;
-use App\Domain\Filtering\FilterCriteria;
 use App\Models\FilterProfile;
 use App\Models\User;
 
@@ -19,21 +18,21 @@ final readonly class ManageFilterProfiles
 
     public function __construct(private TransactionRunner $transactions) {}
 
-    public function create(User $user, string $nome, bool $notify, bool $isDefault, FilterCriteria $criteria): FilterProfile
+    public function create(User $user, FilterProfileData $data): FilterProfile
     {
         if ($user->filterProfiles()->count() >= self::MAX_PROFILES) {
             throw new BusinessRuleViolation('Limite de ' . self::MAX_PROFILES . ' perfis atingido.');
         }
 
-        return $this->transactions->run(function () use ($user, $nome, $notify, $isDefault, $criteria): FilterProfile {
+        return $this->transactions->run(function () use ($user, $data): FilterProfile {
             $profile = $user->filterProfiles()->create([
-                'nome' => $nome,
-                'notify' => $notify,
+                'nome' => $data->nome,
+                'notify' => $data->notify,
                 'is_default' => false,
-                'criteria' => $criteria->toArray(),
+                'criteria' => $data->criteria->toArray(),
             ]);
             // O primeiro perfil é sempre o padrão.
-            if ($isDefault || $user->filterProfiles()->count() === 1) {
+            if ($data->isDefault || $user->filterProfiles()->count() === 1) {
                 $this->makeDefault($user, $profile);
             }
 
@@ -41,13 +40,13 @@ final readonly class ManageFilterProfiles
         });
     }
 
-    public function update(User $user, FilterProfile $profile, string $nome, bool $notify, bool $isDefault, FilterCriteria $criteria): void
+    public function update(User $user, FilterProfile $profile, FilterProfileData $data): void
     {
         $this->assertOwner($user, $profile);
 
-        $this->transactions->run(function () use ($user, $profile, $nome, $notify, $isDefault, $criteria): void {
-            $profile->update(['nome' => $nome, 'notify' => $notify, 'criteria' => $criteria->toArray()]);
-            if ($isDefault) {
+        $this->transactions->run(function () use ($user, $profile, $data): void {
+            $profile->update(['nome' => $data->nome, 'notify' => $data->notify, 'criteria' => $data->criteria->toArray()]);
+            if ($data->isDefault) {
                 $this->makeDefault($user, $profile);
             }
         });
