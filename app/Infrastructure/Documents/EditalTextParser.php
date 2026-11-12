@@ -48,9 +48,17 @@ final class EditalTextParser implements EditalParser
     {
         $this->lines = explode("\n", str_replace(["\r\n", "\r", "\f"], "\n", $text));
 
-        $cargos = $this->cargos();
+        // Quadro com coluna CHS (modelo da Objetiva); sem ele, o quadro com "R$" no fim da linha.
+        $chs = new ChsTableParser();
+        $cargos = $chs->parse($this->lines);
+        if ($cargos === []) {
+            $cargos = $this->cargos();
+        }
         [$inicio, $fim] = $this->inscricoes($reference);
         [$taxaMin, $taxaMax] = $this->taxa();
+        if ($taxaMin === null && $chs->fees() !== []) {
+            [$taxaMin, $taxaMax] = [min($chs->fees()), max($chs->fees())];
+        }
 
         $levels = [];
         foreach ($cargos as $c) {
@@ -314,7 +322,38 @@ final class EditalTextParser implements EditalParser
             }
         }
 
-        return [null, null];
+        return $this->inscricoesCronograma($ref);
+    }
+
+    /**
+     * Cronograma com a data antes do evento (modelo da Objetiva):
+     * "30/10/2026   Abertura do período para solicitação de inscrição – Às 13h". Vale o último
+     * período aberto (reabertura/"novo período") e o encerramento que vem depois dele.
+     *
+     * @return array{0: CarbonImmutable|null, 1: CarbonImmutable|null}
+     */
+    private function inscricoesCronograma(CarbonImmutable $ref): array
+    {
+        $inicio = null;
+        $fim = null;
+        foreach ($this->lines as $line) {
+            if (! preg_match('/^\s*(\d{1,2}\/\d{1,2}\/\d{4})\b(.*)$/u', $line, $m)) {
+                continue;
+            }
+            $event = TextNormalizer::normalize($m[2]);
+            if (! str_contains($event, 'inscric') || preg_match('/isenc|reserv|cota|atendimento|homolog|condic|jurad/', $event)) {
+                continue;
+            }
+            $event = (string) preg_replace('/^[\W\d]+/u', '', $event);   // nota "(7)" logo após a data
+            if (preg_match('/^(?:abertura|inicio) d[oa] (?:novo )?periodo/', $event)) {
+                $inicio = PtDateParser::parse($m[1], $ref);
+                $fim = null;
+            } elseif ($inicio !== null && preg_match('/^(?:encerramento|termino|fim) d[oa] (?:novo )?periodo/', $event)) {
+                $fim = PtDateParser::parse($m[1], $ref);
+            }
+        }
+
+        return $fim === null ? [null, null] : [$inicio, $fim];
     }
 
     private function prova(CarbonImmutable $ref): ?CarbonImmutable

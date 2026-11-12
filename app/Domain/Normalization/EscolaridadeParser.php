@@ -31,7 +31,7 @@ final class EscolaridadeParser
 
         return match (true) {
             (bool) preg_match('/superior|graduac|graduad|bacharel|licenciatur|pos-?graduac|tecnolog[oi]/', $t) => Escolaridade::Superior,
-            (bool) preg_match('/tecnic[oa]|profissionalizante/', $t) => Escolaridade::Tecnico,
+            (bool) preg_match('/tecnic[oa]\b|profissionalizante/', $t) => Escolaridade::Tecnico,
             (bool) preg_match('/medio|2o grau|segundo grau|magisterio/', $t) => Escolaridade::Medio,
             (bool) preg_match('/fundamental|alfabetizad|1o grau|primeiro grau|elementar/', $t) => Escolaridade::Fundamental,
             default => null,

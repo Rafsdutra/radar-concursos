@@ -250,7 +250,9 @@ Os links de edital e retificação citados pelas fontes viram `documents`. A fil
 (`ProcessDocumentsJob`, a cada 15 min e logo após cada coleta) baixa o PDF pelo mesmo cliente educado,
 extrai o texto com `pdftotext -layout` (reserva: `smalot/pdfparser`) e lê por regras o quadro de cargos
 (vagas, cadastro reserva, escolaridade, vencimento, carga horária), o cronograma (inscrições e prova),
-as taxas e o nº do edital (`EditalTextParser`).
+as taxas e o nº do edital (`EditalTextParser`). Dois modelos de quadro são reconhecidos: o com "R$" no fim
+da linha (La Salle e similares) e o com coluna CHS, vencimento e taxa sem "R$" (Objetiva; `ChsTableParser`,
+que lida com nomes em várias linhas, células centralizadas e sub-linhas de lotação como "ESF"/"Microárea").
 
 - **Autoridade dos dados:** fonte < edital < revisão manual (`concursos/cargos.field_authority`). Uma
   coleta posterior nunca sobrescreve o que veio do edital, nem o que foi corrigido à mão.
