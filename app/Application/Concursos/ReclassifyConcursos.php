@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Application\Concursos;
 
+use App\Application\Contracts\CountCache;
 use App\Application\Contracts\InterestCriteriaRepository;
 use App\Models\Concurso;
 
@@ -13,6 +14,7 @@ final readonly class ReclassifyConcursos
     public function __construct(
         private ConcursoClassifier $classifier,
         private InterestCriteriaRepository $criteria,
+        private CountCache $counts,
     ) {}
 
     public function __invoke(): int
@@ -28,6 +30,7 @@ final readonly class ReclassifyConcursos
                 $count++;
             }
         });
+        $this->counts->bump(CountCache::CONCURSOS);
 
         return $count;
     }

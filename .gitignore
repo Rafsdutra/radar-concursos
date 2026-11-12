@@ -28,3 +28,8 @@ Thumbs.db
 
 /storage/backups
 /storage/app/raw
+
+# Playwright
+/playwright-report/
+/test-results/
+/blob-report/

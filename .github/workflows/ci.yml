@@ -84,3 +84,78 @@ jobs:
       - run: npm run format:check
       - run: npm run type-check
       - run: npm run build
+
+  e2e:
+    name: E2E (Playwright)
+    runs-on: ubuntu-latest
+    needs: [backend, frontend]
+
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_DB: radar_e2e
+          POSTGRES_USER: radar
+          POSTGRES_PASSWORD: secret
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U radar -d radar_e2e"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 20
+
+    # Sem Docker no runner: o app roda direto, com o mesmo isolamento do ambiente local
+    # (banco radar_e2e, fila síncrona, sem broadcast/e-mail reais).
+    env:
+      CI: 'true'
+      APP_URL: http://127.0.0.1:8001
+      E2E_BASE_URL: http://127.0.0.1:8001
+      DB_HOST: 127.0.0.1
+      DB_PORT: 5432
+      DB_DATABASE: radar_e2e
+      DB_USERNAME: radar
+      DB_PASSWORD: secret
+      QUEUE_CONNECTION: sync
+      BROADCAST_CONNECTION: 'null'
+      MAIL_MAILER: array
+      SESSION_DRIVER: file
+      CACHE_STORE: file
+      DOCUMENTS_PROCESSING_ENABLED: 'false'
+      LLM_EXTRACTION_ENABLED: 'false'
+      E2E_SERVER_CMD: >-
+        php artisan migrate:fresh --seed --seeder=E2eSeeder --force &&
+        cd public && PHP_CLI_SERVER_WORKERS=4 php -S 127.0.0.1:8001 ../vendor/laravel/framework/src/Illuminate/Foundation/resources/server.php
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: pdo_pgsql, pgsql, redis, intl, gd, zip, pcntl, bcmath
+          coverage: none
+          tools: composer:v2
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: composer install --no-interaction --no-progress --prefer-dist
+      - run: npm ci
+
+      - name: Preparar .env
+        run: |
+          cp .env.example .env
+          php artisan key:generate
+
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - run: npx playwright test
+
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: playwright-report
+          path: playwright-report/
+          retention-days: 7

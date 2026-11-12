@@ -36,8 +36,34 @@ FROM base AS dev
 RUN install-php-extensions pcov
 USER www-data
 
+# Front-end (Vite) compilado numa etapa só com Node; as variáveis VITE_* entram no bundle.
+FROM node:22-alpine AS assets
+WORKDIR /app
+COPY package.json package-lock.json ./
+RUN npm ci --no-audit --no-fund
+COPY . .
+ARG VITE_APP_NAME="Radar de Concursos"
+ARG VITE_REVERB_APP_KEY=""
+ARG VITE_REVERB_HOST=""
+ARG VITE_REVERB_PORT="443"
+ARG VITE_REVERB_SCHEME="https"
+ENV VITE_APP_NAME=$VITE_APP_NAME VITE_REVERB_APP_KEY=$VITE_REVERB_APP_KEY VITE_REVERB_HOST=$VITE_REVERB_HOST \
+    VITE_REVERB_PORT=$VITE_REVERB_PORT VITE_REVERB_SCHEME=$VITE_REVERB_SCHEME
+RUN npm run build
+
+# Produção: código + vendor sem dev + assets; opcache sem checar timestamps (código imutável).
 FROM base AS prod
+ENV PHP_OPCACHE_VALIDATE_TIMESTAMPS=0
 COPY --chown=www-data:www-data . .
+COPY --from=assets --chown=www-data:www-data /app/public/build ./public/build
 RUN composer install --no-dev --optimize-autoloader --no-interaction --no-progress \
- && php artisan storage:link || true
+ && rm -f public/hot \
+ && mkdir -p storage/app/public storage/framework/cache storage/framework/sessions storage/framework/views storage/logs bootstrap/cache \
+ && chown -R www-data:www-data storage bootstrap/cache \
+ && (php artisan storage:link || true)
 USER www-data
+
+# Nginx de produção com os arquivos públicos (assets, sw.js, ícones) embutidos.
+FROM nginx:1.27-alpine AS web
+COPY docker/nginx/default.conf /etc/nginx/conf.d/default.conf
+COPY --from=prod /var/www/html/public /var/www/html/public

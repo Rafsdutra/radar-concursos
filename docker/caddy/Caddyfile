@@ -1,0 +1,19 @@
+{
+	email {$ACME_EMAIL}
+}
+
+# HTTPS automático (Let's Encrypt) para o domínio do app. Necessário para o Web Push e a PWA.
+{$APP_DOMAIN} {
+	encode zstd gzip
+
+	# WebSockets do Reverb (Laravel Echo conecta em wss://domínio/app/{key})
+	@reverb path /app/* /apps/*
+	reverse_proxy @reverb reverb:8080
+
+	reverse_proxy web:80
+
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		-Server
+	}
+}

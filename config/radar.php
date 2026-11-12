@@ -48,4 +48,9 @@ return [
         // Eventos mais velhos que isso (ex.: reprocessamento) são marcados sem alertar.
         'max_event_age_hours' => (int) env('ALERTS_MAX_EVENT_AGE_HOURS', 48),
     ],
+
+    // Testes E2E (banco radar_e2e): credencial só de teste, usada pelo E2eSeeder.
+    'e2e' => [
+        'password' => env('E2E_PASSWORD', 'e2e-senha-de-teste'),
+    ],
 ];

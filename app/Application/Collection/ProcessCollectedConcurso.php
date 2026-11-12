@@ -13,6 +13,7 @@ use App\Application\Collection\Pipeline\ProvenanceRecorder;
 use App\Application\Concursos\ChangeRecorder;
 use App\Application\Concursos\ConcursoClassifier;
 use App\Application\Contracts\BancaCatalog;
+use App\Application\Contracts\CountCache;
 use App\Application\Contracts\TransactionRunner;
 use App\Domain\Concursos\Bancas\BancaMatcher;
 use App\Domain\Concursos\Changes\DetectedChange;
@@ -47,6 +48,7 @@ final readonly class ProcessCollectedConcurso
         private TransactionRunner $transactions,
         private ClockInterface $clock,
         private LoggerInterface $logger,
+        private CountCache $counts,
     ) {}
 
     /**
@@ -111,7 +113,12 @@ final readonly class ProcessCollectedConcurso
                 ]);
             }
 
-            return new ProcessResult($concurso, $created, $created || $recorded->events !== [] || $recorded->versioned, $recorded->events);
+            $changed = $created || $recorded->events !== [] || $recorded->versioned;
+            if ($changed) {
+                $this->counts->bump(CountCache::CONCURSOS);
+            }
+
+            return new ProcessResult($concurso, $created, $changed, $recorded->events);
         }, $normalized->lockKey());
     }
 }

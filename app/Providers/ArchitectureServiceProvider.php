@@ -10,6 +10,7 @@ use App\Application\Collection\SourceHealthEvaluator;
 use App\Application\Contracts\AlertSender;
 use App\Application\Contracts\BancaCatalog;
 use App\Application\Contracts\ConcursoSearch;
+use App\Application\Contracts\CountCache;
 use App\Application\Contracts\DocumentFetcher;
 use App\Application\Contracts\DocumentTextExtractor;
 use App\Application\Contracts\DuplicateCandidateFinder;
@@ -40,6 +41,7 @@ use App\Infrastructure\Sources\Http\RawStore;
 use App\Infrastructure\Sources\Http\ScraperSettings;
 use App\Infrastructure\Support\CacheMutex;
 use App\Infrastructure\Support\SystemClock;
+use App\Infrastructure\Support\VersionedCountCache;
 use Illuminate\Contracts\Cache\LockProvider;
 use Illuminate\Contracts\Cache\Repository as CacheRepository;
 use Illuminate\Contracts\Config\Repository as Config;
@@ -92,6 +94,8 @@ final class ArchitectureServiceProvider extends ServiceProvider
             $app->make(ClockInterface::class),
             (int) $app->make(Config::class)->get('radar.health.max_hours_without_success', 24),
         ));
+
+        $this->app->bind(CountCache::class, fn(Application $app) => new VersionedCountCache($app->make(CacheRepository::class)));
 
         $this->app->bind(AlertSender::class, LaravelAlertSender::class);
         $this->app->when(LaravelAlertSender::class)->needs('$appUrl')

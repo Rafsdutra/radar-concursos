@@ -1,6 +1,6 @@
 # Radar de Concursos
 
-Especificação completa: `prompt-radar-concursos.md` (entrega em fases; Fases 1 a 5 concluídas).
+Especificação completa: `prompt-radar-concursos.md` (entrega em fases; Fases 1 a 6 concluídas).
 
 ## Coleta (regras não negociáveis)
 - Nunca contornar captcha/desafio anti-bot nem robots.txt: a fonte é desativada com o motivo.
@@ -41,6 +41,13 @@ Especificação completa: `prompt-radar-concursos.md` (entrega em fases; Fases 1
   `Infrastructure` + binding no `ArchitectureServiceProvider`.
 - Estilo PER-CS (Pint preset "per") com strict_types obrigatório.
 - Cuidado ao gerar PHP via `printf`/`sed` no Git Bash: `\E`, `\M` etc. viram escapes. Use o Write.
+
+## E2E e deploy
+- E2E: `npm run build && npm run test:e2e` (Playwright sobe o container `radar-e2e` na porta 8001 com o
+  banco `radar_e2e`). Use `php -S` com o router do Laravel, não `artisan serve` (que não repassa DB_DATABASE).
+- Produção: `docker-compose.prod.yml` (Caddy + imagens `prod`/`web`); `scripts/deploy.sh` para atualizar.
+- UI em PrimeVue 4 (MIT) com `@primeuix/themes` 2.x. Não atualizar para o PrimeVue 5: ele traz verificação de
+  licença paga (`@primeui/license-manager`, aviso "Invalid PrimeUI License").
 
 ## Qualidade (antes de concluir qualquer mudança)
 - `./vendor/bin/pint --test`, `./vendor/bin/phpstan analyse --memory-limit=1G`, `./vendor/bin/pest`

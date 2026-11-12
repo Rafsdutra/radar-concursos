@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Application\Concursos;
 
+use App\Application\Contracts\CountCache;
 use App\Application\Contracts\TransactionRunner;
 use App\Domain\Concursos\StatusResolver;
 use App\Domain\Enums\ConcursoStatus;
@@ -27,6 +28,7 @@ final readonly class StatusRefresher
         private ChangeRecorder $changes,
         private TransactionRunner $transactions,
         private ClockInterface $clock,
+        private CountCache $counts,
     ) {}
 
     public function refresh(?CarbonImmutable $today = null): int
@@ -56,6 +58,10 @@ final readonly class StatusRefresher
                     $count++;
                 }
             });
+
+        if ($count > 0) {
+            $this->counts->bump(CountCache::CONCURSOS);
+        }
 
         return $count;
     }

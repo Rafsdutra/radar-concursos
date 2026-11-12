@@ -7,6 +7,7 @@ namespace App\Application\Review;
 use App\Application\Collection\Pipeline\CargoSynchronizer;
 use App\Application\Concursos\ChangeRecorder;
 use App\Application\Concursos\ConcursoClassifier;
+use App\Application\Contracts\CountCache;
 use App\Application\Contracts\TransactionRunner;
 use App\Application\Exceptions\BusinessRuleViolation;
 use App\Domain\Enums\DataAuthority;
@@ -28,6 +29,7 @@ final readonly class SaveReview
         private ChangeRecorder $changes,
         private TransactionRunner $transactions,
         private ClockInterface $clock,
+        private CountCache $counts,
     ) {}
 
     public function __invoke(Concurso $concurso, ReviewData $data, User $reviewer): void
@@ -74,6 +76,7 @@ final readonly class SaveReview
 
             $this->changes->record($concurso, $before, $now);
         }, "concurso:{$concurso->id}");
+        $this->counts->bump(CountCache::CONCURSOS);
     }
 
     /** @param  list<CargoReviewData>  $rows */

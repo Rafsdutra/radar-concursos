@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Application\Concursos;
 
 use App\Application\Contracts\ConcursoSearch;
+use App\Application\Contracts\CountCache;
 use App\Application\Filtering\CriteriaResolver;
 use App\Application\Tracking\TrackingLookup;
 use App\Models\User;
@@ -24,6 +25,7 @@ final readonly class ListConcursos
         private ConcursoSearch $search,
         private CriteriaResolver $criteria,
         private TrackingLookup $trackings,
+        private CountCache $counts,
     ) {}
 
     /** @param  array<string, mixed>  $filters  filtros validados da listagem */
@@ -44,7 +46,11 @@ final readonly class ListConcursos
         foreach (self::TABS as $t) {
             $counts[$t] = $t === $tab
                 ? $page->total()
-                : $this->search->build([...$filters, 'tab' => $t], $criteria, $user->id)->count();
+                : $this->counts->remember(
+                    'tab:' . json_encode([$user->id, $criteria->toArray(), [...$filters, 'tab' => $t, 'page' => null]]),
+                    [CountCache::CONCURSOS, "user:{$user->id}"],
+                    fn() => $this->search->build([...$filters, 'tab' => $t], $criteria, $user->id)->count(),
+                );
         }
 
         return new ConcursoListing(

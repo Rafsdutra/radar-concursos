@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Application\Tracking;
 
+use App\Application\Contracts\CountCache;
 use App\Domain\Enums\StatusPessoal;
 use App\Models\Concurso;
 use App\Models\User;
@@ -14,8 +15,10 @@ use App\Models\UserConcurso;
  * Marcar "inscrito" ou "interessado" implica acompanhar (favoritar), salvo se o favorito
  * vier explicitamente na mesma alteração.
  */
-final class UpdateTracking
+final readonly class UpdateTracking
 {
+    public function __construct(private CountCache $counts) {}
+
     /** @param  array{favorito?: bool, status_pessoal?: string|null, anotacoes?: string|null}  $changes */
     public function __invoke(User $user, Concurso $concurso, array $changes): UserConcurso
     {
@@ -28,6 +31,8 @@ final class UpdateTracking
         }
         $tracking->favorito ??= false;
         $tracking->save();
+        // Descartados e favoritos mudam as contagens deste usuário.
+        $this->counts->bump("user:{$user->id}");
 
         return $tracking;
     }

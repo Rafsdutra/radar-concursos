@@ -1,0 +1,117 @@
+# Produção (VPS): docker compose -f docker-compose.prod.yml --env-file .env up -d --build
+# Diferenças do ambiente de desenvolvimento: código e assets dentro da imagem (sem bind mount),
+# HTTPS automático com Caddy (Let's Encrypt), Postgres/Redis/Reverb sem portas públicas,
+# backup diário do banco. Ver README → Deploy.
+name: radar-concursos
+
+x-app: &app
+  build:
+    context: .
+    dockerfile: docker/php/Dockerfile
+    target: prod
+    args:
+      VITE_APP_NAME: ${APP_NAME:-Radar de Concursos}
+      VITE_REVERB_APP_KEY: ${REVERB_APP_KEY}
+      VITE_REVERB_HOST: ${APP_DOMAIN}
+      VITE_REVERB_PORT: "443"
+      VITE_REVERB_SCHEME: https
+  image: radar-concursos-app:prod
+  volumes:
+    - ./.env:/var/www/html/.env:ro
+    - storage:/var/www/html/storage
+  depends_on:
+    postgres: { condition: service_healthy }
+    redis: { condition: service_healthy }
+  restart: unless-stopped
+
+services:
+  app:
+    <<: *app
+
+  horizon:
+    <<: *app
+    command: php artisan horizon
+    stop_grace_period: 60s
+
+  scheduler:
+    <<: *app
+    command: php artisan schedule:work
+
+  reverb:
+    <<: *app
+    command: php artisan reverb:start --host=0.0.0.0 --port=8080
+
+  web:
+    build:
+      context: .
+      dockerfile: docker/php/Dockerfile
+      target: web
+      args:
+        VITE_APP_NAME: ${APP_NAME:-Radar de Concursos}
+        VITE_REVERB_APP_KEY: ${REVERB_APP_KEY}
+        VITE_REVERB_HOST: ${APP_DOMAIN}
+        VITE_REVERB_PORT: "443"
+        VITE_REVERB_SCHEME: https
+    image: radar-concursos-web:prod
+    depends_on: [app]
+    restart: unless-stopped
+
+  caddy:
+    image: caddy:2.8-alpine
+    ports: ["80:80", "443:443", "443:443/udp"]
+    environment:
+      APP_DOMAIN: ${APP_DOMAIN}
+      ACME_EMAIL: ${ACME_EMAIL:-}
+    volumes:
+      - ./docker/caddy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on: [web, reverb]
+    restart: unless-stopped
+
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: ${DB_DATABASE:-radar}
+      POSTGRES_USER: ${DB_USERNAME:-radar}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?defina DB_PASSWORD no .env}
+      TZ: America/Sao_Paulo
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./docker/postgres/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USERNAME:-radar} -d ${DB_DATABASE:-radar}"]
+      interval: 5s
+      retries: 20
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    command: redis-server --appendonly yes
+    volumes: [redisdata:/data]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      retries: 20
+    restart: unless-stopped
+
+  backup:
+    image: postgres:16-alpine
+    environment:
+      PGPASSWORD: ${DB_PASSWORD}
+    volumes: [./storage/backups:/backups]
+    entrypoint: >
+      sh -c 'while true; do
+        pg_dump -h postgres -U ${DB_USERNAME:-radar} -Fc ${DB_DATABASE:-radar} > /backups/radar-$$(date +%F).dump;
+        find /backups -name "*.dump" -mtime +14 -delete;
+        sleep 86400; done'
+    depends_on:
+      postgres: { condition: service_healthy }
+    restart: unless-stopped
+
+volumes:
+  storage:
+  pgdata:
+  redisdata:
+  caddy_data:
+  caddy_config:

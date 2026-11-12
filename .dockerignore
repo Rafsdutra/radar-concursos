@@ -6,3 +6,10 @@ storage/logs/*
 storage/app/raw/*
 storage/backups/*
 .env
+public/hot
+public/build
+storage/framework/cache/*
+storage/framework/sessions/*
+storage/framework/views/*
+playwright-report
+test-results

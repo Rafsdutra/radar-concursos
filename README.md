@@ -3,7 +3,7 @@
 Coleta concursos públicos (PR, SC, RS e MA), filtra os cargos de interesse e avisa sobre
 novidades no app, por push (PWA) e por e-mail.
 
-**Stack:** Laravel 13 (PHP 8.4) · Inertia + Vue 3 + TypeScript · PrimeVue 5 + Tailwind 4 ·
+**Stack:** Laravel 13 (PHP 8.4) · Inertia + Vue 3 + TypeScript · PrimeVue 4 + Tailwind 4 ·
 PostgreSQL 16 (FTS `pt_unaccent` + `pg_trgm`) · Redis + Horizon · Reverb · Docker Compose.
 
 ## Status das fases
@@ -15,7 +15,7 @@ PostgreSQL 16 (FTS `pt_unaccent` + `pg_trgm`) · Redis + Horizon · Reverb · Do
 | 3 | Dashboard MVP: listagem, detalhe, favoritos, perfis de filtro | ✅ |
 | 4 | Alertas (database, e-mail, Web Push, Reverb) | ✅ |
 | 5 | Mais fontes, PDF, LLM, health check, calendário | ✅ |
-| 6 | Polimento, E2E, deploy | — |
+| 6 | Polimento, E2E, deploy | ✅ |
 
 ## Setup (desenvolvimento)
 
@@ -26,8 +26,9 @@ cp .env.example .env
 docker compose build
 docker compose run --rm app composer install
 docker compose run --rm app php artisan key:generate
-docker compose up -d                       # app, nginx, horizon, scheduler, reverb, postgres, redis, mailpit, vite
+docker compose --profile dev up -d         # app, nginx, horizon, scheduler, reverb, postgres, redis + mailpit, vite
 docker compose exec app php artisan migrate --seed
+docker compose exec app php artisan webpush:vapid        # chaves do push (grava no .env)
 docker compose exec app php artisan concursos:backfill   # busca inicial (15–20 min, com rate limit)
 ```
 
@@ -52,8 +53,81 @@ docker compose run --rm app ./vendor/bin/pint
 npm run lint && npm run type-check && npm run format:check
 ```
 
-O CI (`.github/workflows/ci.yml`) roda tudo isso e mais o build do front. Estilo: **PER-CS** (sucessor do
+### Testes E2E (Playwright)
+
+```bash
+npx playwright install chromium   # uma vez
+npm run build                     # o E2E usa os assets compilados
+npm run test:e2e
+```
+
+O Playwright sobe o app num container (`radar-e2e`, porta 8001) com um banco próprio, `radar_e2e`,
+recriado e semeado pelo `E2eSeeder` a cada execução (usuário `e2e@radar.test` e admin
+`e2e-admin@radar.test`, senha `E2E_PASSWORD`, padrão `e2e-senha-de-teste`, só de teste). Cobre login, listagem
+(abas, prioridade, busca na URL), detalhe (favoritar, status pessoal), calendário, preferências de
+notificação, revisão (admin) e a navegação no celular (Pixel 7). Em um banco criado antes desta fase:
+`docker compose exec postgres createdb -U radar radar_e2e`.
+
+O CI (`.github/workflows/ci.yml`) roda tudo isso, o build do front e o E2E. Estilo: **PER-CS** (sucessor do
 PSR-12) via Pint, `declare(strict_types=1)` obrigatório; análise estática com Larastan nível 6.
+
+## Push (Web Push / VAPID)
+
+1. Gere as chaves: `php artisan webpush:vapid` (grava `VAPID_PUBLIC_KEY` e `VAPID_PRIVATE_KEY` no `.env`).
+   Use um par diferente em produção; trocar as chaves invalida as inscrições (cada aparelho ativa de novo).
+2. Defina `VAPID_SUBJECT=mailto:seu-email`.
+3. O navegador só libera push em HTTPS (ou `localhost`). Para testar num celular antes do deploy, use um
+   túnel HTTPS (ex.: `cloudflared tunnel --url http://localhost:8000`) e ajuste `APP_URL`.
+4. No celular: Android/Chrome direto; iPhone (iOS 16.4+) só com o Radar adicionado à Tela de Início.
+   Em **Notificações → Preferências**, "Ativar push" e "Enviar teste".
+
+## Deploy (produção)
+
+Uma VPS pequena (2 vCPU / 2–4 GB) com Docker dá conta. Tudo sobe com `docker-compose.prod.yml`:
+
+| Serviço | Papel |
+|---|---|
+| `caddy` | HTTPS automático (Let's Encrypt) em 80/443; repassa `/app/*` ao Reverb (WebSockets) |
+| `web` | nginx com os assets compilados embutidos na imagem |
+| `app` | PHP-FPM com o código e o `vendor` dentro da imagem (sem bind mount) |
+| `horizon` / `scheduler` / `reverb` | filas, agendamento e tempo real (mesma imagem do `app`) |
+| `postgres` / `redis` | sem portas públicas |
+| `backup` | `pg_dump` diário em `storage/backups/` (mantém 14 dias) |
+
+Primeiro deploy:
+
+```bash
+git clone <repo> radar && cd radar
+cp .env.example .env
+# Edite: APP_ENV=production, APP_DEBUG=false, APP_URL=https://seu-dominio, APP_DOMAIN=seu-dominio,
+# ACME_EMAIL, DB_PASSWORD forte, REVERB_APP_KEY/SECRET aleatórios, REVERB_HOST=reverb,
+# MAIL_* (SMTP/Resend/SES), SCRAPER_CONTACT, ADMIN_EMAIL/ADMIN_PASSWORD.
+COMPOSE="docker compose -f docker-compose.prod.yml --env-file .env"
+$COMPOSE build
+$COMPOSE run --rm app php artisan key:generate --force
+$COMPOSE run --rm app php artisan webpush:vapid --force
+$COMPOSE run --rm app php artisan migrate --seed --force
+$COMPOSE up -d
+$COMPOSE run --rm app php artisan concursos:backfill --queue
+```
+
+O DNS do domínio precisa apontar para a VPS antes de subir o Caddy (ele emite o certificado na hora).
+Atualizações: `./scripts/deploy.sh` (pull, build, migrate, sobe e reinicia os workers do Horizon).
+Restaurar um backup: `pg_restore -h localhost -U radar -d radar --clean storage/backups/radar-AAAA-MM-DD.dump`
+(dentro do container `postgres`).
+
+Observações:
+- As variáveis `VITE_REVERB_*` entram no bundle no build: mudou o domínio, rode o build de novo.
+- `PHP_OPCACHE_VALIDATE_TIMESTAMPS=0` já vem na imagem de produção (código imutável).
+- Os editais e o conteúdo bruto coletado ficam no volume `storage` (crescem com o tempo).
+
+## Performance
+
+- Índices nas consultas quentes: FTS (`search`, GIN), `pg_trgm` em títulos/cargos, chaves estrangeiras,
+  datas do calendário, não lidas do sininho (índice parcial) e a ordenação padrão da listagem.
+- Contagens caras (abas da listagem e números do início) ficam em cache (`CountCache`) com versão por escopo:
+  a coleta/revisão/reclassificação invalida as de todos; favoritar/descartar, só as do usuário. TTL de 5 min
+  como rede de segurança.
 
 ## Arquitetura
 

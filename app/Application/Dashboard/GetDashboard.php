@@ -6,6 +6,7 @@ namespace App\Application\Dashboard;
 
 use App\Application\Concursos\ListConcursos;
 use App\Application\Contracts\ConcursoSearch;
+use App\Application\Contracts\CountCache;
 use App\Application\Contracts\Geography;
 use App\Application\Filtering\CriteriaResolver;
 use App\Application\Tracking\TrackingLookup;
@@ -33,6 +34,7 @@ final readonly class GetDashboard
         private TrackingLookup $trackings,
         private Geography $geography,
         private ClockInterface $clock,
+        private CountCache $counts,
     ) {}
 
     public function __invoke(User $user): DashboardData
@@ -56,11 +58,18 @@ final readonly class GetDashboard
             criteria: $criteria,
             profile: $profile,
             stats: [
-                'novos_24h' => $base(['descobertos_desde' => $now->subDay()])->count(),
-                'novos_7d' => $base(['descobertos_desde' => $now->subDays(7)])->count(),
-                'inscricoes_abertas' => $base(['status' => [ConcursoStatus::InscricoesAbertas->value]])->count(),
-                'prazos_semana' => $base(['prazo' => self::PRAZO_DIAS])->count(),
-                'a_confirmar' => $this->search->build(['tab' => ConcursoSearch::TAB_DESCONHECIDO], $criteria, $user->id)->count(),
+                // Contagens do perfil: cache até os dados mudarem (ou 5 min); "novos" mudam por hora.
+                ...$this->counts->remember(
+                    'dashboard:' . json_encode([$user->id, $criteria->toArray(), $now->format('Y-m-d H')]),
+                    [CountCache::CONCURSOS, "user:{$user->id}"],
+                    fn() => [
+                        'novos_24h' => $base(['descobertos_desde' => $now->subDay()])->count(),
+                        'novos_7d' => $base(['descobertos_desde' => $now->subDays(7)])->count(),
+                        'inscricoes_abertas' => $base(['status' => [ConcursoStatus::InscricoesAbertas->value]])->count(),
+                        'prazos_semana' => $base(['prazo' => self::PRAZO_DIAS])->count(),
+                        'a_confirmar' => $this->search->build(['tab' => ConcursoSearch::TAB_DESCONHECIDO], $criteria, $user->id)->count(),
+                    ],
+                ),
                 'favoritos' => $this->trackings->favoritesCount($user),
             ],
             prazos: $prazos,
