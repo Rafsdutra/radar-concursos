@@ -111,7 +111,9 @@ Custo zero: VM ARM da Oracle (até 4 vCPU / 24 GB, sem prazo), endereço `*.duck
    - *SSH keys*: cole a chave **pública** (`~/.ssh/id_ed25519.pub`).
    - *Boot volume*: até 200 GB entram no grátis (100 GB sobram).
 4. **Networking → Virtual cloud networks → (sua VCN) → Subnet → Default Security List → Add Ingress Rules**,
-   origem `0.0.0.0/0`: TCP 80, TCP 443 e UDP 443.
+   origem `0.0.0.0/0`: TCP 80, TCP 443 e UDP 443. A porta vai em **Destination Port Range**; deixe
+   *Source Port Range* vazio (com a porta no campo de origem, a coluna *Allows* mostra "ports: All" e o
+   Let's Encrypt falha com "Timeout during connect").
 5. Para a Oracle não recuperar a VM por ociosidade, considere converter a conta para *Pay As You Go*
    (continua sem custo dentro dos limites Always Free).
 
@@ -128,7 +130,8 @@ git init --bare -b main ~/radar.git
 git clone ~/radar.git ~/radar && cd ~/radar      # (ou git clone de um repositório privado)
 sudo bash scripts/provision.sh                    # firewall, Docker, swap, atualizações; depois saia e entre de novo
 cd ~/radar && ./scripts/init-env.sh               # gera o .env (domínio, e-mail, segredos, chaves do push)
-nano .env                                         # MAIL_PASSWORD = senha de app do Gmail
+                                                  # (libera leitura ao UID 1000 do container; o "ubuntu" da Oracle é 1001)
+nano .env                                         # MAIL_PASSWORD = senha de app do Gmail, SEM espaços
 COMPOSE="docker compose -f docker-compose.prod.yml --env-file .env"
 $COMPOSE build                                    # ~10–15 min na primeira vez
 $COMPOSE run --rm app php artisan migrate --seed --force   # mostra a senha do admin UMA vez

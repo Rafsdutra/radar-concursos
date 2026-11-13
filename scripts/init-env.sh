@@ -42,6 +42,15 @@ sed \
     -e "s|^REVERB_APP_SECRET=.*|REVERB_APP_SECRET=$(rand 40)|" \
     .env.production.example > .env
 chmod 600 .env
+# O PHP do container roda como UID 1000 (www-data). Se o seu usuário tiver outro UID (na Oracle, o
+# "ubuntu" é 1001), libera só leitura para ele via ACL; sem isso o Laravel ignora o .env.
+if [ "$(id -u)" != 1000 ]; then
+    if command -v setfacl >/dev/null; then
+        setfacl -m u:1000:r .env
+    else
+        echo "Aviso: instale o pacote acl e rode: setfacl -m u:1000:r .env" >&2
+    fi
+fi
 
 echo ".env criado para https://${domain}"
 echo "Falta preencher no .env: MAIL_PASSWORD (senha de app do Gmail, ou ajuste MAIL_* para outro SMTP)"
