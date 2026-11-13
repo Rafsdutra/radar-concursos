@@ -5,11 +5,12 @@ import Message from 'primevue/message';
 
 import CriteriaForm from '@/Components/CriteriaForm.vue';
 import AppLayout from '@/Layouts/AppLayout.vue';
+import { cloneProps } from '@/lib/clone';
 import type { CriteriaForm as Criteria, CriteriaOptions, MunicipioOption } from '@/types/concursos';
 
 const props = defineProps<{ criteria: Criteria; options: CriteriaOptions; municipios: MunicipioOption[] }>();
 
-const form = useForm({ criteria: structuredClone(props.criteria) });
+const form = useForm({ criteria: cloneProps(props.criteria) });
 
 function save(): void {
     form.put(route('admin.criteria.update'), { preserveScroll: true });

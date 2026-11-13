@@ -10,6 +10,7 @@ import { ref, watch } from 'vue';
 import CriteriaForm from '@/Components/CriteriaForm.vue';
 import FieldError from '@/Components/FieldError.vue';
 import AppLayout from '@/Layouts/AppLayout.vue';
+import { cloneProps } from '@/lib/clone';
 import { postJson } from '@/lib/http';
 import { money } from '@/lib/money';
 import type { CriteriaForm as Criteria, CriteriaOptions, MunicipioOption } from '@/types/concursos';
@@ -32,7 +33,7 @@ const props = defineProps<{
 
 const dialog = ref(false);
 const editing = ref<Profile | null>(null);
-const form = useForm({ nome: '', notify: true, is_default: false, criteria: structuredClone(props.defaults) });
+const form = useForm({ nome: '', notify: true, is_default: false, criteria: cloneProps(props.defaults) });
 const preview = ref<{ padrao: number; desconhecido: number } | null>(null);
 const previewLoading = ref(false);
 
@@ -43,7 +44,7 @@ function open(profile: Profile | null): void {
         nome: profile?.nome ?? '',
         notify: profile?.notify ?? true,
         is_default: profile?.is_default ?? false,
-        criteria: structuredClone(profile?.criteria ?? props.defaults),
+        criteria: cloneProps(profile?.criteria ?? props.defaults),
     });
     form.reset();
     preview.value = profile?.counts ?? null;
