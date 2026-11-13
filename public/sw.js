@@ -1,4 +1,4 @@
-/* Service worker do Radar de Concursos: recebe Web Push e abre o concurso ao tocar. */
+/* Service worker do EditalRadar: recebe Web Push e abre o concurso ao tocar. */
 
 self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', (event) => event.waitUntil(self.clients.claim()));
@@ -8,10 +8,10 @@ self.addEventListener('push', (event) => {
     try {
         payload = event.data ? event.data.json() : {};
     } catch {
-        payload = { title: 'Radar de Concursos', body: event.data ? event.data.text() : '' };
+        payload = { title: 'EditalRadar', body: event.data ? event.data.text() : '' };
     }
 
-    const title = payload.title || 'Radar de Concursos';
+    const title = payload.title || 'EditalRadar';
     const options = {
         body: payload.body || '',
         icon: payload.icon || '/icons/icon-192.png',

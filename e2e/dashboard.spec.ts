@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 
 import { ADMIN, login } from './helpers';
 
-test.describe('Radar de Concursos', () => {
+test.describe('EditalRadar', () => {
     test('login leva ao início com os números do perfil padrão', async ({ page }) => {
         await login(page);
         await expect(page.getByRole('heading', { name: 'Início' })).toBeVisible();

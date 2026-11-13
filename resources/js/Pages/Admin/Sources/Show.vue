@@ -42,9 +42,7 @@ function refresh(): void {
             <i class="pi pi-arrow-left text-xs" /> Fontes
         </Link>
 
-        <section
-            class="mb-4 flex flex-col gap-3 rounded-xl border border-surface-200 bg-surface-0 p-4 md:flex-row md:items-center md:justify-between dark:border-surface-800 dark:bg-surface-900"
-        >
+        <section class="card mb-4 flex flex-col gap-3 p-4 md:flex-row md:items-center md:justify-between">
             <div>
                 <div class="flex items-center gap-2">
                     <SourceStatusTag :source="source" />

@@ -10,7 +10,7 @@ x-app: &app
     dockerfile: docker/php/Dockerfile
     target: prod
     args:
-      VITE_APP_NAME: ${APP_NAME:-Radar de Concursos}
+      VITE_APP_NAME: ${APP_NAME:-EditalRadar}
       VITE_REVERB_APP_KEY: ${REVERB_APP_KEY}
       VITE_REVERB_HOST: ${APP_DOMAIN}
       VITE_REVERB_PORT: "443"
@@ -47,7 +47,7 @@ services:
       dockerfile: docker/php/Dockerfile
       target: web
       args:
-        VITE_APP_NAME: ${APP_NAME:-Radar de Concursos}
+        VITE_APP_NAME: ${APP_NAME:-EditalRadar}
         VITE_REVERB_APP_KEY: ${REVERB_APP_KEY}
         VITE_REVERB_HOST: ${APP_DOMAIN}
         VITE_REVERB_PORT: "443"

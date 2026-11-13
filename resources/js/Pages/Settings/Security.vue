@@ -7,15 +7,18 @@ import InputText from 'primevue/inputtext';
 import Message from 'primevue/message';
 import Password from 'primevue/password';
 import Tag from 'primevue/tag';
+import ToggleSwitch from 'primevue/toggleswitch';
 import { ref } from 'vue';
 
 import FieldError from '@/Components/FieldError.vue';
+import { useTheme } from '@/composables/useTheme';
 import AppLayout from '@/Layouts/AppLayout.vue';
 
 const props = defineProps<{ twoFactorEnabled: boolean; twoFactorConfirmed: boolean }>();
 
 const page = usePage();
 const user = page.props.auth.user!;
+const { isLight } = useTheme();
 
 // --- Perfil ---------------------------------------------------------------
 const profile = useForm({ name: user.name, email: user.email });
@@ -117,6 +120,21 @@ if (props.twoFactorEnabled && !props.twoFactorConfirmed) void loadSetup();
                             ><i class="pi pi-chart-line mr-2" />Filas (Horizon)</a
                         >
                     </nav>
+                </template>
+            </Card>
+
+            <Card class="shadow-none">
+                <template #title><span class="text-base">Aparência</span></template>
+                <template #content>
+                    <div class="flex items-center justify-between gap-4">
+                        <label for="light-theme" class="text-sm">
+                            <span class="block font-medium">Tema claro</span>
+                            <span class="text-surface-500"
+                                >O escuro é o padrão. A escolha fica salva neste navegador.</span
+                            >
+                        </label>
+                        <ToggleSwitch v-model="isLight" input-id="light-theme" />
+                    </div>
                 </template>
             </Card>
 

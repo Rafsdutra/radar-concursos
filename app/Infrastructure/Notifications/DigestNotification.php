@@ -28,7 +28,7 @@ final class DigestNotification extends Notification
     {
         $count = count($this->messages);
         $mail = (new MailMessage())
-            ->subject($count === 1 ? 'Radar de Concursos: 1 novidade' : "Radar de Concursos: {$count} novidades")
+            ->subject($count === 1 ? 'EditalRadar: 1 novidade' : "EditalRadar: {$count} novidades")
             ->greeting('Seu resumo diário');
 
         foreach ($this->messages as $m) {

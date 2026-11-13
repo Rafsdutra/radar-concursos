@@ -25,10 +25,7 @@ function save(): void {
                 para o perfil padrão de novos usuários. Ao salvar, todos os concursos são reclassificados em segundo
                 plano.
             </Message>
-            <form
-                class="rounded-xl border border-surface-200 bg-surface-0 p-4 dark:border-surface-800 dark:bg-surface-900"
-                @submit.prevent="save"
-            >
+            <form class="card p-4" @submit.prevent="save">
                 <CriteriaForm
                     v-model="form.criteria"
                     :options="options"

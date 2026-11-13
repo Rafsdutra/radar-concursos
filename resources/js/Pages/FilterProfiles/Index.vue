@@ -108,11 +108,7 @@ function summary(c: Criteria): string {
         </p>
 
         <ul class="grid gap-3 md:grid-cols-2">
-            <li
-                v-for="p in profiles"
-                :key="p.id"
-                class="flex flex-col gap-3 rounded-xl border border-surface-200 bg-surface-0 p-4 dark:border-surface-800 dark:bg-surface-900"
-            >
+            <li v-for="p in profiles" :key="p.id" class="card card-hover flex flex-col gap-3 p-4">
                 <div class="flex items-start justify-between gap-2">
                     <div>
                         <p class="font-medium">{{ p.nome }}</p>

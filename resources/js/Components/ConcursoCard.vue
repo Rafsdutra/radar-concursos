@@ -11,15 +11,18 @@ defineProps<{ concurso: ConcursoCard }>();
 </script>
 
 <template>
-    <article
-        class="relative flex flex-col gap-2 rounded-xl border border-surface-200 bg-surface-0 p-4 transition-shadow hover:shadow-md dark:border-surface-800 dark:bg-surface-900"
-        :class="{ 'border-l-4 border-l-primary': concurso.has_ti || concurso.has_tec_enfermagem }"
-    >
+    <article class="card card-hover relative flex flex-col gap-3 overflow-hidden p-4">
+        <!-- Área prioritária (TI / Téc. Enfermagem): faixa com o degradê da marca -->
+        <span
+            v-if="concurso.has_ti || concurso.has_tec_enfermagem"
+            class="bg-brand absolute inset-y-0 left-0 w-1"
+            aria-hidden="true"
+        />
         <div class="flex items-start gap-2">
             <div class="min-w-0 flex-1">
                 <Link
                     :href="route('concursos.show', concurso.id)"
-                    class="line-clamp-2 font-medium after:absolute after:inset-0 hover:underline"
+                    class="line-clamp-2 font-display font-semibold after:absolute after:inset-0 hover:text-primary"
                 >
                     {{ concurso.orgao }}
                 </Link>
@@ -76,19 +79,29 @@ defineProps<{ concurso: ConcursoCard }>();
             </li>
         </ul>
 
-        <dl class="mt-auto grid grid-cols-3 gap-2 border-t border-surface-100 pt-2 text-xs dark:border-surface-800">
-            <div>
-                <dt class="text-surface-500">Salário até</dt>
-                <dd class="font-medium">{{ money(concurso.salario_max, true) }}</dd>
-            </div>
-            <div>
-                <dt class="text-surface-500">Vagas</dt>
-                <dd class="font-medium">{{ concurso.vagas_total ?? '—' }}</dd>
-            </div>
-            <div>
-                <dt class="text-surface-500">Inscrições até</dt>
-                <dd class="font-medium">{{ date(concurso.inscricao_fim) }}</dd>
-            </div>
-        </dl>
+        <div
+            class="mt-auto flex items-end justify-between gap-3 border-t border-surface-100 pt-3 dark:border-surface-800"
+        >
+            <dl class="flex gap-4 text-xs">
+                <div>
+                    <dt class="text-surface-500">Vagas</dt>
+                    <dd class="font-semibold tabular-nums">{{ concurso.vagas_total ?? '—' }}</dd>
+                </div>
+                <div>
+                    <dt class="text-surface-500">Inscrições até</dt>
+                    <dd class="font-semibold tabular-nums">{{ date(concurso.inscricao_fim) }}</dd>
+                </div>
+            </dl>
+            <p class="text-right leading-tight">
+                <span v-if="concurso.salario_max != null" class="block text-[11px] text-surface-500">até</span>
+                <span
+                    v-if="concurso.salario_max != null"
+                    class="font-display text-lg font-bold text-primary tabular-nums"
+                >
+                    {{ money(concurso.salario_max, true) }}
+                </span>
+                <span v-else class="text-xs text-surface-500">Salário a confirmar</span>
+            </p>
+        </div>
     </article>
 </template>

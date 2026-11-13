@@ -71,9 +71,7 @@ function eventDetail(e: ConcursoDetail['events'][number]): string | null {
         <div class="grid gap-4 lg:grid-cols-[1fr_20rem]">
             <div class="flex min-w-0 flex-col gap-4">
                 <!-- Cabeçalho -->
-                <section
-                    class="rounded-xl border border-surface-200 bg-surface-0 p-4 dark:border-surface-800 dark:bg-surface-900"
-                >
+                <section class="card p-4">
                     <div class="flex items-start gap-2">
                         <div class="min-w-0 flex-1">
                             <h2 class="text-lg font-semibold">{{ c.orgao }}</h2>
@@ -119,9 +117,7 @@ function eventDetail(e: ConcursoDetail['events'][number]): string | null {
                 </Message>
 
                 <!-- Cargos -->
-                <section
-                    class="rounded-xl border border-surface-200 bg-surface-0 p-4 dark:border-surface-800 dark:bg-surface-900"
-                >
+                <section class="card p-4">
                     <h3 class="mb-1 font-semibold">Cargos</h3>
                     <p class="mb-3 text-xs text-surface-500">
                         {{ compativeis.length }} de {{ c.cargos.length }} compatível(is) com o perfil
@@ -181,9 +177,7 @@ function eventDetail(e: ConcursoDetail['events'][number]): string | null {
                 </section>
 
                 <!-- Linha do tempo -->
-                <section
-                    class="rounded-xl border border-surface-200 bg-surface-0 p-4 dark:border-surface-800 dark:bg-surface-900"
-                >
+                <section class="card p-4">
                     <h3 class="mb-3 font-semibold">Linha do tempo</h3>
                     <ol class="relative flex flex-col gap-3 border-l border-surface-200 pl-4 dark:border-surface-700">
                         <li v-for="e in c.events" :key="e.id" class="relative">
@@ -203,9 +197,7 @@ function eventDetail(e: ConcursoDetail['events'][number]): string | null {
 
             <!-- Lateral -->
             <div class="flex flex-col gap-4">
-                <section
-                    class="rounded-xl border border-surface-200 bg-surface-0 p-4 dark:border-surface-800 dark:bg-surface-900"
-                >
+                <section class="card p-4">
                     <h3 class="mb-3 font-semibold">Datas e valores</h3>
                     <dl class="grid grid-cols-2 gap-x-3 gap-y-2 text-sm">
                         <dt class="text-surface-500">Inscrições</dt>
@@ -266,9 +258,7 @@ function eventDetail(e: ConcursoDetail['events'][number]): string | null {
                     </div>
                 </section>
 
-                <section
-                    class="rounded-xl border border-surface-200 bg-surface-0 p-4 dark:border-surface-800 dark:bg-surface-900"
-                >
+                <section class="card p-4">
                     <h3 class="mb-3 font-semibold">Meu acompanhamento</h3>
                     <SelectButton
                         :model-value="statusPessoal"
@@ -293,9 +283,7 @@ function eventDetail(e: ConcursoDetail['events'][number]): string | null {
                     </div>
                 </section>
 
-                <section
-                    class="rounded-xl border border-surface-200 bg-surface-0 p-4 dark:border-surface-800 dark:bg-surface-900"
-                >
+                <section class="card p-4">
                     <h3 class="mb-3 font-semibold">Documentos e fontes</h3>
                     <ul class="flex flex-col gap-2 text-sm">
                         <li v-for="d in c.documents" :key="d.id">

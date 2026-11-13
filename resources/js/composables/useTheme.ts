@@ -1,35 +1,29 @@
-import { ref } from 'vue';
+import { computed, ref } from 'vue';
 
-type ThemeMode = 'light' | 'dark' | 'system';
+type ThemeMode = 'light' | 'dark';
 
 const STORAGE_KEY = 'theme';
 const mode = ref<ThemeMode>(readStored());
 
+/** Escuro é o padrão; o claro só vale se o usuário escolheu (mesma regra do script no app.blade.php). */
 function readStored(): ThemeMode {
     try {
-        const v = localStorage.getItem(STORAGE_KEY);
-        return v === 'light' || v === 'dark' ? v : 'system';
+        return localStorage.getItem(STORAGE_KEY) === 'light' ? 'light' : 'dark';
     } catch {
-        return 'system';
+        return 'dark';
     }
 }
 
-function systemPrefersDark(): boolean {
-    return window.matchMedia('(prefers-color-scheme: dark)').matches;
-}
-
 function apply(): void {
-    const dark = mode.value === 'dark' || (mode.value === 'system' && systemPrefersDark());
-    document.documentElement.classList.toggle('dark', dark);
+    document.documentElement.classList.toggle('dark', mode.value === 'dark');
 }
 
-/** Tema claro/escuro/sistema, persistido no navegador e aplicado via classe `.dark`. */
+/** Tema claro/escuro, persistido no navegador e aplicado via classe `.dark`. */
 export function useTheme() {
     function setMode(next: ThemeMode): void {
         mode.value = next;
         try {
-            if (next === 'system') localStorage.removeItem(STORAGE_KEY);
-            else localStorage.setItem(STORAGE_KEY, next);
+            localStorage.setItem(STORAGE_KEY, next);
         } catch {
             // armazenamento indisponível (aba privada) — só aplica em memória
         }
@@ -37,13 +31,13 @@ export function useTheme() {
     }
 
     function toggle(): void {
-        const isDark = document.documentElement.classList.contains('dark');
-        setMode(isDark ? 'light' : 'dark');
+        setMode(mode.value === 'dark' ? 'light' : 'dark');
     }
 
-    return { mode, setMode, toggle };
-}
+    const isLight = computed({
+        get: () => mode.value === 'light',
+        set: (light: boolean) => setMode(light ? 'light' : 'dark'),
+    });
 
-window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
-    if (mode.value === 'system') apply();
-});
+    return { mode, isLight, setMode, toggle };
+}

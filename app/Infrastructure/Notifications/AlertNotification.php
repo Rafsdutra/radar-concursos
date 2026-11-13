@@ -72,7 +72,7 @@ final class AlertNotification extends Notification
             ->line($this->message->title)
             ->line($this->message->body)
             ->action('Ver no Radar', $this->url($this->message->path))
-            ->line('Você recebe este e-mail pelas suas preferências de notificação no Radar de Concursos.');
+            ->line('Você recebe este e-mail pelas suas preferências de notificação no EditalRadar.');
     }
 
     private function url(string $path): string

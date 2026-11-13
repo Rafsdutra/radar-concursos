@@ -72,7 +72,7 @@ it('envia e-mail e resumo pelos canais do Laravel', function () {
     Notification::assertSentTo($this->user, AlertNotification::class, fn(AlertNotification $n, array $channels) => $channels === ['mail']
         && str_contains((string) $n->toMail($this->user)->actionUrl, '/concursos/1'));
     Notification::assertSentTo($this->user, DigestNotification::class, fn(DigestNotification $n) => count($n->messages) === 2
-        && $n->toMail($this->user)->subject === 'Radar de Concursos: 2 novidades');
+        && $n->toMail($this->user)->subject === 'EditalRadar: 2 novidades');
 });
 
 it('salva as preferências por canal, silêncio, resumo e lembretes', function () {

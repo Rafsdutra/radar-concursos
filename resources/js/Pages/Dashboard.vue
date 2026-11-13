@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Link } from '@inertiajs/vue3';
+import { Link, usePage } from '@inertiajs/vue3';
 import { computed } from 'vue';
 
 import ConcursoCard from '@/Components/ConcursoCard.vue';
@@ -60,30 +60,36 @@ const cards = computed(() => [
     },
 ]);
 
+const page = usePage();
+const firstName = computed(() => (page.props.auth.user?.name ?? '').trim().split(/\s+/)[0] ?? '');
+
 const maxUf = computed(() => Math.max(1, ...props.porUf.map((u) => u.total)));
 </script>
 
 <template>
     <AppLayout title="Início">
-        <p v-if="profile" class="mb-3 text-sm text-surface-500">
-            Números do perfil <strong class="text-surface-700 dark:text-surface-200">{{ profile.nome }}</strong> ·
-            <Link :href="route('filter-profiles.index')" class="text-primary hover:underline">editar perfis</Link>
-        </p>
+        <div class="mb-5">
+            <h2 class="text-2xl font-semibold md:text-3xl">
+                Olá<template v-if="firstName"
+                    >, <span class="text-brand">{{ firstName }}</span></template
+                >
+            </h2>
+            <p v-if="profile" class="mt-1 text-sm text-surface-500">
+                Números do perfil <strong class="text-surface-700 dark:text-surface-200">{{ profile.nome }}</strong> ·
+                <Link :href="route('filter-profiles.index')" class="text-primary hover:underline">editar perfis</Link>
+            </p>
+        </div>
 
         <section class="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-6">
-            <Link
-                v-for="c in cards"
-                :key="c.label"
-                :href="c.href"
-                class="rounded-xl border border-surface-200 bg-surface-0 p-4 transition-shadow hover:shadow-md dark:border-surface-800 dark:bg-surface-900"
-            >
-                <div class="flex items-start justify-between">
-                    <div>
-                        <p class="text-xs text-surface-500 dark:text-surface-400">{{ c.label }}</p>
-                        <p class="mt-1 text-2xl font-semibold tabular-nums">{{ c.value }}</p>
-                    </div>
-                    <i :class="c.icon" class="text-primary" />
-                </div>
+            <Link v-for="c in cards" :key="c.label" :href="c.href" class="card card-hover p-4">
+                <span
+                    class="mb-3 flex size-9 items-center justify-center rounded-xl bg-primary/12 text-primary"
+                    aria-hidden="true"
+                >
+                    <i :class="c.icon" />
+                </span>
+                <p class="font-display text-2xl font-bold tabular-nums">{{ c.value }}</p>
+                <p class="mt-0.5 text-xs text-surface-500 dark:text-surface-400">{{ c.label }}</p>
             </Link>
         </section>
 
@@ -123,9 +129,7 @@ const maxUf = computed(() => Math.max(1, ...props.porUf.map((u) => u.total)));
                 </section>
             </div>
 
-            <section
-                class="h-fit rounded-xl border border-surface-200 bg-surface-0 p-4 dark:border-surface-800 dark:bg-surface-900"
-            >
+            <section class="card h-fit p-4">
                 <h2 class="mb-3 font-semibold">Compatíveis por UF</h2>
                 <ul class="flex flex-col gap-3">
                     <li v-for="u in porUf" :key="u.uf">
@@ -140,7 +144,7 @@ const maxUf = computed(() => Math.max(1, ...props.porUf.map((u) => u.total)));
                             <span class="w-16 font-medium">{{ u.uf === 'BR' ? 'Nacional' : u.uf }}</span>
                             <span class="h-2 flex-1 overflow-hidden rounded-full bg-surface-100 dark:bg-surface-800">
                                 <span
-                                    class="block h-full rounded-full bg-primary"
+                                    class="bg-brand block h-full rounded-full"
                                     :style="{ width: `${(u.total / maxUf) * 100}%` }"
                                 />
                             </span>

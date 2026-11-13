@@ -30,11 +30,7 @@ function toggle(source: SourceRow, ativa: boolean): void {
 <template>
     <AppLayout title="Fontes">
         <ul class="grid gap-3 lg:grid-cols-2">
-            <li
-                v-for="s in sources"
-                :key="s.id"
-                class="flex flex-col gap-3 rounded-xl border border-surface-200 bg-surface-0 p-4 dark:border-surface-800 dark:bg-surface-900"
-            >
+            <li v-for="s in sources" :key="s.id" class="card flex flex-col gap-3 p-4">
                 <div class="flex items-start justify-between gap-3">
                     <div class="min-w-0">
                         <Link :href="route('admin.sources.show', s.id)" class="font-medium hover:underline">

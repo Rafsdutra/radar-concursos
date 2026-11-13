@@ -1,7 +1,8 @@
+import '@fontsource-variable/manrope';
+import '@fontsource-variable/sora';
 import '../css/app.css';
 
 import { createInertiaApp } from '@inertiajs/vue3';
-import Aura from '@primeuix/themes/aura';
 import PrimeVue from 'primevue/config';
 import ConfirmationService from 'primevue/confirmationservice';
 import ToastService from 'primevue/toastservice';
@@ -12,8 +13,9 @@ import { ZiggyVue } from 'ziggy-js';
 import { setupEcho } from './lib/echo';
 import { ptBR } from './lib/primevue-pt-br';
 import { registerServiceWorker } from './lib/push';
+import { BRAND_COLOR, EditalRadarTheme } from './lib/theme';
 
-const appName = import.meta.env.VITE_APP_NAME || 'Radar de Concursos';
+const appName = import.meta.env.VITE_APP_NAME || 'EditalRadar';
 
 setupEcho();
 registerServiceWorker();
@@ -32,7 +34,7 @@ void createInertiaApp({
             .use(ZiggyVue)
             .use(PrimeVue, {
                 theme: {
-                    preset: Aura,
+                    preset: EditalRadarTheme,
                     options: { darkModeSelector: '.dark', cssLayer: false },
                 },
                 locale: ptBR,
@@ -43,5 +45,5 @@ void createInertiaApp({
             .directive('tooltip', Tooltip)
             .mount(el);
     },
-    progress: { color: '#10b981' },
+    progress: { color: BRAND_COLOR },
 });

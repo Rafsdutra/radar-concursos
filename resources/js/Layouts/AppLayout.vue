@@ -4,8 +4,9 @@ import Button from 'primevue/button';
 import OverlayBadge from 'primevue/overlaybadge';
 import Toast from 'primevue/toast';
 import { useToast } from 'primevue/usetoast';
-import { computed, onMounted, watch } from 'vue';
+import { computed, onMounted, ref, watch } from 'vue';
 
+import AppLogo from '@/Components/AppLogo.vue';
 import { useTheme } from '@/composables/useTheme';
 import { onAlert } from '@/lib/realtime';
 
@@ -13,7 +14,28 @@ defineProps<{ title: string }>();
 
 const page = usePage();
 const toast = useToast();
-const { toggle: toggleTheme } = useTheme();
+const { mode: themeMode, toggle: toggleTheme } = useTheme();
+
+// Menu lateral recolhível (desktop): fechado mostra só os ícones; a escolha fica no navegador.
+const SIDEBAR_KEY = 'sidebar-collapsed';
+const collapsed = ref(readCollapsed());
+
+function readCollapsed(): boolean {
+    try {
+        return localStorage.getItem(SIDEBAR_KEY) === '1';
+    } catch {
+        return false;
+    }
+}
+
+function toggleSidebar(): void {
+    collapsed.value = !collapsed.value;
+    try {
+        localStorage.setItem(SIDEBAR_KEY, collapsed.value ? '1' : '0');
+    } catch {
+        // armazenamento indisponível — vale só nesta página
+    }
+}
 
 const user = computed(() => page.props.auth.user);
 
@@ -92,41 +114,55 @@ watch(
     <Toast position="top-center" />
 
     <div class="flex min-h-dvh">
-        <!-- Sidebar (desktop) -->
+        <!-- Sidebar (desktop), recolhível -->
         <aside
-            class="sticky top-0 hidden h-dvh w-60 shrink-0 flex-col border-r border-surface-200 bg-surface-0 p-4 md:flex dark:border-surface-800 dark:bg-surface-900"
+            class="sticky top-0 hidden h-dvh shrink-0 flex-col border-r border-surface-200 bg-surface-0 py-4 transition-[width] duration-200 md:flex dark:border-surface-800 dark:bg-surface-900"
+            :class="collapsed ? 'w-[4.5rem] px-3' : 'w-64 px-4'"
         >
-            <Link :href="route('dashboard')" class="mb-6 flex items-center gap-2 px-2 font-semibold">
-                <span class="flex size-8 items-center justify-center rounded-lg bg-primary text-primary-contrast">
-                    <i class="pi pi-wifi text-sm" />
+            <Link
+                :href="route('dashboard')"
+                class="mb-6 flex items-center gap-3"
+                :class="collapsed ? 'justify-center' : 'px-1'"
+                :aria-label="page.props.appName"
+            >
+                <AppLogo />
+                <span v-if="!collapsed" class="truncate font-display text-lg font-semibold">
+                    {{ page.props.appName }}
                 </span>
-                {{ page.props.appName }}
             </Link>
             <nav class="flex flex-1 flex-col gap-1">
                 <Link
                     v-for="item in visibleNav"
                     :key="item.route"
+                    v-tooltip.right="collapsed ? item.label : undefined"
                     :href="route(item.route)"
-                    class="flex items-center gap-3 rounded-lg px-3 py-2 text-sm transition-colors"
-                    :class="
+                    :aria-label="collapsed ? item.label : undefined"
+                    class="relative flex items-center gap-3 rounded-xl py-2.5 text-sm transition-colors"
+                    :class="[
+                        collapsed ? 'justify-center px-0' : 'px-3',
                         isActive(item)
-                            ? 'bg-primary/10 font-medium text-primary'
-                            : 'text-surface-600 hover:bg-surface-100 dark:text-surface-300 dark:hover:bg-surface-800'
-                    "
+                            ? 'bg-primary/12 font-semibold text-primary before:absolute before:inset-y-2 before:left-0 before:w-1 before:rounded-full before:bg-primary'
+                            : 'text-surface-600 hover:bg-surface-100 hover:text-surface-900 dark:text-surface-300 dark:hover:bg-surface-800 dark:hover:text-surface-0',
+                    ]"
                 >
-                    <i :class="item.icon" />
-                    {{ item.label }}
+                    <i :class="item.icon" class="text-base" />
+                    <span v-if="!collapsed">{{ item.label }}</span>
                 </Link>
             </nav>
             <div class="border-t border-surface-200 pt-3 text-sm dark:border-surface-800">
-                <p class="truncate px-2 font-medium">{{ user?.name }}</p>
-                <p class="truncate px-2 text-xs text-surface-500">{{ user?.email }}</p>
+                <template v-if="!collapsed">
+                    <p class="truncate px-2 font-semibold">{{ user?.name }}</p>
+                    <p class="truncate px-2 text-xs text-surface-500">{{ user?.email }}</p>
+                </template>
                 <Button
-                    label="Sair"
+                    v-tooltip.right="collapsed ? 'Sair' : undefined"
+                    :label="collapsed ? undefined : 'Sair'"
                     icon="pi pi-sign-out"
                     text
                     size="small"
-                    class="mt-2 w-full justify-start"
+                    aria-label="Sair"
+                    class="mt-2 w-full"
+                    :class="collapsed ? '!justify-center' : '!justify-start'"
                     @click="logout"
                 />
             </div>
@@ -135,17 +171,28 @@ watch(
         <div class="flex min-w-0 flex-1 flex-col">
             <!-- Top bar -->
             <header
-                class="safe-top sticky top-0 z-20 border-b border-surface-200 bg-surface-0/90 backdrop-blur dark:border-surface-800 dark:bg-surface-900/90"
+                class="safe-top sticky top-0 z-20 border-b border-surface-200 bg-surface-0/85 backdrop-blur dark:border-surface-800 dark:bg-surface-950/80"
             >
                 <div class="flex h-14 items-center gap-2 px-4">
-                    <h1 class="flex-1 truncate text-base font-semibold">{{ title }}</h1>
-                    <slot name="actions" />
                     <Button
-                        icon="pi pi-moon"
+                        :icon="collapsed ? 'pi pi-bars' : 'pi pi-align-left'"
                         text
                         rounded
                         severity="secondary"
-                        aria-label="Alternar tema"
+                        class="hidden md:inline-flex"
+                        :aria-label="collapsed ? 'Abrir menu' : 'Fechar menu'"
+                        :aria-expanded="!collapsed"
+                        @click="toggleSidebar"
+                    />
+                    <span class="md:hidden"><AppLogo /></span>
+                    <h1 class="flex-1 truncate text-base font-semibold">{{ title }}</h1>
+                    <slot name="actions" />
+                    <Button
+                        :icon="themeMode === 'dark' ? 'pi pi-sun' : 'pi pi-moon'"
+                        text
+                        rounded
+                        severity="secondary"
+                        :aria-label="themeMode === 'dark' ? 'Usar tema claro' : 'Usar tema escuro'"
                         @click="toggleTheme"
                     />
                     <Link :href="route('notifications.index')" aria-label="Notificações">
@@ -171,6 +218,7 @@ watch(
     <!-- Bottom nav (mobile / PWA) -->
     <nav
         class="safe-bottom fixed inset-x-0 bottom-0 z-20 border-t border-surface-200 bg-surface-0/95 backdrop-blur md:hidden dark:border-surface-800 dark:bg-surface-900/95"
+        aria-label="Navegação principal"
     >
         <div class="grid" :style="{ gridTemplateColumns: `repeat(${mobileNav.length}, minmax(0, 1fr))` }">
             <Link
@@ -178,7 +226,7 @@ watch(
                 :key="item.route"
                 :href="route(item.route)"
                 class="flex flex-col items-center gap-1 py-2 text-xs"
-                :class="isActive(item) ? 'text-primary' : 'text-surface-500'"
+                :class="isActive(item) ? 'font-semibold text-primary' : 'text-surface-500'"
             >
                 <i :class="item.icon" class="text-lg" />
                 {{ item.label }}

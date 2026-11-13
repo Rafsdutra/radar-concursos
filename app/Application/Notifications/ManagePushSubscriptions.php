@@ -52,7 +52,7 @@ final readonly class ManagePushSubscriptions
             $this->sender->send($user, new AlertMessage(
                 type: NotificationType::NovoConcurso,
                 reference: 'teste',
-                title: 'Teste do Radar de Concursos',
+                title: 'Teste do EditalRadar',
                 body: 'Se você está lendo isto, o push está funcionando.',
                 path: '/notificacoes',
             ), NotificationChannel::WebPush);
