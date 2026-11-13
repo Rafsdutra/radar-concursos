@@ -109,6 +109,24 @@ services:
       postgres: { condition: service_healthy }
     restart: unless-stopped
 
+  # Cópia dos dumps fora do servidor (opcional): COMPOSE_PROFILES=offsite e o remote "offsite" em
+  # docker/rclone/rclone.conf (Oracle Object Storage via S3, Backblaze B2, Google Drive...).
+  # Mantém 30 dias no destino. Ver README → Deploy → Backup fora do servidor.
+  offsite:
+    image: rclone/rclone:1.68.2
+    profiles: [offsite]
+    volumes:
+      - ./storage/backups:/backups:ro
+      - ./docker/rclone:/config/rclone
+    entrypoint: >
+      sh -c 'while true; do
+        sleep 3600;
+        rclone copy /backups offsite:${BACKUP_REMOTE_PATH:-radar-backups} --include "*.dump" &&
+        rclone delete offsite:${BACKUP_REMOTE_PATH:-radar-backups} --min-age 30d;
+        sleep 82800; done'
+    depends_on: [backup]
+    restart: unless-stopped
+
 volumes:
   storage:
   pgdata:

@@ -33,3 +33,6 @@ Thumbs.db
 /playwright-report/
 /test-results/
 /blob-report/
+
+# Credenciais do rclone (backup fora do servidor)
+/docker/rclone/rclone.conf

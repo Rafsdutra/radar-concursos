@@ -83,7 +83,7 @@ PSR-12) via Pint, `declare(strict_types=1)` obrigatório; análise estática com
 
 ## Deploy (produção)
 
-Uma VPS pequena (2 vCPU / 2–4 GB) com Docker dá conta. Tudo sobe com `docker-compose.prod.yml`:
+Uma VPS pequena (2 vCPU / 2–4 GB) com Docker dá conta (x86 ou ARM). Tudo sobe com `docker-compose.prod.yml`:
 
 | Serviço | Papel |
 |---|---|
@@ -93,28 +93,70 @@ Uma VPS pequena (2 vCPU / 2–4 GB) com Docker dá conta. Tudo sobe com `docker-
 | `horizon` / `scheduler` / `reverb` | filas, agendamento e tempo real (mesma imagem do `app`) |
 | `postgres` / `redis` | sem portas públicas |
 | `backup` | `pg_dump` diário em `storage/backups/` (mantém 14 dias) |
+| `offsite` | opcional (perfil `offsite`): copia os dumps para fora do servidor com rclone |
 
-Primeiro deploy:
+### Opção gratuita: Oracle Cloud "Always Free" + DuckDNS
+
+Custo zero: VM ARM da Oracle (até 4 vCPU / 24 GB, sem prazo), endereço `*.duckdns.org` com HTTPS
+(exigido pelo push), e-mail pelo SMTP do Gmail, monitoramento no UptimeRobot/Healthchecks.io.
+
+**1. Conta e VM (painel da Oracle)**
+1. Crie a conta em cloud.oracle.com ("Start for free"). Escolha a *home region* **Brazil East (São Paulo)**:
+   ela não muda depois e os recursos grátis só existem nela. O cartão é só verificação.
+2. No seu computador, gere uma chave SSH se ainda não tiver: `ssh-keygen -t ed25519`.
+3. **Compute → Instances → Create instance**:
+   - *Image*: Canonical Ubuntu 24.04. *Shape*: Ampere **VM.Standard.A1.Flex**, 4 OCPU e 24 GB
+     (se der "out of capacity", tente 2 OCPU/12 GB ou outro horário).
+   - *Networking*: crie uma VCN nova com sub-rede pública e "Assign a public IPv4 address".
+   - *SSH keys*: cole a chave **pública** (`~/.ssh/id_ed25519.pub`).
+   - *Boot volume*: até 200 GB entram no grátis (100 GB sobram).
+4. **Networking → Virtual cloud networks → (sua VCN) → Subnet → Default Security List → Add Ingress Rules**,
+   origem `0.0.0.0/0`: TCP 80, TCP 443 e UDP 443.
+5. Para a Oracle não recuperar a VM por ociosidade, considere converter a conta para *Pay As You Go*
+   (continua sem custo dentro dos limites Always Free).
+
+**2. Endereço (DuckDNS)**: entre em duckdns.org, crie um subdomínio (ex.: `meu-radar`) e preencha o IP
+público da VM. O IP fica o mesmo enquanto a VM existir; se recriá-la, atualize lá.
+
+**3. Servidor**
 
 ```bash
-git clone <repo> radar && cd radar
-cp .env.example .env
-# Edite: APP_ENV=production, APP_DEBUG=false, APP_URL=https://seu-dominio, APP_DOMAIN=seu-dominio,
-# ACME_EMAIL, DB_PASSWORD forte, REVERB_APP_KEY/SECRET aleatórios, REVERB_HOST=reverb,
-# MAIL_* (SMTP/Resend/SES), SCRAPER_CONTACT, ADMIN_EMAIL/ADMIN_PASSWORD.
+ssh ubuntu@IP_DA_VM
+# enviar o código (sem GitHub): no servidor, crie um repositório vazio...
+git init --bare -b main ~/radar.git
+#   ...e no SEU computador: git remote add producao ubuntu@IP_DA_VM:radar.git && git push producao main
+git clone ~/radar.git ~/radar && cd ~/radar      # (ou git clone de um repositório privado)
+sudo bash scripts/provision.sh                    # firewall, Docker, swap, atualizações; depois saia e entre de novo
+cd ~/radar && ./scripts/init-env.sh               # gera o .env (domínio, e-mail, segredos, chaves do push)
+nano .env                                         # MAIL_PASSWORD = senha de app do Gmail
 COMPOSE="docker compose -f docker-compose.prod.yml --env-file .env"
-$COMPOSE build
-$COMPOSE run --rm app php artisan key:generate --force
-$COMPOSE run --rm app php artisan webpush:vapid --force
-$COMPOSE run --rm app php artisan migrate --seed --force
+$COMPOSE build                                    # ~10–15 min na primeira vez
+$COMPOSE run --rm app php artisan migrate --seed --force   # mostra a senha do admin UMA vez
 $COMPOSE up -d
 $COMPOSE run --rm app php artisan concursos:backfill --queue
 ```
 
-O DNS do domínio precisa apontar para a VPS antes de subir o Caddy (ele emite o certificado na hora).
-Atualizações: `./scripts/deploy.sh` (pull, build, migrate, sobe e reinicia os workers do Horizon).
-Restaurar um backup: `pg_restore -h localhost -U radar -d radar --clean storage/backups/radar-AAAA-MM-DD.dump`
-(dentro do container `postgres`).
+Abra `https://meu-radar.duckdns.org`, entre como admin e, em cada celular, **Notificações → Preferências →
+Ativar push** (no iPhone, antes adicione o Radar à Tela de Início).
+
+**4. Monitoramento (grátis)**
+- **UptimeRobot**: monitor HTTP em `https://<domínio>/up` (avisa se o site cair).
+- **Healthchecks.io**: crie um check com período de 10 min e tolerância de 15 min, cole a URL de ping em
+  `HEALTHCHECK_PING_URL` no `.env` e rode `$COMPOSE up -d --force-recreate scheduler`. Sem ping = agendador
+  parado (o ping vai junto da rodada de coleta a cada 10 min).
+
+**5. Backup fora do servidor (opcional)**: crie um bucket privado `radar-backups` em Object Storage, gere uma
+*Customer secret key* (menu do perfil), copie `docker/rclone/rclone.conf.example` para
+`docker/rclone/rclone.conf`, preencha e ative com `COMPOSE_PROFILES=offsite` no `.env` + `$COMPOSE up -d`.
+O serviço `offsite` envia os dumps diários e mantém 30 dias no destino (qualquer remote do rclone serve).
+
+### Atualizações e manutenção
+
+- Publicar: `git push producao main` no seu computador e `./scripts/deploy.sh` no servidor (pull, build,
+  migrate, sobe e reinicia os workers do Horizon).
+- Restaurar um backup: `pg_restore -h localhost -U radar -d radar --clean storage/backups/radar-AAAA-MM-DD.dump`
+  (dentro do container `postgres`).
+- O DNS precisa apontar para a VM antes de subir o Caddy (ele emite o certificado na hora).
 
 Observações:
 - As variáveis `VITE_REVERB_*` entram no bundle no build: mudou o domínio, rode o build de novo.

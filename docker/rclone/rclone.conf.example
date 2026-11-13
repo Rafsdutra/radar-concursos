@@ -1,0 +1,12 @@
+# Copie para rclone.conf (fora do git) e preencha. Exemplo: Oracle Object Storage (API compatível com S3).
+# Painel da Oracle: Perfil > Customer secret keys > Gerar (access key + secret);
+# namespace em Object Storage > Bucket > Detalhes. Crie antes um bucket privado "radar-backups".
+[offsite]
+type = s3
+provider = Other
+access_key_id = <ACCESS_KEY>
+secret_access_key = <SECRET_KEY>
+region = sa-saopaulo-1
+endpoint = https://<NAMESPACE>.compat.objectstorage.sa-saopaulo-1.oraclecloud.com
+force_path_style = true
+no_check_bucket = true

@@ -75,7 +75,10 @@ Artisan::command('concursos:prune-versions {--days=180}', function () {
 })->purpose('Remove snapshots antigos de concursos');
 
 // --- Agendamento (America/Sao_Paulo) ---------------------------------------
-Schedule::command('sources:dispatch-due')->everyTenMinutes()->withoutOverlapping();
+// O ping de monitoramento (HEALTHCHECK_PING_URL) vai junto da rodada principal: sem ping = agendador parado.
+$heartbeat = (string) config('radar.monitoring.heartbeat_url');
+Schedule::command('sources:dispatch-due')->everyTenMinutes()->withoutOverlapping()
+    ->pingOnSuccessIf($heartbeat !== '', $heartbeat);
 Schedule::command('sources:dispatch-due --daily')->dailyAt('07:30');
 Schedule::command('sources:dispatch-due --recheck')->dailyAt('05:00');
 Schedule::command('concursos:refresh-status')->dailyAt('00:10');

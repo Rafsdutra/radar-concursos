@@ -53,4 +53,10 @@ return [
     'e2e' => [
         'password' => env('E2E_PASSWORD', 'e2e-senha-de-teste'),
     ],
+
+    // Monitoramento externo: URL de ping (ex.: Healthchecks.io) chamada a cada rodada do agendador.
+    // Se o scheduler ou o Horizon pararem, o serviço avisa por e-mail.
+    'monitoring' => [
+        'heartbeat_url' => env('HEALTHCHECK_PING_URL'),
+    ],
 ];

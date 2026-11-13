@@ -13,3 +13,9 @@ storage/framework/sessions/*
 storage/framework/views/*
 playwright-report
 test-results
+.env.*
+!.env.example
+!.env.production.example
+docker/rclone/rclone.conf
+storage/app/private/*
+storage/app/tmp/*
