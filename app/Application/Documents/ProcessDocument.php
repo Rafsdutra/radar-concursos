@@ -11,7 +11,6 @@ use App\Application\Collection\ProcessCollectedConcurso;
 use App\Application\Contracts\DocumentFetcher;
 use App\Application\Contracts\DocumentTextExtractor;
 use App\Application\Contracts\EditalParser;
-use App\Application\Contracts\JobScheduler;
 use App\Domain\Enums\DataAuthority;
 use App\Domain\Enums\DocumentType;
 use App\Domain\Enums\SourceType;
@@ -41,7 +40,6 @@ final readonly class ProcessDocument
         private DocumentTextExtractor $text,
         private EditalParser $parser,
         private ProcessCollectedConcurso $processor,
-        private JobScheduler $jobs,
         private ClockInterface $clock,
         private LoggerInterface $logger,
         private bool $llmEnabled = false,
@@ -84,6 +82,11 @@ final readonly class ProcessDocument
         }
         $doc->fill(['texto' => $extracted->text, 'extractor' => $extracted->extractor, 'processed_at' => $now]);
         if ($extracted->isEmpty()) {
+            // PDF escaneado: as regras não têm o que ler, mas o LLM lê o PDF (imagem das páginas).
+            if ($this->queueForLlm($doc, LlmRequest::INPUT_PDF, $fetched->isPdf())) {
+                return $this->finish($doc, 'failed', 'Documento sem texto extraível (PDF escaneado?); enviado para a leitura do PDF pela IA.');
+            }
+
             return $this->finish($doc, 'failed', 'Documento sem texto extraível (PDF escaneado?).');
         }
 
@@ -92,12 +95,30 @@ final readonly class ProcessDocument
             $data = $this->parser->parse($extracted->text, $now->startOfDay());
             $this->incorporate($doc, $concurso, $data, $fetched, $extracted, retificacao: $doc->tipo === DocumentType::Retificacao || ($wasProcessed && $changed));
 
-            if ($this->llmEnabled && $data->gaps() !== [] && $doc->tipo === DocumentType::Edital) {
-                $this->jobs->extractWithLlm($doc->id);
+            if ($data->gaps() !== []) {
+                // Quadro de cargos não lido: o PDF preserva a tabela melhor que o texto extraído.
+                $cargosGap = in_array(EditalData::GAP_CARGOS, $data->gaps(), true);
+                $this->queueForLlm($doc, $cargosGap && $fetched->isPdf() ? LlmRequest::INPUT_PDF : LlmRequest::INPUT_TEXT, true);
             }
         }
 
         return $this->finish($doc, 'processed', null);
+    }
+
+    /**
+     * Põe o edital na fila do LLM (o lote sai pelo `llm:submit`). Só editais de um concurso conhecido;
+     * documento já enviado não volta para a fila.
+     */
+    private function queueForLlm(Document $doc, string $input, bool $eligible): bool
+    {
+        if (! $this->llmEnabled || ! $eligible || $doc->tipo !== DocumentType::Edital || $doc->concurso_id === null
+            || in_array($doc->llm_status, ['queued', 'submitted', 'done'], true)) {
+            return false;
+        }
+        $doc->llm_status = 'queued';
+        $doc->llm_input = $input;
+
+        return true;
     }
 
     private function incorporate(Document $doc, Concurso $concurso, EditalData $data, FetchedDocument $fetched, ExtractedText $text, bool $retificacao): void

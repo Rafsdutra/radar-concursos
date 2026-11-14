@@ -20,17 +20,22 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property int|null $input_tokens
  * @property int|null $output_tokens
  * @property string $status
+ * @property bool $auto_applied o que não conflitava com a leitura por regras já foi aplicado sozinho
+ * @property list<array{campo: string, cargo: string|null, atual: string|null, sugerido: string|null}>|null $conflicts
  * @property CarbonInterface $created_at
  */
 class ExtractionSuggestion extends Model
 {
     /** @var list<string> */
-    protected $fillable = ['concurso_id', 'document_id', 'provider', 'model', 'payload', 'input_tokens', 'output_tokens', 'status'];
+    protected $fillable = [
+        'concurso_id', 'document_id', 'provider', 'model', 'payload', 'input_tokens', 'output_tokens', 'status',
+        'auto_applied', 'conflicts',
+    ];
 
     /** @return array<string, string> */
     protected function casts(): array
     {
-        return ['payload' => 'array'];
+        return ['payload' => 'array', 'auto_applied' => 'boolean', 'conflicts' => 'array'];
     }
 
     /** @return BelongsTo<Concurso, $this> */

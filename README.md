@@ -303,11 +303,21 @@ que lida com nomes em várias linhas, células centralizadas e sub-linhas de lot
   coleta posterior nunca sobrescreve o que veio do edital, nem o que foi corrigido à mão.
 - **Retificação:** documento novo de retificação, ou edital substituído (hash diferente), gera evento
   e alerta para quem favoritou. Editais de concursos ativos são reverificados toda semana.
-- **PDF escaneado / robots.txt:** o documento fica só com o link e o motivo (`documents.error`).
-- **LLM (opcional):** com `LLM_EXTRACTION_ENABLED=true` e `ANTHROPIC_API_KEY`, editais em que a leitura
-  por regras deixou lacunas são enviados à API da Anthropic (`LLM_MODEL`, padrão `claude-opus-5-5`) com
-  saída JSON restrita por schema. O resultado **não** é aplicado direto: vira sugestão na Revisão.
-  Limite diário `LLM_DAILY_LIMIT`; texto acima de `LLM_MAX_INPUT_CHARS` é cortado e isso aparece na sugestão.
+- **PDF escaneado / robots.txt:** o documento fica só com o link e o motivo (`documents.error`); com a IA
+  ligada, o PDF escaneado vai para a leitura do PDF pela IA.
+- **IA (opcional):** com `LLM_EXTRACTION_ENABLED=true` e `ANTHROPIC_API_KEY`, editais em que a leitura por
+  regras deixou lacunas entram na fila da IA (`documents.llm_status`). O `llm:submit` (de hora em hora) envia a
+  fila num lote da Message Batches API (metade do preço; `LLM_MODEL`, padrão `claude-opus-5-5`, saída JSON
+  restrita por schema) e o `llm:collect` (a cada 10 min) busca os lotes terminados.
+  - **Entrada:** o PDF original quando não há texto (escaneado) ou o quadro de cargos não foi lido e o arquivo
+    cabe em `LLM_PDF_MAX_BYTES`; senão o texto, cortado em `LLM_MAX_INPUT_CHARS` (aparece na sugestão).
+  - **Aplicação automática** (`ReconcileExtraction`): campo vazio ou vindo só do agregador → a IA preenche;
+    igual ao lido do edital → concordância; diferente do lido do edital → **divergência** (fica na Revisão, com
+    as duas versões lado a lado); revisão manual nunca é tocada. Cargo que só a IA achou entra se as regras não
+    leram nenhum; senão é divergência. Sem divergências, a sugestão já sai aplicada.
+  - Limites: `LLM_DAILY_LIMIT` documentos/dia (lote + chamadas na hora), `LLM_BATCH_SIZE` por lote.
+    `php artisan documents:llm {id}` lê um edital na hora (preço cheio), para testar.
+  - `php artisan llm:backfill` põe na fila os editais já processados de concursos ativos que seguem "a confirmar".
 
 ```bash
 php artisan documents:process [--id=12] [--limit=20]   # pendentes (ou um documento, forçando)

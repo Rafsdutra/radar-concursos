@@ -43,8 +43,10 @@ interface Suggestion {
         inscricao_fim?: string | null;
         data_prova?: string | null;
         observacoes?: string | null;
-        _meta?: { truncated?: boolean };
+        _meta?: { truncated?: boolean; input?: string };
     };
+    auto_applied: boolean;
+    conflicts: { campo: string; cargo: string | null; atual: string | null; sugerido: string | null }[];
     created_at: string;
 }
 
@@ -184,6 +186,38 @@ function cargoError(i: number, field: string): string | undefined {
                 <Message v-if="s.payload._meta?.truncated" severity="warn" size="small" class="mt-2">
                     O edital é longo e só o começo do texto foi enviado. Confira os cargos do fim do quadro.
                 </Message>
+                <p v-if="s.auto_applied" class="mt-2 text-xs text-surface-600 dark:text-surface-300">
+                    <i class="pi pi-check-circle mr-1 text-emerald-600" />O que não conflitava com a leitura do edital
+                    já foi aplicado{{ s.payload._meta?.input === 'pdf' ? ' (lido direto do PDF)' : '' }}. Falta decidir
+                    só as divergências abaixo.
+                </p>
+                <div v-if="s.conflicts.length" class="mt-2 overflow-x-auto">
+                    <table class="w-full text-left text-xs">
+                        <thead class="text-surface-500">
+                            <tr>
+                                <th class="py-1 pr-3 font-medium">Divergência</th>
+                                <th class="py-1 pr-3 font-medium">Leitura do edital</th>
+                                <th class="py-1 font-medium">Sugestão da IA</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr
+                                v-for="(c, i) in s.conflicts"
+                                :key="i"
+                                class="border-t border-violet-200 dark:border-violet-900"
+                            >
+                                <td class="py-1 pr-3">
+                                    {{ c.campo }}<span v-if="c.cargo" class="text-surface-500"> · {{ c.cargo }}</span>
+                                </td>
+                                <td class="py-1 pr-3">{{ c.atual ?? '—' }}</td>
+                                <td class="py-1 font-medium">{{ c.sugerido ?? '—' }}</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <p class="mt-1 text-xs text-surface-500">
+                        "Aplicar" usa a sugestão da IA em todas as divergências; "Descartar" mantém a leitura do edital.
+                    </p>
+                </div>
                 <p class="mt-2 text-xs text-surface-600 dark:text-surface-300">
                     Inscrições: {{ s.payload.inscricao_inicio ?? '?' }} a {{ s.payload.inscricao_fim ?? '?' }} · Prova:
                     {{ s.payload.data_prova ?? '?' }}

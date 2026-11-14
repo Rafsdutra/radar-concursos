@@ -9,6 +9,7 @@ use App\Application\Collection\Contracts\AdapterResolver;
 use App\Application\Collection\SourceHealthEvaluator;
 use App\Application\Contracts\AlertSender;
 use App\Application\Contracts\BancaCatalog;
+use App\Application\Contracts\BatchStructuredExtractor;
 use App\Application\Contracts\ConcursoSearch;
 use App\Application\Contracts\CountCache;
 use App\Application\Contracts\DocumentFetcher;
@@ -21,9 +22,14 @@ use App\Application\Contracts\JobScheduler;
 use App\Application\Contracts\Mutex;
 use App\Application\Contracts\StructuredExtractor;
 use App\Application\Contracts\TransactionRunner;
+use App\Application\Documents\BuildLlmRequest;
 use App\Application\Documents\ExtractWithLlm;
 use App\Application\Documents\ProcessDocument;
+use App\Application\Documents\RecordLlmExtraction;
+use App\Application\Documents\SubmitLlmBatch;
 use App\Application\Notifications\DispatchConcursoEvents;
+use App\Infrastructure\Documents\AnthropicBatchExtractor;
+use App\Infrastructure\Documents\AnthropicEditalPrompt;
 use App\Infrastructure\Documents\AnthropicStructuredExtractor;
 use App\Infrastructure\Documents\DocumentTextReader;
 use App\Infrastructure\Documents\EditalTextParser;
@@ -103,19 +109,44 @@ final class ArchitectureServiceProvider extends ServiceProvider
         $this->app->when(DispatchConcursoEvents::class)->needs('$maxEventAgeHours')
             ->give(fn(Application $app) => (int) $app->make(Config::class)->get('radar.notifications.max_event_age_hours', 48));
 
+        // Extração de editais via LLM: lote (fluxo normal, metade do preço) e chamada na hora (documents:llm).
+        $llm = fn(Application $app, string $key, mixed $default = null): mixed => $app->make(Config::class)->get("radar.llm.{$key}", $default);
+        $this->app->bind(AnthropicEditalPrompt::class, fn(Application $app) => new AnthropicEditalPrompt(
+            store: $app->make(RawStore::class),
+            model: (string) $llm($app, 'model', 'claude-opus-5-5'),
+        ));
         $this->app->bind(StructuredExtractor::class, fn(Application $app) => new AnthropicStructuredExtractor(
-            apiKey: (string) $app->make(Config::class)->get('radar.llm.api_key', ''),
-            model: (string) $app->make(Config::class)->get('radar.llm.model', 'claude-opus-5-5'),
-            timeoutSeconds: (float) $app->make(Config::class)->get('radar.llm.timeout', 120),
+            apiKey: (string) $llm($app, 'api_key', ''),
+            prompt: $app->make(AnthropicEditalPrompt::class),
+            timeoutSeconds: (float) $llm($app, 'timeout', 120),
             logger: $app->make(LoggerInterface::class),
+        ));
+        $this->app->bind(BatchStructuredExtractor::class, fn(Application $app) => new AnthropicBatchExtractor(
+            apiKey: (string) $llm($app, 'api_key', ''),
+            prompt: $app->make(AnthropicEditalPrompt::class),
+            timeoutSeconds: (float) $llm($app, 'timeout', 120),
+        ));
+        $this->app->bind(BuildLlmRequest::class, fn(Application $app) => new BuildLlmRequest(
+            maxInputChars: (int) $llm($app, 'max_input_chars', 200000),
+            pdfMaxBytes: (int) $llm($app, 'pdf_max_bytes', 20 * 1024 * 1024),
         ));
         $this->app->bind(ExtractWithLlm::class, fn(Application $app) => new ExtractWithLlm(
             extractor: $app->make(StructuredExtractor::class),
+            build: $app->make(BuildLlmRequest::class),
+            record: $app->make(RecordLlmExtraction::class),
             clock: $app->make(ClockInterface::class),
             logger: $app->make(LoggerInterface::class),
-            enabled: (bool) $app->make(Config::class)->get('radar.llm.enabled', false),
-            dailyLimit: (int) $app->make(Config::class)->get('radar.llm.daily_limit', 50),
-            maxInputChars: (int) $app->make(Config::class)->get('radar.llm.max_input_chars', 200000),
+            enabled: (bool) $llm($app, 'enabled', false),
+            dailyLimit: (int) $llm($app, 'daily_limit', 50),
+        ));
+        $this->app->bind(SubmitLlmBatch::class, fn(Application $app) => new SubmitLlmBatch(
+            batches: $app->make(BatchStructuredExtractor::class),
+            build: $app->make(BuildLlmRequest::class),
+            clock: $app->make(ClockInterface::class),
+            logger: $app->make(LoggerInterface::class),
+            enabled: (bool) $llm($app, 'enabled', false),
+            dailyLimit: (int) $llm($app, 'daily_limit', 50),
+            batchSize: (int) $llm($app, 'batch_size', 20),
         ));
 
         $this->app->when(CheckSourceHealth::class)->needs('$maxHoursWithoutSuccess')

@@ -6,7 +6,6 @@ namespace App\Infrastructure\Queue;
 
 use App\Application\Contracts\JobScheduler;
 use App\Jobs\DispatchAlertsJob;
-use App\Jobs\ExtractWithLlmJob;
 use App\Jobs\ProcessDocumentsJob;
 use App\Jobs\ReclassifyConcursosJob;
 use App\Jobs\RunSourceJob;
@@ -40,10 +39,5 @@ final readonly class QueueJobScheduler implements JobScheduler
         if ($this->documentsEnabled) {
             $this->bus->dispatch(new ProcessDocumentsJob());
         }
-    }
-
-    public function extractWithLlm(int $documentId): void
-    {
-        $this->bus->dispatch(new ExtractWithLlmJob($documentId));
     }
 }

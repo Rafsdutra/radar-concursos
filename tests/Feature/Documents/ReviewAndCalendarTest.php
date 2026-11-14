@@ -6,8 +6,11 @@ use App\Application\Collection\CheckSourceHealth;
 use App\Application\Concursos\ConcursoClassifier;
 use App\Application\Contracts\AlertSender;
 use App\Application\Contracts\StructuredExtractor;
+use App\Application\Documents\BuildLlmRequest;
 use App\Application\Documents\ExtractWithLlm;
 use App\Application\Documents\LlmExtraction;
+use App\Application\Documents\LlmRequest;
+use App\Application\Documents\RecordLlmExtraction;
 use App\Application\Users\ProvisionUserDefaults;
 use App\Domain\Enums\ConcursoStatus;
 use App\Domain\Enums\DocumentType;
@@ -115,19 +118,27 @@ it('aplica uma sugestão do LLM com autoridade de edital', function () {
         ->and($this->cargo->fresh()->vagas)->toBe(2);
 });
 
-it('LLM: só roda habilitado, respeita o limite diário e vira sugestão', function () {
+it('LLM na hora: só roda habilitado, respeita o limite diário e vira sugestão', function () {
     $doc = Document::query()->create(['concurso_id' => $this->concurso->id, 'tipo' => DocumentType::Edital, 'url' => 'https://editais.test/a.pdf', 'texto' => str_repeat('edital ', 50)]);
     $fake = new class implements StructuredExtractor {
         public int $calls = 0;
 
-        public function extract(string $text, array $context): ?LlmExtraction
+        public function extract(LlmRequest $request): ?LlmExtraction
         {
             $this->calls++;
 
             return new LlmExtraction(['cargos' => [['nome' => 'Analista']]], 'anthropic', 'claude-opus-5-5', 1000, 200);
         }
     };
-    $make = fn(bool $enabled, int $limit = 5) => new ExtractWithLlm($fake, app(Psr\Clock\ClockInterface::class), app(Psr\Log\LoggerInterface::class), $enabled, $limit, 100);
+    $make = fn(bool $enabled, int $limit = 5) => new ExtractWithLlm(
+        $fake,
+        new BuildLlmRequest(maxInputChars: 100),
+        app(RecordLlmExtraction::class),
+        app(Psr\Clock\ClockInterface::class),
+        app(Psr\Log\LoggerInterface::class),
+        $enabled,
+        $limit,
+    );
 
     expect($make(false)($doc))->toBe('disabled')
         ->and($make(true)($doc))->toBe('created')
@@ -139,7 +150,9 @@ it('LLM: só roda habilitado, respeita o limite diário e vira sugestão', funct
 
     $s = ExtractionSuggestion::query()->firstOrFail();
     expect($s->payload['_meta']['truncated'])->toBeTrue() // texto maior que o limite de 100 caracteres
-        ->and($s->input_tokens)->toBe(1000);
+        ->and($s->input_tokens)->toBe(1000)
+        ->and($s->status)->toBe('pending') // "Analista" não é um cargo lido pelas regras: divergência
+        ->and($s->conflicts[0]['cargo'])->toBe('Analista');
 });
 
 it('calendário: eventos do mês por escopo e .ics do concurso', function () {

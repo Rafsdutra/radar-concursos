@@ -138,3 +138,33 @@ it('extrai o texto de um PDF real com pdftotext', function () {
         ->and($text->text)->toContain('TRENSURB')
         ->and($text->text)->toContain('19/04/2027');
 });
+
+it('IA ligada: PDF escaneado e quadro de cargos não lido entram na fila do lote como PDF', function () {
+    config(['radar.llm.enabled' => true]);
+    fakePdf();
+
+    // Edital com quadro lido, mas com lacunas (salário/escolaridade de alguns cargos): vai o texto.
+    $lido = pdfDoc($this->concurso);
+    app(ProcessDocument::class)($lido);
+    expect($lido->fresh()->llm_status)->toBeIn(['queued', null]);
+
+    // PDF escaneado (sem texto): vai o PDF.
+    $this->app->instance(DocumentTextExtractor::class, new class implements DocumentTextExtractor {
+        public function extract(FetchedDocument $document): ExtractedText
+        {
+            return new ExtractedText('', 'pdftotext');
+        }
+    });
+    $scan = pdfDoc($this->concurso, url: 'https://editais.test/escaneado.pdf');
+    app(ProcessDocument::class)($scan);
+    $scan->refresh();
+    expect($scan->status)->toBe('failed')
+        ->and($scan->llm_status)->toBe('queued')
+        ->and($scan->llm_input)->toBe('pdf')
+        ->and($scan->error)->toContain('IA');
+
+    config(['radar.llm.enabled' => false]);
+    $off = pdfDoc($this->concurso, url: 'https://editais.test/outro.pdf');
+    app(ProcessDocument::class)($off);
+    expect($off->fresh()->llm_status)->toBeNull();
+});

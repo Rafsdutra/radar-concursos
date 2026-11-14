@@ -5,8 +5,12 @@ declare(strict_types=1);
 use App\Application\Collection\CheckSourceHealth;
 use App\Application\Concursos\ReclassifyConcursos;
 use App\Application\Concursos\StatusRefresher;
+use App\Application\Documents\CollectLlmBatches;
+use App\Application\Documents\ExtractWithLlm;
 use App\Application\Documents\ProcessDocument;
 use App\Application\Documents\ProcessPendingDocuments;
+use App\Application\Documents\QueueLlmBackfill;
+use App\Application\Documents\SubmitLlmBatch;
 use App\Application\Notifications\DispatchConcursoEvents;
 use App\Application\Notifications\FlushDeferredAlerts;
 use App\Application\Notifications\SendDailyDigests;
@@ -36,6 +40,31 @@ Artisan::command('documents:process {--id= : processa só este documento (força
 Artisan::command('documents:recheck {--days=7}', function (ProcessPendingDocuments $pending) {
     $this->info($pending->recheck((int) $this->option('days')) . ' documento(s) de concursos ativos voltaram para a fila.');
 })->purpose('Reverifica editais de concursos ativos (detecta documentos substituídos)');
+
+Artisan::command('llm:submit', function (SubmitLlmBatch $submit) {
+    $r = $submit();
+    $this->info(match ($r['status']) {
+        'disabled' => 'Extração por IA desligada (LLM_EXTRACTION_ENABLED=false).',
+        'limit' => 'Limite diário de documentos atingido (LLM_DAILY_LIMIT).',
+        'empty' => 'Nenhum edital na fila da IA.',
+        'failed' => 'Falha ao enviar o lote (os documentos continuam na fila; veja o log).',
+        default => "Lote {$r['batch']} enviado com {$r['submitted']} edital(is).",
+    });
+})->purpose('Envia os editais na fila da IA num lote (Message Batches, metade do preço)');
+
+Artisan::command('llm:collect', function (CollectLlmBatches $collect) {
+    $r = $collect();
+    $this->info("{$r['batches']} lote(s): {$r['pending']} ainda em processamento, {$r['done']} edital(is) lido(s), {$r['failed']} com falha.");
+})->purpose('Busca os lotes terminados e aplica o que não conflita com a leitura por regras');
+
+Artisan::command('llm:backfill {--limit=100}', function (QueueLlmBackfill $backfill) {
+    $this->info($backfill((int) $this->option('limit')) . ' edital(is) de concursos "a confirmar" entraram na fila da IA (saem no próximo llm:submit).');
+})->purpose('Põe na fila da IA os editais já processados de concursos ativos que seguem "a confirmar"');
+
+Artisan::command('documents:llm {id : id do documento}', function (ExtractWithLlm $extract) {
+    $doc = Document::query()->findOrFail((int) $this->argument('id'));
+    $this->info('Resultado: ' . $extract($doc));
+})->purpose('Lê um edital com a IA na hora (preço cheio; o fluxo normal é o lote)');
 
 Artisan::command('sources:health', function (CheckSourceHealth $check) {
     $stale = $check();
@@ -94,6 +123,10 @@ Schedule::job(new SendDigestsJob())->hourlyAt(0)->name('alerts:digests');
 // Editais (PDF): pendentes a cada 15 min; reverificação semanal dos concursos ativos.
 Schedule::job(new ProcessDocumentsJob())->everyFifteenMinutes()->name('documents:process');
 Schedule::command('documents:recheck')->weeklyOn(1, '04:00');
+
+// IA (se habilitada): editais com lacunas vão em lote a cada hora; os resultados são buscados a cada 10 min.
+Schedule::command('llm:submit')->hourlyAt(25)->withoutOverlapping();
+Schedule::command('llm:collect')->everyTenMinutes()->withoutOverlapping();
 
 // Saúde das fontes: sem sucesso há mais de N horas → admin.
 Schedule::command('sources:health')->hourlyAt(20);

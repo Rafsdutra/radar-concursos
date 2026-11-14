@@ -34,11 +34,16 @@ return [
 
     'llm' => [
         // Extração estruturada via LLM para as lacunas da leitura por regras (desligada por padrão).
+        // Vai em lote (Message Batches, metade do preço): llm:submit envia, llm:collect busca o resultado.
         'enabled' => (bool) env('LLM_EXTRACTION_ENABLED', false),
         'api_key' => env('ANTHROPIC_API_KEY'),
         'model' => env('LLM_MODEL', 'claude-opus-5-5'),
+        // Documentos enviados por dia (lote + chamadas na hora).
         'daily_limit' => (int) env('LLM_DAILY_LIMIT', 50),
+        'batch_size' => (int) env('LLM_BATCH_SIZE', 20),
         'max_input_chars' => (int) env('LLM_MAX_INPUT_CHARS', 200000),
+        // PDF original vai quando não há texto (escaneado) ou o quadro de cargos não foi lido; acima disso, vai o texto.
+        'pdf_max_bytes' => (int) env('LLM_PDF_MAX_BYTES', 20 * 1024 * 1024),
         'timeout' => (int) env('LLM_TIMEOUT', 120),
     ],
 

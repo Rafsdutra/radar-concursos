@@ -90,6 +90,8 @@ final class ReviewPresenter
                 'provider' => $s->provider,
                 'model' => $s->model,
                 'payload' => $s->payload,
+                'auto_applied' => $s->auto_applied,
+                'conflicts' => $s->conflicts ?? [],
                 'created_at' => $s->created_at->toIso8601String(),
             ], $suggestions),
         ];
