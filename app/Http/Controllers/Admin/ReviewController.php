@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers\Admin;
 
+use App\Application\Documents\LlmControl;
 use App\Application\Review\RegisterConcursoFromUrl;
 use App\Application\Review\ResolveSuggestion;
 use App\Application\Review\ReviewQueue;
@@ -16,6 +17,7 @@ use App\Http\Presenters\ReviewPresenter;
 use App\Http\Requests\RegisterConcursoRequest;
 use App\Http\Requests\ReviewIndexRequest;
 use App\Http\Requests\SaveReviewRequest;
+use App\Http\Requests\ToggleLlmRequest;
 use App\Models\Concurso;
 use App\Models\ExtractionSuggestion;
 use App\Models\User;
@@ -32,7 +34,7 @@ class ReviewController extends Controller
         private readonly ReviewPresenter $presenter,
     ) {}
 
-    public function index(ReviewIndexRequest $request): Response
+    public function index(ReviewIndexRequest $request, LlmControl $llm): Response
     {
         $page = $this->queue->list($request->reason(), $request->onlyWithSuggestion());
         $page->withQueryString();
@@ -42,6 +44,7 @@ class ReviewController extends Controller
             'counts' => $this->queue->countsByReason(),
             'motivo' => $request->validated('motivo'),
             'esferas' => Esfera::options(),
+            'llm' => $llm->status(),
         ]);
     }
 
@@ -87,5 +90,14 @@ class ReviewController extends Controller
         $resolve->reject($suggestion);
 
         return back()->with('success', 'Sugestão descartada.');
+    }
+
+    public function toggleLlm(ToggleLlmRequest $request, LlmControl $llm): RedirectResponse
+    {
+        $llm->set($request->on());
+
+        return back()->with('success', $request->on()
+            ? 'Leitura por IA ligada: a fila sai no próximo lote (de hora em hora).'
+            : 'Leitura por IA desligada: nada novo é enviado; os editais seguem entrando na fila.');
     }
 }

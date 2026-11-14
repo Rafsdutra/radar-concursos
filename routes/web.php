@@ -62,6 +62,7 @@ Route::middleware(['auth', 'throttle:web'])->group(function () {
         Route::put('/revisao/{concurso}', [ReviewController::class, 'update'])->name('review.update');
         Route::post('/sugestoes/{suggestion}/aplicar', [ReviewController::class, 'applySuggestion'])->name('suggestions.apply');
         Route::post('/sugestoes/{suggestion}/descartar', [ReviewController::class, 'rejectSuggestion'])->name('suggestions.reject');
+        Route::patch('/ia', [ReviewController::class, 'toggleLlm'])->name('llm.toggle');
         Route::post('/documentos/{document}/reprocessar', [DocumentController::class, 'reprocess'])->middleware('throttle:10,1')->name('documents.reprocess');
     });
 });

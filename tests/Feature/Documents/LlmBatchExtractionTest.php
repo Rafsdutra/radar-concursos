@@ -25,6 +25,7 @@ use Database\Seeders\UfSeeder;
 
 beforeEach(function () {
     $this->seed([UfSeeder::class, SettingsSeeder::class]);
+    config(['radar.llm.api_key' => 'sk-test']); // a IA só fica disponível com a chave configurada
     $o = Orgao::factory()->create(['nome' => 'Prefeitura de Canela', 'uf' => 'RS']);
     // Como ficou depois da leitura por regras: fim das inscrições e o salário do Fiscal vieram do edital.
     $this->concurso = Concurso::factory()->for($o)->create([
@@ -206,6 +207,34 @@ it('lote: desligado não envia nada', function () {
 
     expect(app(SubmitLlmBatch::class)()['status'])->toBe('disabled')
         ->and($this->doc->fresh()->llm_status)->toBe('queued');
+});
+
+it('interruptor do admin: desligado não envia; a fila continua e sai quando religa', function () {
+    $this->doc->update(['llm_status' => 'queued', 'llm_input' => 'text']);
+    config(['radar.llm.enabled' => true, 'radar.llm.api_key' => 'sk-test']);
+    $batches = Mockery::mock(BatchStructuredExtractor::class);
+    $batches->shouldReceive('submit')->once()->andReturn('msgbatch_1');
+    $this->app->instance(BatchStructuredExtractor::class, $batches);
+    $admin = App\Models\User::factory()->admin()->create();
+
+    $this->actingAs($admin)->get(route('admin.review.index'))
+        ->assertInertia(fn(Inertia\Testing\AssertableInertia $p) => $p->where('llm.available', true)->where('llm.on', true)->where('llm.queued', 1));
+
+    $this->actingAs($admin)->patch(route('admin.llm.toggle'), ['ligada' => false])->assertSessionHas('success');
+    expect(app(SubmitLlmBatch::class)()['status'])->toBe('disabled')
+        ->and($this->doc->fresh()->llm_status)->toBe('queued');
+
+    $this->actingAs($admin)->patch(route('admin.llm.toggle'), ['ligada' => true]);
+    expect(app(SubmitLlmBatch::class)()['status'])->toBe('submitted');
+
+    $this->actingAs(App\Models\User::factory()->create())->patch(route('admin.llm.toggle'), ['ligada' => false])->assertForbidden();
+});
+
+it('interruptor indisponível sem a chave da API no servidor', function () {
+    config(['radar.llm.enabled' => true, 'radar.llm.api_key' => '']);
+
+    $this->actingAs(App\Models\User::factory()->admin()->create())->get(route('admin.review.index'))
+        ->assertInertia(fn(Inertia\Testing\AssertableInertia $p) => $p->where('llm.available', false)->where('llm.on', false));
 });
 
 it('pedido: PDF quando marcado e dentro do limite; senão o texto', function () {

@@ -6,6 +6,7 @@ import InputText from 'primevue/inputtext';
 import Paginator, { type PageState } from 'primevue/paginator';
 import Select from 'primevue/select';
 import Tag from 'primevue/tag';
+import ToggleSwitch from 'primevue/toggleswitch';
 import { computed, ref } from 'vue';
 
 import FieldError from '@/Components/FieldError.vue';
@@ -32,7 +33,21 @@ const props = defineProps<{
     counts: Record<string, number>;
     motivo: string | null;
     esferas: { value: string; label: string }[];
+    llm: { available: boolean; on: boolean; queued: number; submitted_today: number; daily_limit: number };
 }>();
+
+const llmSaving = ref(false);
+function toggleLlm(ligada: boolean): void {
+    router.patch(
+        route('admin.llm.toggle'),
+        { ligada },
+        {
+            preserveScroll: true,
+            onStart: () => (llmSaving.value = true),
+            onFinish: () => (llmSaving.value = false),
+        },
+    );
+}
 
 const REASONS: Record<string, string> = {
     salario_desconhecido: 'Salário',
@@ -99,6 +114,26 @@ function submit(): void {
                 Concursos com dados que a extração automática não identificou. A correção manual nunca é sobrescrita por
                 coletas futuras.
             </p>
+
+            <div
+                class="flex flex-wrap items-center gap-x-4 gap-y-2 rounded-xl border border-surface-200 p-3 dark:border-surface-800"
+            >
+                <label class="flex items-center gap-2 text-sm font-medium">
+                    <ToggleSwitch
+                        :model-value="llm.on"
+                        :disabled="!llm.available || llmSaving"
+                        @update:model-value="toggleLlm"
+                    />
+                    Leitura de editais por IA
+                </label>
+                <span v-if="!llm.available" class="text-xs text-surface-500">
+                    Indisponível: o servidor não tem LLM_EXTRACTION_ENABLED=true e a chave da API.
+                </span>
+                <span v-else class="text-xs text-surface-500">
+                    {{ llm.on ? 'Ligada' : 'Desligada: nada é enviado à API' }} · {{ llm.queued }} na fila ·
+                    {{ llm.submitted_today }}/{{ llm.daily_limit }} enviados hoje
+                </span>
+            </div>
 
             <div class="flex flex-wrap gap-2">
                 <Button

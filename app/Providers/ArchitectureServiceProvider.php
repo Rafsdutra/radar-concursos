@@ -19,11 +19,13 @@ use App\Application\Contracts\EditalParser;
 use App\Application\Contracts\Geography;
 use App\Application\Contracts\InterestCriteriaRepository;
 use App\Application\Contracts\JobScheduler;
+use App\Application\Contracts\LlmSwitch;
 use App\Application\Contracts\Mutex;
 use App\Application\Contracts\StructuredExtractor;
 use App\Application\Contracts\TransactionRunner;
 use App\Application\Documents\BuildLlmRequest;
 use App\Application\Documents\ExtractWithLlm;
+use App\Application\Documents\LlmControl;
 use App\Application\Documents\ProcessDocument;
 use App\Application\Documents\RecordLlmExtraction;
 use App\Application\Documents\SubmitLlmBatch;
@@ -41,6 +43,7 @@ use App\Infrastructure\Persistence\EloquentBancaCatalog;
 use App\Infrastructure\Persistence\EloquentDuplicateCandidateFinder;
 use App\Infrastructure\Persistence\EloquentGeography;
 use App\Infrastructure\Persistence\SettingsInterestCriteriaRepository;
+use App\Infrastructure\Persistence\SettingsLlmSwitch;
 use App\Infrastructure\Queue\QueueJobScheduler;
 use App\Infrastructure\Sources\AdapterFactory;
 use App\Infrastructure\Sources\Http\RawStore;
@@ -130,13 +133,22 @@ final class ArchitectureServiceProvider extends ServiceProvider
             maxInputChars: (int) $llm($app, 'max_input_chars', 200000),
             pdfMaxBytes: (int) $llm($app, 'pdf_max_bytes', 20 * 1024 * 1024),
         ));
+        $this->app->bind(LlmSwitch::class, fn(Application $app) => new SettingsLlmSwitch(
+            configured: (bool) $llm($app, 'enabled', false),
+            apiKey: (string) $llm($app, 'api_key', ''),
+        ));
+        $this->app->bind(LlmControl::class, fn(Application $app) => new LlmControl(
+            switch: $app->make(LlmSwitch::class),
+            clock: $app->make(ClockInterface::class),
+            dailyLimit: (int) $llm($app, 'daily_limit', 50),
+        ));
         $this->app->bind(ExtractWithLlm::class, fn(Application $app) => new ExtractWithLlm(
             extractor: $app->make(StructuredExtractor::class),
             build: $app->make(BuildLlmRequest::class),
             record: $app->make(RecordLlmExtraction::class),
             clock: $app->make(ClockInterface::class),
             logger: $app->make(LoggerInterface::class),
-            enabled: (bool) $llm($app, 'enabled', false),
+            enabled: $app->make(LlmSwitch::class)->isOn(),
             dailyLimit: (int) $llm($app, 'daily_limit', 50),
         ));
         $this->app->bind(SubmitLlmBatch::class, fn(Application $app) => new SubmitLlmBatch(
@@ -144,7 +156,7 @@ final class ArchitectureServiceProvider extends ServiceProvider
             build: $app->make(BuildLlmRequest::class),
             clock: $app->make(ClockInterface::class),
             logger: $app->make(LoggerInterface::class),
-            enabled: (bool) $llm($app, 'enabled', false),
+            enabled: $app->make(LlmSwitch::class)->isOn(),
             dailyLimit: (int) $llm($app, 'daily_limit', 50),
             batchSize: (int) $llm($app, 'batch_size', 20),
         ));
@@ -153,6 +165,7 @@ final class ArchitectureServiceProvider extends ServiceProvider
             ->give(fn(Application $app) => (int) $app->make(Config::class)->get('radar.health.max_hours_without_success', 24));
         $this->app->when(QueueJobScheduler::class)->needs('$documentsEnabled')
             ->give(fn(Application $app) => (bool) $app->make(Config::class)->get('radar.documents.enabled', true));
+        // Fila da IA: segue enchendo mesmo com o interruptor do admin desligado (o envio é que para).
         $this->app->when(ProcessDocument::class)->needs('$llmEnabled')
             ->give(fn(Application $app) => (bool) $app->make(Config::class)->get('radar.llm.enabled', false));
 

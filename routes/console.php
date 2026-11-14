@@ -46,7 +46,7 @@ Artisan::command('documents:recheck {--days=7}', function (ProcessPendingDocumen
 Artisan::command('llm:submit', function (SubmitLlmBatch $submit) {
     $r = $submit();
     $this->info(match ($r['status']) {
-        'disabled' => 'Extração por IA desligada (LLM_EXTRACTION_ENABLED=false).',
+        'disabled' => 'Extração por IA desligada (LLM_EXTRACTION_ENABLED/chave no .env ou interruptor em Admin → Revisão).',
         'limit' => 'Limite diário de documentos atingido (LLM_DAILY_LIMIT).',
         'empty' => 'Nenhum edital na fila da IA.',
         'failed' => 'Falha ao enviar o lote (os documentos continuam na fila; veja o log).',

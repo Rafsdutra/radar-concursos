@@ -319,6 +319,9 @@ que lida com nomes em várias linhas, células centralizadas e sub-linhas de lot
     cargos das regras que não casaram saem); senão é divergência. Sem divergências, a sugestão já sai aplicada.
   - Ordem da fila (backfill e lote): inscrições abertas com prazo mais curto, edital publicado, previstos,
     encerrados; provas já realizadas por último.
+  - **Interruptor:** em Admin → Revisão o admin liga/desliga a IA sem mexer no `.env` (tabela `settings`,
+    chave `llm_enabled`, ligado por padrão). Desligado, nada é enviado à API; os editais com lacunas continuam
+    entrando na fila e saem quando religar. Só aparece disponível com `LLM_EXTRACTION_ENABLED=true` e a chave.
   - Limites: `LLM_DAILY_LIMIT` documentos/dia (lote + chamadas na hora), `LLM_BATCH_SIZE` por lote.
     `php artisan documents:llm {id}` lê um edital na hora (preço cheio), para testar.
   - `php artisan llm:backfill` põe na fila os editais já processados de concursos ativos que seguem "a confirmar".
