@@ -7,6 +7,7 @@ namespace App\Application\Documents;
 use App\Application\Collection\ProcessCollectedConcurso;
 use App\Application\Contracts\TransactionRunner;
 use App\Domain\Enums\DataAuthority;
+use App\Models\Cargo;
 use App\Models\Concurso;
 use App\Models\Document;
 use App\Models\ExtractionSuggestion;
@@ -31,11 +32,7 @@ final readonly class RecordLlmExtraction
     {
         return $this->tx->run(function () use ($doc, $result, $meta): ExtractionSuggestion {
             $concurso = Concurso::query()->with(['orgao', 'municipio', 'cargos'])->findOrFail($doc->concurso_id);
-            $rec = ($this->reconcile)($concurso, $result->payload, $doc->url);
-
-            if ($rec->fills !== null) {
-                $this->processor->process($rec->fills, ProcessDocument::source(), authority: DataAuthority::Edital, target: $concurso);
-            }
+            $rec = $this->apply($concurso, $result->payload, $doc->url);
 
             $suggestion = ExtractionSuggestion::query()->create([
                 'concurso_id' => $concurso->id,
@@ -53,10 +50,60 @@ final readonly class RecordLlmExtraction
             $this->logger->info('llm.suggestion', [
                 'document_id' => $doc->id, 'concurso_id' => $concurso->id, 'suggestion_id' => $suggestion->id,
                 'filled' => $rec->filled, 'agreed' => $rec->agreed, 'conflicts' => count($rec->conflicts),
+                'renamed' => count($rec->renames), 'removed' => count($rec->removals),
                 'input_tokens' => $result->inputTokens, 'output_tokens' => $result->outputTokens,
             ]);
 
             return $suggestion;
         });
+    }
+
+    /**
+     * Refaz a conciliação de uma sugestão pendente com o resultado do LLM já guardado (sem nova chamada
+     * à API): útil depois de melhorar as regras de leitura ou de conciliação.
+     */
+    public function reapply(ExtractionSuggestion $suggestion): ExtractionSuggestion
+    {
+        return $this->tx->run(function () use ($suggestion): ExtractionSuggestion {
+            $concurso = Concurso::query()->with(['orgao', 'municipio', 'cargos'])->findOrFail($suggestion->concurso_id);
+            $payload = $suggestion->payload;
+            unset($payload['_meta']);
+            $url = Document::query()->whereKey($suggestion->document_id)->value('url') ?? '';
+            $rec = $this->apply($concurso, $payload, (string) $url);
+
+            $suggestion->update([
+                'auto_applied' => $suggestion->auto_applied || $rec->fills !== null,
+                'conflicts' => $rec->hasConflicts() ? $rec->conflicts : null,
+                'status' => $rec->hasConflicts() ? 'pending' : 'applied',
+            ]);
+            $this->logger->info('llm.suggestion.reapplied', [
+                'suggestion_id' => $suggestion->id, 'concurso_id' => $concurso->id,
+                'filled' => $rec->filled, 'agreed' => $rec->agreed, 'conflicts' => count($rec->conflicts),
+                'renamed' => count($rec->renames), 'removed' => count($rec->removals),
+            ]);
+
+            return $suggestion;
+        });
+    }
+
+    /** @param  array<string, mixed>  $payload */
+    private function apply(Concurso $concurso, array $payload, string $url): Reconciliation
+    {
+        $rec = ($this->reconcile)($concurso, $payload, $url);
+
+        // Nome quebrado pela leitura do PDF → nome do edital; cargo lido por engano sai.
+        foreach ($rec->renames as $cargoId => $nome) {
+            Cargo::query()->whereKey($cargoId)->first()?->update(['nome' => $nome]);
+        }
+        if ($rec->removals !== []) {
+            Cargo::query()->whereKey($rec->removals)->delete();
+        }
+        $concurso->load('cargos');
+
+        if ($rec->fills !== null) {
+            $this->processor->process($rec->fills, ProcessDocument::source(), authority: DataAuthority::Edital, target: $concurso);
+        }
+
+        return $rec;
     }
 }

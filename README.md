@@ -313,11 +313,17 @@ que lida com nomes em várias linhas, células centralizadas e sub-linhas de lot
     cabe em `LLM_PDF_MAX_BYTES`; senão o texto, cortado em `LLM_MAX_INPUT_CHARS` (aparece na sugestão).
   - **Aplicação automática** (`ReconcileExtraction`): campo vazio ou vindo só do agregador → a IA preenche;
     igual ao lido do edital → concordância; diferente do lido do edital → **divergência** (fica na Revisão, com
-    as duas versões lado a lado); revisão manual nunca é tocada. Cargo que só a IA achou entra se as regras não
-    leram nenhum; senão é divergência. Sem divergências, a sugestão já sai aplicada.
+    as duas versões lado a lado); revisão manual nunca é tocada. Cargos casam pelo nome ou pelo nome contido sem
+    ambiguidade ("Desenvolvimento Sistemas" ↔ "Técnico em Desenvolvimento de Sistemas", adotando o nome mais
+    completo, ou o da IA quando o das regras traz sobras do rodapé como "Contador*²"). Cargo que só a IA achou entra se as regras não leram nenhum ou leram ≤ 1/4 do que a IA leu (aí os
+    cargos das regras que não casaram saem); senão é divergência. Sem divergências, a sugestão já sai aplicada.
+  - Ordem da fila (backfill e lote): inscrições abertas com prazo mais curto, edital publicado, previstos,
+    encerrados; provas já realizadas por último.
   - Limites: `LLM_DAILY_LIMIT` documentos/dia (lote + chamadas na hora), `LLM_BATCH_SIZE` por lote.
     `php artisan documents:llm {id}` lê um edital na hora (preço cheio), para testar.
   - `php artisan llm:backfill` põe na fila os editais já processados de concursos ativos que seguem "a confirmar".
+  - `php artisan llm:reapply [id]` reconcilia de novo as sugestões pendentes com o resultado da IA já guardado
+    (sem custo de API), depois de melhorar as regras.
 
 ```bash
 php artisan documents:process [--id=12] [--limit=20]   # pendentes (ou um documento, forçando)

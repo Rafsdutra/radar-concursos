@@ -151,8 +151,8 @@ it('LLM na hora: só roda habilitado, respeita o limite diário e vira sugestão
     $s = ExtractionSuggestion::query()->firstOrFail();
     expect($s->payload['_meta']['truncated'])->toBeTrue() // texto maior que o limite de 100 caracteres
         ->and($s->input_tokens)->toBe(1000)
-        ->and($s->status)->toBe('pending') // "Analista" não é um cargo lido pelas regras: divergência
-        ->and($s->conflicts[0]['cargo'])->toBe('Analista');
+        ->and($s->status)->toBe('applied') // "Analista" casa com "Analista Legislativo" (nome contido, sem ambiguidade)
+        ->and($this->cargo->fresh()->nome)->toBe('Analista Legislativo'); // nome mais curto da IA não substitui
 });
 
 it('calendário: eventos do mês por escopo e .ics do concurso', function () {

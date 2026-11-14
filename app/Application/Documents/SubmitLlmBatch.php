@@ -47,7 +47,8 @@ final readonly class SubmitLlmBatch
         $requests = [];
         $docs = [];
         $pdfBytes = 0;
-        $queued = Document::query()->where('llm_status', 'queued')->orderBy('id')->limit(min($remaining, $this->batchSize))->get();
+        $queued = QueueLlmBackfill::byPriority(Document::query())->where('documents.llm_status', 'queued')
+            ->limit(min($remaining, $this->batchSize))->get();
         foreach ($queued as $doc) {
             if (ExtractionSuggestion::query()->where('document_id', $doc->id)->whereIn('status', ['pending', 'applied'])->exists()) {
                 $doc->update(['llm_status' => 'done']);

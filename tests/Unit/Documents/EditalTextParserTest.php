@@ -52,3 +52,23 @@ it('não inventa cargos num aviso sem quadro de vagas', function () {
     expect($data->cargos)->toBe([])
         ->and($data->gaps())->toContain('cargos');
 });
+
+it('linhas numeradas (La Salle): limpa notas de rodapé e junta o nome quebrado acima e abaixo da linha', function () {
+    $data = (new EditalTextParser())->parse(fixtureContents('editais/lasalle_sao_leopoldo.txt'), CarbonImmutable::parse('2025-08-01'));
+    $cargos = collect($data->cargos)->keyBy(fn($c) => $c->nome);
+
+    expect($data->cargos)->toHaveCount(37)
+        // "*¹" e a referência à lei do rodapé não fazem parte do nome
+        ->and($cargos->has('Fiscal Municipal'))->toBeTrue()
+        ->and($cargos->has('Psicólogo'))->toBeTrue()
+        // continuação abaixo da linha numerada fica no cargo de cima…
+        ->and($cargos->has('Agente de Fiscalização Ambiental Tratamento de Efluentes'))->toBeTrue()
+        ->and($cargos->has('Técnico de Enfermagem'))->toBeTrue()
+        // …e o nome justificado com a preposição solta é remontado
+        ->and($cargos->has('Técnico em Eletrotécnico'))->toBeTrue()
+        ->and($cargos->has('Técnico em Desenvolvimento de Sistemas'))->toBeTrue()
+        ->and($cargos->get('Técnico em Desenvolvimento de Sistemas')->vagas)->toBe(2)
+        ->and($cargos->get('Técnico de Enfermagem')->jornada)->toBe('36h') // "36hs"
+        ->and($cargos->get('Psicólogo')->salario->base)->toBe(600998)
+        ->and($cargos->get('Psicólogo')->escolaridade)->toBe(Escolaridade::Superior);
+});

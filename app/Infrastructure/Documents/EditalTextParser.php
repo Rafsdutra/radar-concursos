@@ -37,6 +37,15 @@ final class EditalTextParser implements EditalParser
         . 'fundamental|m[ée]dio|t[ée]cnico|superior|ensino\s+(?:fundamental|m[ée]dio|t[ée]cnico|superior)(?:\s+completo)?|'
         . 'n[íi]vel\s+\S+|\d{1,2}\s?h(?:oras)?(?:\s+semanais)?|r\$.*|\d{1,3}(?:\.\d{3})*,\d{2})$/iu';
 
+    /** Linha de nota de rodapé de quadro: começa com "*", "*¹", "**"… */
+    private const string FOOTNOTE_LINE = '/^\s{0,4}\*+[¹²³⁴⁵⁶⁷⁸⁹⁰\d]*\s*\p{L}/u';
+
+    /** Marca de nota colada ao nome ("Arquiteto*¹", "Contador*²", "Procurador*"). */
+    private const string FOOTNOTE_MARK = '/\s*\*+[¹²³⁴⁵⁶⁷⁸⁹⁰]*|[¹²³⁴⁵⁶⁷⁸⁹⁰]+/u';
+
+    /** Preposição que o texto justificado separa do resto do nome ("Técnico     em", "de 02 + C.R."). */
+    private const string CONNECTOR = '/^(de|da|do|das|dos|em|e)$/iu';
+
     private const int NEIGHBOR_LINES = 2;
 
     private const int TABLE_CONTEXT_LINES = 250;
@@ -86,9 +95,16 @@ final class EditalTextParser implements EditalParser
     {
         $anchors = [];
         $headers = [];
+        $footnotes = [];
         foreach ($this->lines as $i => $line) {
             if (mb_strlen(trim($line)) < 80 && preg_match(self::LEVEL_HEADER, $line, $m)) {
                 $headers[$i] = EscolaridadeParser::parse($m[1]);
+
+                continue;
+            }
+            // Rodapé do quadro ("* LEI Nº 9.735…", "*¹ Lei…"): não é continuação do nome do último cargo.
+            if (preg_match(self::FOOTNOTE_LINE, $line)) {
+                $footnotes[] = $i;
 
                 continue;
             }
@@ -100,7 +116,7 @@ final class EditalTextParser implements EditalParser
             return [];
         }
 
-        $owner = $this->assignNeighbors($anchors, array_keys($headers));
+        $owner = $this->assignNeighbors($anchors, [...array_keys($headers), ...$footnotes]);
         $cargos = [];
         $seen = [];
         $level = null;
@@ -158,6 +174,18 @@ final class EditalTextParser implements EditalParser
     {
         $isAnchor = array_flip($anchors);
         $isBarrier = array_flip($barriers);
+        // Linha com o nome na própria linha numerada: uma linha solta logo acima dela é do cargo anterior.
+        $inlineName = [];
+        foreach ($anchors as $a) {
+            $segs = self::segments($this->lines[$a]);
+            $first = $segs[0]['text'] ?? '';
+            if (preg_match('/^\d{1,3}\s+(.+)$/u', $first, $m)) {
+                $first = $m[1];
+            } elseif (preg_match('/^\d{1,3}$/', $first)) {
+                $first = $segs[1]['text'] ?? '';
+            }
+            $inlineName[$a] = self::isNameCell($first);
+        }
         $owner = [];
         foreach ($anchors as $a) {
             for ($j = $a - self::NEIGHBOR_LINES; $j <= $a + self::NEIGHBOR_LINES; $j++) {
@@ -171,8 +199,13 @@ final class EditalTextParser implements EditalParser
                     continue;
                 }
                 $nearest = null;
+                // Termina em preposição ("Técnico      em"): o nome continua na linha de baixo.
+                $continuesBelow = preg_match('/\s(?:de|da|do|das|dos|em|e)\s*$/iu', $this->lines[$j]) === 1;
                 foreach ($anchors as $b) {
-                    if ($nearest === null || abs($b - $j) < abs($nearest - $j) || (abs($b - $j) === abs($nearest - $j) && $b > $nearest)) {
+                    // Empate: em geral o nome centralizado começa acima da linha numerada (vai para baixo),
+                    // a não ser que a linha de baixo já traga o nome dela.
+                    $tieGoesDown = abs($b - $j) === abs((int) $nearest - $j) && $b > $nearest && (! $inlineName[$b] || $continuesBelow);
+                    if ($nearest === null || abs($b - $j) < abs($nearest - $j) || $tieGoesDown) {
                         $nearest = $b;
                     }
                 }
@@ -209,10 +242,26 @@ final class EditalTextParser implements EditalParser
             $limit = $segs[1]['col'] ?? PHP_INT_MAX;
         }
 
-        $others = array_slice($segs, $nameParts === [] ? 0 : 1);
+        $others = [];
+        foreach (array_slice($segs, $nameParts === [] ? 0 : 1) as $s) {
+            // "de 02 + C.R.": a preposição do nome justificado colou na célula de vagas.
+            if (preg_match('/^(de|da|do|das|dos|em|e)\s+(.+)$/iu', $s['text'], $c) && preg_match(self::VAGAS, $c[2])) {
+                $nameParts[] = [0, $s['col'], $c[1]];
+                $others[] = ['text' => $c[2], 'col' => $s['col'] + mb_strlen($c[1]) + 1];
+
+                continue;
+            }
+            $others[] = $s;
+        }
         foreach ($neighbors as $j) {
             foreach (self::segments($this->lines[$j]) as $s) {
-                if ($s['col'] < $limit && self::isNameCell($s['text'])) {
+                $t = trim($s['text']);
+                $inNameColumn = $s['col'] < $limit
+                    // Na coluna do nome, "Técnico" é parte do nome, não a escolaridade.
+                    && (self::isNameCell($t) || ($s['col'] <= 8 && preg_match('/^\p{L}/u', $t) === 1 && ! preg_match(self::VAGAS, $t)));
+                // Preposição solta no fim da coluna do nome ("Técnico                    em").
+                $connector = $s['col'] <= $limit + 2 && preg_match(self::CONNECTOR, $t) === 1;
+                if ($inNameColumn || $connector) {
                     $nameParts[] = [$j - $a, $s['col'], $s['text']];
                 } else {
                     $others[] = $s;
@@ -240,7 +289,7 @@ final class EditalTextParser implements EditalParser
 
                 continue;
             }
-            if ($jornada === null && preg_match('/^(\d{1,2})\s?h(?:oras)?\b/iu', $t, $h)) {
+            if ($jornada === null && preg_match('/^(\d{1,2})\s?h(?:s|oras)?\b/iu', $t, $h)) {
                 $jornada = $h[1] . 'h';
 
                 continue;
@@ -276,6 +325,9 @@ final class EditalTextParser implements EditalParser
 
     private static function cleanName(string $name): string
     {
+        // Referência legal que vazou do rodapé ("Psicólogo * LEI Nº 9.735, DE 28 DE…").
+        $name = (string) preg_replace('/\s*\*?\s*\b(?:LEI|DECRETO|RESOLU[CÇ][AÃ]O)\s+(?:COMPLEMENTAR\s+)?N[º°o.].*$/iu', '', $name);
+        $name = (string) preg_replace(self::FOOTNOTE_MARK, '', $name);
         $name = (string) preg_replace('/\s+/u', ' ', $name);
         // "Telefonista- Recepcionista" (quebra de linha no hífen)
         $name = (string) preg_replace('/(\p{L})- (\p{Lu})/u', '$1-$2', $name);

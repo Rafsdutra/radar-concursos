@@ -10,6 +10,7 @@ use App\Application\Documents\ExtractWithLlm;
 use App\Application\Documents\ProcessDocument;
 use App\Application\Documents\ProcessPendingDocuments;
 use App\Application\Documents\QueueLlmBackfill;
+use App\Application\Documents\RecordLlmExtraction;
 use App\Application\Documents\SubmitLlmBatch;
 use App\Application\Notifications\DispatchConcursoEvents;
 use App\Application\Notifications\FlushDeferredAlerts;
@@ -22,6 +23,7 @@ use App\Jobs\SendRemindersJob;
 use App\Models\Concurso;
 use App\Models\ConcursoVersion;
 use App\Models\Document;
+use App\Models\ExtractionSuggestion;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schedule;
@@ -60,6 +62,17 @@ Artisan::command('llm:collect', function (CollectLlmBatches $collect) {
 Artisan::command('llm:backfill {--limit=100}', function (QueueLlmBackfill $backfill) {
     $this->info($backfill((int) $this->option('limit')) . ' edital(is) de concursos "a confirmar" entraram na fila da IA (saem no próximo llm:submit).');
 })->purpose('Põe na fila da IA os editais já processados de concursos ativos que seguem "a confirmar"');
+
+Artisan::command('llm:reapply {id? : id da sugestão (sem id: todas as pendentes)}', function (RecordLlmExtraction $record) {
+    $query = ExtractionSuggestion::query()->where('status', 'pending')->orderBy('id');
+    if ($this->argument('id') !== null) {
+        $query->whereKey((int) $this->argument('id'));
+    }
+    foreach ($query->get() as $s) {
+        $s = $record->reapply($s);
+        $this->info("Sugestão {$s->id}: {$s->status}" . ($s->conflicts ? ' (' . count($s->conflicts) . ' divergência(s))' : ''));
+    }
+})->purpose('Reconcilia de novo as sugestões pendentes com o resultado da IA já guardado (sem custo de API)');
 
 Artisan::command('documents:llm {id : id do documento}', function (ExtractWithLlm $extract) {
     $doc = Document::query()->findOrFail((int) $this->argument('id'));

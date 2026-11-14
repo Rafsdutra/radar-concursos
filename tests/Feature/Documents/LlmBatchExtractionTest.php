@@ -238,3 +238,115 @@ it('backfill: editais de concursos ativos "a confirmar" entram na fila; sem carg
         ->and($ok->fresh()->llm_status)->toBeNull()
         ->and(app(App\Application\Documents\QueueLlmBackfill::class)())->toBe(0); // não enfileira de novo
 });
+
+/** @param  list<string>  $nomes */
+function llmCargos(array $nomes): array
+{
+    return array_map(static fn(string $n) => [
+        'nome' => $n, 'vagas' => 1, 'cadastro_reserva' => false, 'escolaridade' => 'superior', 'formacao' => null,
+        'salario_base_reais' => 5000.0, 'remuneracao_total_reais' => null, 'jornada' => '40h',
+    ], $nomes);
+}
+
+it('nome quebrado pelas regras casa com o da IA e adota o nome do edital', function () {
+    $this->fiscal->update(['nome' => 'Desenvolvimento Sistemas']);
+
+    $s = recordLlm(llmPayload(overrides: ['cargos' => llmCargos(['Técnico em Desenvolvimento de Sistemas'])]));
+
+    $cargo = $this->fiscal->fresh();
+    expect($s->conflicts)->not->toContain(fn($c) => $c['campo'] === 'Cargo não lido pelas regras')
+        ->and($cargo->nome)->toBe('Técnico em Desenvolvimento de Sistemas')
+        ->and($this->concurso->cargos()->count())->toBe(1);
+});
+
+it('nome contido em mais de um cargo não casa (ambíguo)', function () {
+    $this->fiscal->update(['nome' => 'Professor']);
+
+    $s = recordLlm(llmPayload(overrides: ['cargos' => llmCargos(['Professor de Matemática', 'Professor de História'])]));
+
+    expect($s->status)->toBe('pending')
+        ->and(collect($s->conflicts)->where('campo', 'Cargo não lido pelas regras'))->toHaveCount(2)
+        ->and($this->fiscal->fresh()->nome)->toBe('Professor');
+});
+
+it('regras com bem menos cargos que a IA: o quadro da IA prevalece e o cargo lido por engano sai', function () {
+    $this->fiscal->update(['nome' => 'Graduação Aperfeiçoamento Especialização']);
+
+    $s = recordLlm(llmPayload(overrides: ['cargos' => llmCargos(['Biologia', 'Física', 'Química', 'Matemática', 'História'])]));
+
+    $nomes = $this->concurso->cargos()->pluck('nome')->sort()->values()->all();
+    expect($s->status)->toBe('applied')
+        ->and($nomes)->toBe(['Biologia', 'Física', 'História', 'Matemática', 'Química']);
+});
+
+it('nome com sobras do rodapé adota o nome da IA mesmo sendo mais curto', function () {
+    $this->fiscal->update(['nome' => 'Psicólogo * LEI Nº 9.735, DE 28 DE DEZEMBRO DE 2022']);
+
+    recordLlm(llmPayload(overrides: ['cargos' => llmCargos(['Psicólogo'])]));
+
+    expect($this->fiscal->fresh()->nome)->toBe('Psicólogo');
+});
+
+it('reaplica uma sugestão pendente com o resultado guardado, sem chamar a API', function () {
+    $this->fiscal->update(['nome' => 'Graduação Aperfeiçoamento Especialização']);
+    $cargos = llmCargos(['Biologia', 'Física', 'Química', 'Matemática']);
+    // Sugestão gravada antes das regras novas: ficou pendente com o quadro inteiro como divergência.
+    $s = ExtractionSuggestion::query()->create([
+        'concurso_id' => $this->concurso->id, 'document_id' => $this->doc->id, 'provider' => 'anthropic', 'model' => 'claude-opus-5-5',
+        'payload' => [...llmPayload(overrides: ['cargos' => $cargos]), '_meta' => ['input' => 'text']],
+        'status' => 'pending', 'auto_applied' => true, 'conflicts' => [['campo' => 'Cargo não lido pelas regras']],
+    ]);
+
+    $this->artisan('llm:reapply')->expectsOutput("Sugestão {$s->id}: applied")->assertSuccessful();
+
+    expect($s->fresh()->status)->toBe('applied')
+        ->and($s->fresh()->conflicts)->toBeNull()
+        ->and($this->concurso->cargos()->pluck('nome')->sort()->values()->all())->toBe(['Biologia', 'Física', 'Matemática', 'Química']);
+});
+
+it('cargo da revisão manual nunca é removido nem renomeado', function () {
+    $this->fiscal->update(['nome' => 'Graduação Aperfeiçoamento Especialização', 'field_authority' => ['vagas' => DataAuthority::Manual->value]]);
+
+    recordLlm(llmPayload(overrides: ['cargos' => llmCargos(['Biologia', 'Física', 'Química', 'Matemática'])]));
+
+    expect($this->fiscal->fresh()?->nome)->toBe('Graduação Aperfeiçoamento Especialização')
+        ->and($this->concurso->cargos()->count())->toBe(5);
+});
+
+it('backfill e lote priorizam inscrições abertas com prazo mais curto; provas feitas ficam por último', function () {
+    $this->concurso->update(['has_a_confirmar' => true, 'status' => ConcursoStatus::ProvasRealizadas]);
+    $aberto = Concurso::factory()->for(Orgao::factory())->create([
+        'uf' => 'RS', 'status' => ConcursoStatus::InscricoesAbertas, 'has_a_confirmar' => true, 'inscricao_fim' => '2026-12-01',
+    ]);
+    $docAberto = Document::query()->create([
+        'concurso_id' => $aberto->id, 'tipo' => DocumentType::Edital, 'url' => 'https://editais.test/aberto.pdf',
+        'texto' => 'edital aberto', 'path' => 'raw/aberto.pdf',
+    ]);
+
+    expect(app(App\Application\Documents\QueueLlmBackfill::class)(1))->toBe(1)
+        ->and($docAberto->fresh()->llm_status)->toBe('queued')
+        ->and($this->doc->fresh()->llm_status)->toBeNull();
+
+    // Envio: com limite de 1 por lote, vai o do concurso aberto, mesmo com id maior.
+    $this->doc->update(['llm_status' => 'queued', 'llm_input' => 'text']);
+    $fake = new class implements BatchStructuredExtractor {
+        public array $ids = [];
+
+        public function submit(array $requests): string
+        {
+            $this->ids = array_map(fn(LlmRequest $r) => $r->documentId, $requests);
+
+            return 'msgbatch_x';
+        }
+
+        public function collect(string $batchId): ?array
+        {
+            return null;
+        }
+    };
+    $this->app->instance(BatchStructuredExtractor::class, $fake);
+    config(['radar.llm.enabled' => true, 'radar.llm.batch_size' => 1]);
+    app(SubmitLlmBatch::class)();
+
+    expect($fake->ids)->toBe([$docAberto->id]);
+});
