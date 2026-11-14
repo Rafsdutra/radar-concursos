@@ -287,6 +287,14 @@ it('nome com sobras do rodapé adota o nome da IA mesmo sendo mais curto', funct
     expect($this->fiscal->fresh()->nome)->toBe('Psicólogo');
 });
 
+it('nome igual ao da IA a menos da marca de nota perde a marca', function () {
+    $this->fiscal->update(['nome' => 'Fiscal de Tributos*²']);
+
+    recordLlm(llmPayload());
+
+    expect($this->fiscal->fresh()->nome)->toBe('Fiscal de Tributos');
+});
+
 it('reaplica uma sugestão pendente com o resultado guardado, sem chamar a API', function () {
     $this->fiscal->update(['nome' => 'Graduação Aperfeiçoamento Especialização']);
     $cargos = llmCargos(['Biologia', 'Física', 'Química', 'Matemática']);

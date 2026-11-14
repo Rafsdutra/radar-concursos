@@ -63,11 +63,11 @@ Artisan::command('llm:backfill {--limit=100}', function (QueueLlmBackfill $backf
     $this->info($backfill((int) $this->option('limit')) . ' edital(is) de concursos "a confirmar" entraram na fila da IA (saem no próximo llm:submit).');
 })->purpose('Põe na fila da IA os editais já processados de concursos ativos que seguem "a confirmar"');
 
-Artisan::command('llm:reapply {id? : id da sugestão (sem id: todas as pendentes)}', function (RecordLlmExtraction $record) {
-    $query = ExtractionSuggestion::query()->where('status', 'pending')->orderBy('id');
-    if ($this->argument('id') !== null) {
-        $query->whereKey((int) $this->argument('id'));
-    }
+Artisan::command('llm:reapply {id? : id da sugestão, pendente ou aplicada (sem id: todas as pendentes)}', function (RecordLlmExtraction $record) {
+    $query = ExtractionSuggestion::query()->orderBy('id');
+    $this->argument('id') !== null
+        ? $query->whereKey((int) $this->argument('id'))->whereIn('status', ['pending', 'applied'])
+        : $query->where('status', 'pending');
     foreach ($query->get() as $s) {
         $s = $record->reapply($s);
         $this->info("Sugestão {$s->id}: {$s->status}" . ($s->conflicts ? ' (' . count($s->conflicts) . ' divergência(s))' : ''));

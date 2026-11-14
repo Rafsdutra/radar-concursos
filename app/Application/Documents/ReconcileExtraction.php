@@ -135,8 +135,10 @@ final class ReconcileExtraction
             $rc = $llm[$llmKey];
             // Adota o nome do LLM quando ele é mais completo (o das regras saiu truncado) ou quando o
             // das regras traz lixo do PDF (marca de nota, referência legal).
-            $better = mb_strlen((string) $llmKey) > mb_strlen((string) $knownKey) || self::garbled($cargo->nome);
-            if ($llmKey !== $knownKey && $better && ! self::reviewed($cargo)) {
+            // ("Contador*²" e "Contador" já têm a mesma chave normalizada, mas o nome exibido muda.)
+            $better = ($llmKey !== $knownKey && mb_strlen((string) $llmKey) > mb_strlen((string) $knownKey))
+                || (self::garbled($cargo->nome) && ! self::garbled($rc->nome));
+            if ($cargo->nome !== $rc->nome && $better && ! self::reviewed($cargo)) {
                 $renames[$cargo->id] = $rc->nome;
                 $cargo->nome = $rc->nome; // os campos parciais abaixo usam o nome novo
             }
