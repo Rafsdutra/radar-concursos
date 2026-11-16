@@ -106,10 +106,34 @@ if (props.twoFactorEnabled && !props.twoFactorConfirmed) void loadSetup();
 <template>
     <AppLayout title="Conta">
         <div class="mx-auto flex max-w-2xl flex-col gap-4">
+            <!-- No celular a barra lateral (com o "Sair") fica escondida: a sessão é encerrada daqui. -->
+            <Card class="shadow-none">
+                <template #content>
+                    <div class="flex items-center justify-between gap-4">
+                        <div class="min-w-0 text-sm">
+                            <p class="truncate font-semibold">{{ user.name }}</p>
+                            <p class="truncate text-surface-500">{{ user.email }}</p>
+                        </div>
+                        <Button
+                            label="Sair"
+                            icon="pi pi-sign-out"
+                            severity="secondary"
+                            outlined
+                            size="small"
+                            data-testid="logout"
+                            @click="router.post('/logout')"
+                        />
+                    </div>
+                </template>
+            </Card>
+
             <Card v-if="user.is_admin" class="shadow-none">
                 <template #title><span class="text-base">Administração</span></template>
                 <template #content>
                     <nav class="flex flex-col gap-2 text-sm">
+                        <Link :href="route('admin.review.index')" class="text-primary hover:underline">
+                            <i class="pi pi-check-square mr-2" />Revisão de extração
+                        </Link>
                         <Link :href="route('admin.sources.index')" class="text-primary hover:underline">
                             <i class="pi pi-server mr-2" />Fontes de coleta
                         </Link>
