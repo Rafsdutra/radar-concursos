@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Application\Collection\Pipeline;
 
 use App\Application\Collection\DTO\RawConcurso;
+use App\Application\Concursos\CargoMerger;
 use App\Domain\Enums\DataAuthority;
 use App\Domain\Enums\Escolaridade;
 use App\Domain\Normalization\EscolaridadeParser;
@@ -17,7 +18,8 @@ use Illuminate\Support\Collection;
 /**
  * Etapa 4: incorpora os cargos informados pela fonte (nunca apaga os já conhecidos),
  * cria um cargo genérico quando a fonte não lista nenhum e estima salários pela faixa do concurso.
- * Campos definidos por autoridade maior (edital, revisão manual) não são sobrescritos.
+ * Campos definidos por autoridade maior (edital, revisão manual) não são sobrescritos, e uma lista
+ * de cargos lida do edital não ganha cargos novos de quem tem autoridade menor.
  */
 final class CargoSynchronizer
 {
@@ -35,8 +37,16 @@ final class CargoSynchronizer
             $cargos->forget($placeholderKey);
         }
 
+        // Lista de cargos lida do edital (ou revisada): quem só noticia completa os cargos que já
+        // existem, mas não acrescenta outros (seriam o mesmo cargo com outro nome).
+        $listAuthority = (int) $cargos->map(fn(Cargo $c) => CargoMerger::authority($c))->max();
+        $closedList = $authority === DataAuthority::Fonte && $listAuthority > DataAuthority::Fonte->value;
+
         foreach ($raw->cargos as $rc) {
             $key = TextNormalizer::normalize($rc->nome);
+            if ($closedList && ! $cargos->has($key)) {
+                continue;
+            }
             $cargo = $cargos->get($key) ?? new Cargo(['concurso_id' => $concurso->id, 'nome' => mb_substr($rc->nome, 0, 255)]);
             /** @var array<string, int> $stamps */
             $stamps = (array) ($cargo->field_authority ?? []);

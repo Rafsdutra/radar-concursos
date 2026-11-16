@@ -4,12 +4,10 @@ declare(strict_types=1);
 
 namespace App\Application\Concursos;
 
-use App\Application\Collection\Pipeline\CargoSynchronizer;
 use App\Application\Contracts\CountCache;
 use App\Application\Contracts\TransactionRunner;
 use App\Application\Exceptions\BusinessRuleViolation;
 use App\Domain\Enums\DataAuthority;
-use App\Domain\Normalization\TextNormalizer;
 use App\Models\Cargo;
 use App\Models\Concurso;
 use App\Models\ConcursoEvent;
@@ -24,7 +22,7 @@ use Psr\Clock\ClockInterface;
  * Caso de uso: juntar um concurso duplicado ($absorb) no que fica ($keep).
  *
  * Fontes, documentos, eventos, sugestões da IA e o acompanhamento dos usuários passam para o
- * que fica; cargos que ele ainda não tem também. Campos: vale o de maior autoridade
+ * que fica; os cargos são juntados pelo CargoMerger. Campos: vale o de maior autoridade
  * (fonte < edital < manual); empate fica com o que já estava, e campo vazio é preenchido.
  * Não gera eventos (os alertas já saíram por um dos dois); grava uma versão nova.
  */
@@ -39,6 +37,7 @@ final readonly class MergeConcursos
 
     public function __construct(
         private ConcursoClassifier $classifier,
+        private CargoMerger $cargos,
         private ChangeRecorder $changes,
         private TransactionRunner $transactions,
         private CountCache $counts,
@@ -59,7 +58,7 @@ final readonly class MergeConcursos
             }
 
             $this->mergeFields($keep, $absorb);
-            $this->moveCargos($keep, $absorb);
+            $this->cargos->merge($keep, Cargo::query()->where('concurso_id', $keep->id)->get(), Cargo::query()->where('concurso_id', $absorb->id)->get());
             $this->moveRelated($keep, $absorb);
 
             $absorb->delete();
@@ -103,28 +102,6 @@ final readonly class MergeConcursos
         if ($absorb->status->value !== $keep->status->value && $keep->status->canTransitionTo($absorb->status)) {
             $keep->status = $absorb->status;
             $keep->status_changed_at = $absorb->status_changed_at;
-        }
-    }
-
-    private function moveCargos(Concurso $keep, Concurso $absorb): void
-    {
-        $placeholder = TextNormalizer::normalize(CargoSynchronizer::PLACEHOLDER);
-        $existing = Cargo::query()->where('concurso_id', $keep->id)->pluck('nome_normalizado')->all();
-        $incoming = Cargo::query()->where('concurso_id', $absorb->id)->get();
-        $realIncoming = $incoming->filter(fn(Cargo $c) => $c->nome_normalizado !== $placeholder);
-
-        // Cargo genérico some quando o outro lado traz os cargos de verdade.
-        if ($realIncoming->isNotEmpty() && $existing === [$placeholder]) {
-            Cargo::query()->where('concurso_id', $keep->id)->where('nome_normalizado', $placeholder)->delete();
-            $existing = [];
-        }
-        $toMove = $existing === [] ? $incoming : $realIncoming;
-        foreach ($toMove as $cargo) {
-            if (! in_array($cargo->nome_normalizado, $existing, true)) {
-                $cargo->concurso_id = $keep->id;
-                $cargo->save();
-                $existing[] = $cargo->nome_normalizado;
-            }
         }
     }
 

@@ -7,6 +7,7 @@ use App\Application\Collection\DTO\RawConcurso;
 use App\Application\Collection\ProcessCollectedConcurso;
 use App\Domain\Enums\ConcursoEventType;
 use App\Domain\Enums\ConcursoStatus;
+use App\Domain\Enums\DataAuthority;
 use App\Domain\Enums\Escolaridade;
 use App\Domain\Enums\Esfera;
 use App\Domain\Enums\Formacao;
@@ -228,6 +229,20 @@ it('não junta duas páginas da mesma banca sem número de edital', function () 
     expect($edital1->created)->toBeTrue()
         ->and($deNovo->concurso->id)->toBe($edital2->concurso->id)
         ->and(Concurso::query()->count())->toBe(2);
+});
+
+it('fonte não acrescenta cargos a uma lista lida do edital, só completa os que já existem', function () {
+    $edital = $this->processor->process(rawConcurso([
+        'cargos' => [new RawCargo('Professor Ciências', 1, escolaridade: Escolaridade::Superior)],
+    ]), $this->pci, null, $this->today, DataAuthority::Edital);
+    $this->processor->process(rawConcurso([
+        'cargos' => [new RawCargo('Professor de Ciências', 2), new RawCargo('Professor Ciências', 5, jornada: '40h')],
+    ]), $this->pci, null, $this->today);
+
+    $cargos = $edital->concurso->cargos()->get();
+    expect($cargos->pluck('nome')->all())->toBe(['Professor Ciências'])
+        ->and($cargos->first()->vagas)->toBe(1)
+        ->and($cargos->first()->jornada)->toBe('40h');
 });
 
 it('detecta prorrogação de inscrições e gera evento', function () {

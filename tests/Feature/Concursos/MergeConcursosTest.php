@@ -71,6 +71,35 @@ it('troca o cargo genérico pelos cargos de verdade do duplicado', function () {
     expect($merged->cargos()->pluck('nome')->all())->toBe(['Enfermeiro']);
 });
 
+it('a lista de cargos lida do edital prevalece sobre a do agregador', function () {
+    $edital = ['vagas' => DataAuthority::Edital->value, 'salario' => DataAuthority::Edital->value];
+    // Agregador: mesmo cargo escrito de outro jeito, e um cargo com o mesmo nome mas sem dados.
+    Cargo::factory()->create(['concurso_id' => $this->keep->id, 'nome' => 'Professor de Ciências', 'vagas' => 2]);
+    Cargo::factory()->create(['concurso_id' => $this->keep->id, 'nome' => 'Contador', 'vagas' => null, 'jornada' => '40h']);
+    // Banca, lido do edital.
+    Cargo::factory()->create(['concurso_id' => $this->absorb->id, 'nome' => 'Professor Ciências', 'vagas' => 1, 'field_authority' => $edital]);
+    Cargo::factory()->create(['concurso_id' => $this->absorb->id, 'nome' => 'Contador', 'vagas' => 3, 'jornada' => null, 'field_authority' => $edital]);
+
+    $merged = app(MergeConcursos::class)($this->keep->id, $this->absorb->id);
+    $cargos = $merged->cargos()->get()->keyBy('nome');
+
+    expect($cargos->keys()->sort()->values()->all())->toBe(['Contador', 'Professor Ciências'])
+        ->and($cargos['Contador']->vagas)->toBe(3)
+        ->and($cargos['Contador']->jornada)->toBe('40h')
+        ->and($cargos['Contador']->field_authority)->toBe($edital);
+});
+
+it('com as duas listas do mesmo nível, fica o cargo com mais autoridade e a união dos demais', function () {
+    Cargo::factory()->create(['concurso_id' => $this->keep->id, 'nome' => 'Contador', 'vagas' => 1, 'field_authority' => ['vagas' => DataAuthority::Edital->value]]);
+    Cargo::factory()->create(['concurso_id' => $this->absorb->id, 'nome' => 'Contador', 'vagas' => 9]);
+    Cargo::factory()->create(['concurso_id' => $this->absorb->id, 'nome' => 'Enfermeiro', 'field_authority' => ['vagas' => DataAuthority::Edital->value]]);
+
+    $merged = app(MergeConcursos::class)($this->keep->id, $this->absorb->id);
+
+    expect($merged->cargos()->pluck('nome')->sort()->values()->all())->toBe(['Contador', 'Enfermeiro'])
+        ->and($merged->cargos()->where('nome', 'Contador')->value('vagas'))->toBe(1);
+});
+
 it('leva o acompanhamento dos usuários sem perder favorito nem anotação', function () {
     [$ana, $bia] = User::factory()->count(2)->create()->all();
     UserConcurso::query()->create(['user_id' => $ana->id, 'concurso_id' => $this->absorb->id, 'favorito' => true, 'anotacoes' => 'levar RG']);
