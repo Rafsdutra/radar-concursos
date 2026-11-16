@@ -9,6 +9,7 @@ use App\Application\Contracts\DuplicateCandidateFinder;
 use App\Domain\Concursos\Dedup\DuplicatePolicy;
 use App\Domain\Concursos\Dedup\IncomingConcurso;
 use App\Domain\Concursos\Fingerprint;
+use App\Domain\Enums\SourceType;
 use App\Models\Concurso;
 use App\Models\Source;
 use Carbon\CarbonImmutable;
@@ -36,7 +37,14 @@ final readonly class ExistingConcursoFinder
 
         if ($id === null) {
             $best = $this->policy->best(
-                new IncomingConcurso($n->tipo, $raw->numeroEdital, $raw->inscricaoFim, $n->cargoKeys),
+                new IncomingConcurso(
+                    tipo: $n->tipo,
+                    numeroEdital: $raw->numeroEdital,
+                    inscricaoFim: $raw->inscricaoFim,
+                    cargoKeys: $n->cargoKeys,
+                    orgaoKey: $n->orgaoKey,
+                    exclusiveSourceId: $source->tipo === SourceType::Banca ? $source->id : null,
+                ),
                 $this->finder->similar($n->orgaoKey, $n->uf, $now->subMonths(self::LOOKBACK_MONTHS)),
             );
             $id = $best?->concursoId;

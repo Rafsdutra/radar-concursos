@@ -197,6 +197,39 @@ it('não junta editais diferentes do mesmo órgão', function () {
     expect(Concurso::query()->count())->toBe(2);
 });
 
+it('não junta municípios de nome parecido, mas junta "Município de" com "Prefeitura de"', function () {
+    $objetiva = makeSource('App\\Infrastructure\\Sources\\Adapters\\Bancas\\ObjetivaAdapter', ['slug' => 'objetiva', 'tipo' => 'banca']);
+    $municipio = fn(string $nome, string $url, $source) => $this->processor->process(rawConcurso([
+        'url' => $url, 'titulo' => "{$nome}/RS - Concurso Público 001/2026", 'orgaoNome' => $nome, 'uf' => 'RS',
+        'municipioNome' => null, 'numeroEdital' => '001/2026', 'cargos' => [],
+    ]), $source, null, $this->today);
+
+    $xingu = $municipio('Município de Novo Xingu', 'https://banca.test/2622', $objetiva);
+    $cabrais = $municipio('Município de Novo Cabrais', 'https://banca.test/2628', $objetiva);
+    $xinguPci = $municipio('Prefeitura de Novo Xingu', 'https://pci.test/novo-xingu', $this->pci);
+
+    expect($cabrais->created)->toBeTrue()
+        ->and($xinguPci->created)->toBeFalse()
+        ->and($xinguPci->concurso->id)->toBe($xingu->concurso->id)
+        ->and(Concurso::query()->count())->toBe(2);
+});
+
+it('não junta duas páginas da mesma banca sem número de edital', function () {
+    $laSalle = makeSource('App\\Infrastructure\\Sources\\Adapters\\Bancas\\LaSalleAdapter', ['slug' => 'la-salle', 'tipo' => 'banca']);
+    $esteio = fn(string $url) => $this->processor->process(rawConcurso([
+        'url' => $url, 'titulo' => 'Concurso Prefeitura Municipal de Esteio', 'orgaoNome' => 'Prefeitura Municipal de Esteio',
+        'uf' => 'RS', 'municipioNome' => null, 'inscricaoInicio' => null, 'inscricaoFim' => null, 'cargos' => [],
+    ]), $laSalle, null, $this->today);
+
+    $edital2 = $esteio('https://banca.test/esteio0226/');
+    $edital1 = $esteio('https://banca.test/esteio0126/');
+    $deNovo = $esteio('https://banca.test/esteio0226/');
+
+    expect($edital1->created)->toBeTrue()
+        ->and($deNovo->concurso->id)->toBe($edital2->concurso->id)
+        ->and(Concurso::query()->count())->toBe(2);
+});
+
 it('detecta prorrogação de inscrições e gera evento', function () {
     $this->processor->process(rawConcurso(), $this->pci, null, $this->today);
     $result = $this->processor->process(rawConcurso(['inscricaoFim' => CarbonImmutable::parse('2026-12-05')]), $this->pci, null, $this->today);

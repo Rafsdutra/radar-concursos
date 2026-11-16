@@ -5,12 +5,14 @@ declare(strict_types=1);
 namespace App\Domain\Concursos\Dedup;
 
 use App\Domain\Concursos\Fingerprint;
+use App\Domain\Normalization\OrgaoClassifier;
 
 /**
  * Decide qual candidato (se algum) é o mesmo concurso que chegou.
  *
- * Reprovam na hora: tipos diferentes (concurso × processo seletivo), números de edital
- * diferentes ou fim de inscrição a mais de 60 dias. Entre os demais, pontua similaridade
+ * Reprovam na hora: tipos diferentes (concurso × processo seletivo), prefeituras/câmaras de
+ * lugares diferentes, outra página da mesma banca, números de edital diferentes ou fim de
+ * inscrição a mais de 60 dias. Entre os demais, pontua similaridade
  * do órgão, sobreposição de cargos (Jaccard), mesma data de fim e mesmo edital.
  */
 final class DuplicatePolicy
@@ -40,6 +42,19 @@ final class DuplicatePolicy
     public function score(IncomingConcurso $in, DuplicateCandidate $c): ?float
     {
         if ($c->tipo !== $in->tipo || $c->orgaoSimilarity < self::MIN_ORGAO_SIMILARITY) {
+            return null;
+        }
+
+        // Prefeitura/câmara: o lugar decide. "Novo Xingu" × "Novo Cabrais" e "São José" ×
+        // "São José dos Pinhais" são parecidos no trigrama, mas são outros municípios.
+        if (OrgaoClassifier::municipalParts($in->orgaoKey) !== null
+            && OrgaoClassifier::municipalParts($c->orgaoKey) !== null
+            && $in->orgaoKey !== $c->orgaoKey) {
+            return null;
+        }
+
+        // Numa banca cada página é um concurso: outra página da mesma fonte é outro concurso.
+        if ($in->exclusiveSourceId !== null && in_array($in->exclusiveSourceId, $c->sourceIds, true)) {
             return null;
         }
 

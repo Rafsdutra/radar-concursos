@@ -47,9 +47,22 @@ final class OrgaoClassifier
             $t,
         );
         $t = (string) preg_replace('/^prefeitura (do|da) /', 'prefeitura de ', $t);
+        // "Município de Novo Xingu" (como as bancas chamam) é a prefeitura.
+        $t = (string) preg_replace('/^municipio (de|do|da) /', 'prefeitura de ', $t);
         $t = (string) preg_replace('/^camara (do|da) /', 'camara de ', $t);
 
         return trim($t);
+    }
+
+    /**
+     * Partes de um nome canônico de prefeitura/câmara: "prefeitura de esteio" → ['prefeitura', 'esteio'].
+     * Null para os demais órgãos (autarquias, tribunais...), em que o nome não termina num lugar.
+     *
+     * @return array{0: string, 1: string}|null
+     */
+    public static function municipalParts(string $key): ?array
+    {
+        return preg_match('/^(prefeitura|camara) de (.+)$/', $key, $m) === 1 ? [$m[1], $m[2]] : null;
     }
 
     /** Nome de exibição: remove a sigla inicial e a UF do fim, mantendo acentos. */

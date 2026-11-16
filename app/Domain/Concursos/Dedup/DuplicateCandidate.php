@@ -9,7 +9,10 @@ use Carbon\CarbonImmutable;
 /** Concurso já cadastrado que pode ser o mesmo que acabou de chegar de uma fonte. */
 final readonly class DuplicateCandidate
 {
-    /** @param  list<string>  $cargoKeys  nomes normalizados dos cargos */
+    /**
+     * @param  list<string>  $cargoKeys  nomes normalizados dos cargos
+     * @param  list<int>  $sourceIds  fontes que já trouxeram este concurso
+     */
     public function __construct(
         public int $concursoId,
         public float $orgaoSimilarity,
@@ -17,5 +20,7 @@ final readonly class DuplicateCandidate
         public ?string $numeroEdital = null,
         public ?CarbonImmutable $inscricaoFim = null,
         public array $cargoKeys = [],
+        public string $orgaoKey = '',
+        public array $sourceIds = [],
     ) {}
 }

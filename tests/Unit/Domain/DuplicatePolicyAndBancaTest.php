@@ -36,6 +36,28 @@ it('separa editais diferentes e períodos muito distantes', function () {
         ->and($this->policy->best(new IncomingConcurso('concurso_publico', null, $this->fim), [$distante]))->toBeNull();
 });
 
+it('não junta prefeituras ou câmaras de lugares diferentes, mesmo com nomes parecidos', function (string $chegou, string $existente, bool $junta) {
+    $incoming = new IncomingConcurso('concurso_publico', '01/2026', $this->fim, orgaoKey: $chegou);
+    $candidate = new DuplicateCandidate(1, 0.9, 'concurso_publico', '1/2026', $this->fim, orgaoKey: $existente);
+
+    expect($this->policy->best($incoming, [$candidate]) !== null)->toBe($junta);
+})->with([
+    'outro município' => ['prefeitura de novo xingu', 'prefeitura de novo cabrais', false],
+    'nome contido' => ['prefeitura de sao jose', 'prefeitura de sao jose dos pinhais', false],
+    'câmara × prefeitura' => ['camara de esteio', 'prefeitura de esteio', false],
+    'mesmo município' => ['prefeitura de novo xingu', 'prefeitura de novo xingu', true],
+    'órgão não municipal' => ['fundacao hospital centenario', 'fundacao hospital centenario sao leopoldo', true],
+]);
+
+it('não junta duas páginas da mesma banca, mas junta a banca com outra fonte', function () {
+    $incoming = new IncomingConcurso('concurso_publico', null, null, orgaoKey: 'prefeitura de esteio', exclusiveSourceId: 7);
+    $daMesmaBanca = new DuplicateCandidate(1, 1.0, 'concurso_publico', orgaoKey: 'prefeitura de esteio', sourceIds: [7, 15]);
+    $deAgregador = new DuplicateCandidate(2, 1.0, 'concurso_publico', orgaoKey: 'prefeitura de esteio', sourceIds: [3]);
+
+    expect($this->policy->best($incoming, [$daMesmaBanca]))->toBeNull()
+        ->and($this->policy->best($incoming, [$daMesmaBanca, $deAgregador])?->concursoId)->toBe(2);
+});
+
 it('escolhe o candidato com maior pontuação', function () {
     $incoming = new IncomingConcurso('concurso_publico', '05/2026', $this->fim, ['contador']);
     $fraco = new DuplicateCandidate(1, 0.6, 'concurso_publico', null, null, ['medico']);
