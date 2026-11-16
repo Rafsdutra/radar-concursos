@@ -41,7 +41,7 @@ final readonly class EvaluateExtraction
             $scores = [self::RULES => ExtractionScorer::score($case->expected, Reading::fromRules($rules), $case->slug)];
             if ($case->llmPayload !== null) {
                 $scores[self::LLM] = ExtractionScorer::score($case->expected, Reading::fromLlm($case->llmPayload), $case->slug);
-                $scores[self::RECONCILED] = ExtractionScorer::score($case->expected, $this->sandbox->reconcile($rules, $case->llmPayload), $case->slug);
+                $scores[self::RECONCILED] = ExtractionScorer::score($case->expected, $this->sandbox->reconcile($rules, $case->llmPayload, $case->text), $case->slug);
             }
             $rows[] = new EvaluationRow($case->slug, $case->llmTruncated(), $scores);
         }

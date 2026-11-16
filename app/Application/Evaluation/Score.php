@@ -7,7 +7,7 @@ namespace App\Application\Evaluation;
 /** Acertos de uma leitura contra o gabarito; soma-se entre editais (média sobre itens, não sobre editais). */
 final readonly class Score
 {
-    public const array CARGO_FIELDS = ['vagas', 'escolaridade', 'salario', 'jornada'];
+    public const array CARGO_FIELDS = ['nome', 'vagas', 'escolaridade', 'salario', 'jornada'];
 
     public const array EDITAL_FIELDS = ['numero_edital', 'inscricao_inicio', 'inscricao_fim', 'data_prova', 'taxa_min', 'taxa_max'];
 

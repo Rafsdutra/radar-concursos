@@ -32,7 +32,7 @@ final readonly class RecordLlmExtraction
     {
         return $this->tx->run(function () use ($doc, $result, $meta): ExtractionSuggestion {
             $concurso = Concurso::query()->with(['orgao', 'municipio', 'cargos'])->findOrFail($doc->concurso_id);
-            $rec = $this->apply($concurso, $result->payload, $doc->url);
+            $rec = $this->apply($concurso, $result->payload, $doc->url, $doc->texto);
 
             $suggestion = ExtractionSuggestion::query()->create([
                 'concurso_id' => $concurso->id,
@@ -68,8 +68,8 @@ final readonly class RecordLlmExtraction
             $concurso = Concurso::query()->with(['orgao', 'municipio', 'cargos'])->findOrFail($suggestion->concurso_id);
             $payload = $suggestion->payload;
             unset($payload['_meta']);
-            $url = Document::query()->whereKey($suggestion->document_id)->value('url') ?? '';
-            $rec = $this->apply($concurso, $payload, (string) $url);
+            $doc = $suggestion->document_id === null ? null : Document::query()->find($suggestion->document_id, ['id', 'url', 'texto']);
+            $rec = $this->apply($concurso, $payload, $doc->url ?? '', $doc?->texto);
 
             $suggestion->update([
                 'auto_applied' => $suggestion->auto_applied || $rec->fills !== null,
@@ -87,9 +87,9 @@ final readonly class RecordLlmExtraction
     }
 
     /** @param  array<string, mixed>  $payload */
-    private function apply(Concurso $concurso, array $payload, string $url): Reconciliation
+    private function apply(Concurso $concurso, array $payload, string $url, ?string $text): Reconciliation
     {
-        $rec = ($this->reconcile)($concurso, $payload, $url);
+        $rec = ($this->reconcile)($concurso, $payload, $url, $text);
 
         // Nome quebrado pela leitura do PDF → nome do edital; cargo lido por engano sai.
         foreach ($rec->renames as $cargoId => $nome) {

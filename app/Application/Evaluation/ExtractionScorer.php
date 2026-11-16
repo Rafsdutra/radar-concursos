@@ -13,7 +13,8 @@ use App\Domain\Normalization\TextNormalizer;
  * Compara uma leitura com o gabarito.
  *
  * Cargos casam pelo nome normalizado; se não houver nome igual, por nome contido único (a leitura
- * cortou ou completou o nome). Cada campo preenchido no gabarito vale um ponto: cargo não
+ * cortou ou completou o nome) — e o campo "nome" registra se o nome mostrado é o do edital. Cada
+ * campo preenchido no gabarito vale um ponto: cargo não
  * encontrado erra todos os seus campos. Só com cadastro reserva, "0 vagas" e "vagas não
  * informadas" são a mesma coisa. O salário comparado é o que o sistema mostra (base, ou o total
  * quando não há base).
@@ -45,7 +46,8 @@ final class ExtractionScorer
         };
 
         foreach ($expected->cargos as $gold) {
-            $key = self::match(TextNormalizer::normalize($gold->nome), $read, $used);
+            $goldKey = TextNormalizer::normalize($gold->nome);
+            $key = self::match($goldKey, $read, $used);
             $cargo = $key === null ? null : $read[$key];
             if ($key !== null) {
                 $used[$key] = true;
@@ -54,6 +56,11 @@ final class ExtractionScorer
                 $misses[] = "{$label}: cargo não encontrado: {$gold->nome}";
             }
             $where = "{$label} · {$gold->nome}";
+
+            // Achar o cargo por nome contido conta como encontrado; mostrar o nome certo é outro ponto.
+            if ($key !== null) {
+                $add('nome', $key === $goldKey, "{$where}: nome lido \"{$cargo?->nome}\"");
+            }
 
             if ($gold->vagas !== null || $gold->cadastroReserva) {
                 $want = $gold->vagas ?? 0;

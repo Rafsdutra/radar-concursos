@@ -13,10 +13,12 @@ use App\Application\Documents\ProcessDocument;
 use App\Application\Documents\RecordLlmExtraction;
 use App\Application\Evaluation\Reading;
 use App\Domain\Enums\DataAuthority;
+use App\Domain\Enums\DocumentType;
 use App\Domain\Enums\Esfera;
 use App\Domain\Normalization\SalaryInfo;
 use App\Models\Cargo;
 use App\Models\Concurso;
+use App\Models\Document;
 use App\Models\ExtractionSuggestion;
 use Illuminate\Support\Facades\DB;
 
@@ -32,7 +34,7 @@ final readonly class DatabaseReconciliationSandbox implements ReconciliationSand
         private RecordLlmExtraction $llm,
     ) {}
 
-    public function reconcile(EditalData $rules, array $llmPayload): Reading
+    public function reconcile(EditalData $rules, array $llmPayload, string $text): Reading
     {
         DB::beginTransaction();
         try {
@@ -53,8 +55,11 @@ final readonly class DatabaseReconciliationSandbox implements ReconciliationSand
             );
             $concurso = $this->processor->process($raw, ProcessDocument::source(), authority: DataAuthority::Edital)->concurso;
 
+            $doc = Document::query()->create([
+                'concurso_id' => $concurso->id, 'tipo' => DocumentType::Edital, 'url' => 'eval://edital', 'texto' => $text,
+            ]);
             $suggestion = ExtractionSuggestion::query()->create([
-                'concurso_id' => $concurso->id, 'document_id' => null, 'provider' => 'eval', 'model' => 'eval',
+                'concurso_id' => $concurso->id, 'document_id' => $doc->id, 'provider' => 'eval', 'model' => 'eval',
                 'payload' => $llmPayload, 'status' => 'pending',
             ]);
             $suggestion = $this->llm->reapply($suggestion);

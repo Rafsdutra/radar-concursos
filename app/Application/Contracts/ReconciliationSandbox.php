@@ -13,6 +13,9 @@ use App\Application\Evaluation\Reading;
  */
 interface ReconciliationSandbox
 {
-    /** @param  array<string, mixed>  $llmPayload */
-    public function reconcile(EditalData $rules, array $llmPayload): Reading;
+    /**
+     * @param  array<string, mixed>  $llmPayload
+     * @param  string  $text  texto do edital (a conciliação confere nele os cargos que só a IA leu)
+     */
+    public function reconcile(EditalData $rules, array $llmPayload, string $text): Reading;
 }

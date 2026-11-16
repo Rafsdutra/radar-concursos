@@ -69,8 +69,9 @@ O que as regras não conseguem vai para a IA:
 - limite diário, fila priorizada (inscrições abertas e prazo mais curto primeiro) e um interruptor no painel.
   Num teste real, 8 editais custaram cerca de US$ 1,36;
 - **medida contra um gabarito conferido à mão** (`llm:eval`, sem chamar a API): em 10 editais e 306 cargos,
-  as regras encontram 80% dos cargos, a IA 100% e o resultado conciliado 96%. A medida apontou onde a
-  conciliação perde cargos ([avaliação](docs/avaliacao.md)).
+  as regras encontram 80% dos cargos e a IA 100%. A medida mostrou que a conciliação perdia cargos que só a IA
+  lia (96%); corrigida com verificação no texto do edital, chega a 100% nesses editais
+  ([avaliação](docs/avaliacao.md), com o método e as limitações).
 
 **Filtro por cargo em dois lugares, com teste de paridade.** O mesmo filtro existe em PHP (classificação, no
 domínio) e em SQL (listagem). Um teste garante que os dois dão o mesmo resultado.

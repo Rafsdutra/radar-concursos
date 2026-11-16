@@ -26,7 +26,9 @@ it('casa cargos pelo nome e, se não houver igual, pelo nome contido único', fu
 
     expect([$score->expected, $score->found, $score->read])->toBe([3, 2, 3])
         ->and($score->recall())->toBe(2 / 3)
-        ->and($score->precision())->toBe(2 / 3);
+        ->and($score->precision())->toBe(2 / 3)
+        // Achou o agente pelo nome contido, mas o nome mostrado não é o do edital.
+        ->and($score->fields['nome'])->toBe([1, 2]);
 });
 
 it('um cargo lido vale para um só cargo do gabarito; candidatos ambíguos não casam', function () {
@@ -48,7 +50,7 @@ it('compara cada campo do gabarito; cargo não encontrado erra todos', function 
 
     $score = ExtractionScorer::score($gold, $reading, 'x');
 
-    expect($score->fields)->toBe(['vagas' => [1, 2], 'escolaridade' => [1, 1], 'salario' => [1, 2], 'jornada' => [1, 1]])
+    expect($score->fields)->toBe(['nome' => [1, 1], 'vagas' => [1, 2], 'escolaridade' => [1, 1], 'salario' => [1, 2], 'jornada' => [1, 1]])
         ->and($score->misses[0])->toBe('x: cargo não encontrado: Médico');
 });
 

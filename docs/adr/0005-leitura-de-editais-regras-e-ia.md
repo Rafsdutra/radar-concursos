@@ -44,8 +44,10 @@ cada número dependente de um modelo probabilístico, sem forma simples de audit
   com as divergências destacadas.
 - O número que o usuário vê tem origem rastreável: regra, IA ou revisão.
 - A precisão é medida pelo `llm:eval` contra um gabarito conferido à mão ([avaliação](../avaliacao.md)): em
-  10 editais (306 cargos), regras 80%, IA 100% e conciliado 96% dos cargos encontrados. A medida mostrou
-  que a conciliação não acrescenta cargos que só a IA encontrou.
+  10 editais (306 cargos), regras 80% e IA 100% dos cargos encontrados. A medida mostrou que a conciliação
+  não acrescentava cargos que só a IA encontrou (96%). Desde então, esses cargos entram quando o nome
+  aparece no texto do edital, e os pedaços de linha que as regras leram como cargo saem (100% nesses
+  editais; sem evidência no texto, o cargo continua indo para a revisão).
 
 ---
 
@@ -89,5 +91,7 @@ would make every number depend on a probabilistic model with no simple way to au
   the disagreements highlighted.
 - Every number the user sees has a traceable origin: rules, AI or review.
 - Accuracy is measured by `llm:eval` against a hand-checked answer key ([evaluation](../avaliacao.md), in
-  Portuguese): on 10 notices (306 positions), rules found 80%, the AI 100% and the reconciled result 96% of the
-  positions. The measurement showed that reconciliation does not add positions that only the AI found.
+  Portuguese): on 10 notices (306 positions), rules found 80% and the AI 100% of the positions. The
+  measurement showed that reconciliation did not add positions only the AI found (96%). Since then, those
+  positions are added when their name appears in the notice text, and line fragments the rules read as
+  positions are removed (100% on these notices; without evidence in the text, they still go to review).

@@ -10,6 +10,7 @@ final readonly class EvaluationReport
     private const array LABELS = [
         'cargos' => 'Cargos encontrados',
         'precisao' => 'Cargos lidos que existem',
+        'nome' => 'Nome igual ao do edital (dos encontrados)',
         'vagas' => 'Vagas',
         'escolaridade' => 'Escolaridade',
         'salario' => 'Salário',

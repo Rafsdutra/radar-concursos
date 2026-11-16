@@ -6,6 +6,7 @@ namespace App\Application\Documents;
 
 use App\Application\Collection\DTO\RawCargo;
 use App\Application\Collection\DTO\RawConcurso;
+use App\Domain\Concursos\Cargos\CargoName;
 use App\Domain\Concursos\Cargos\GenericCargo;
 use App\Domain\Concursos\Fingerprint;
 use App\Domain\Enums\DataAuthority;
@@ -21,8 +22,11 @@ use App\Models\Concurso;
  * - definido pela leitura do edital e diferente → conflito (vai para a revisão humana);
  * - definido na revisão manual → nunca é tocado.
  * Cargos: casam pelo nome, ou pelo nome contido sem ambiguidade (adotando o nome do LLM quando é mais
- * completo). Cargo que só o LLM achou entra se as regras não leram nenhum, ou se leram bem menos (≤ 1/4:
- * leitura falhou, e os cargos delas que não casaram saem); senão é conflito.
+ * completo). Cargo que só o LLM achou entra se as regras não leram nenhum, se leram bem menos (≤ 1/4:
+ * leitura falhou, e os cargos delas que não casaram saem) ou se o nome dele aparece no texto do edital
+ * (CargoName::foundIn); senão é conflito. Cargo das regras que é só pedaço de um cargo do LLM que fica
+ * na lista, ou mistura de dois deles ("de Votorantim"; "Agente Comunitário de Saúde" diante das
+ * lotações), sai; nome das regras com sobra da linha vizinha adota o do LLM (CargoName::contaminated).
  */
 final class ReconcileExtraction
 {
@@ -33,13 +37,20 @@ final class ReconcileExtraction
 
     private int $agreed = 0;
 
-    /** @param  array<string, mixed>  $payload  formato de EditalSchema */
-    public function __invoke(Concurso $concurso, array $payload, string $url): Reconciliation
+    /** Texto do edital normalizado, para conferir cargos que só o LLM leu ('' = sem texto). */
+    private string $text = '';
+
+    /**
+     * @param  array<string, mixed>  $payload  formato de EditalSchema
+     * @param  string|null  $text  texto do edital (null ou vazio: PDF escaneado, sem como conferir)
+     */
+    public function __invoke(Concurso $concurso, array $payload, string $url, ?string $text = null): Reconciliation
     {
         $concurso->loadMissing(['orgao', 'municipio', 'cargos']);
         $this->conflicts = [];
         $this->filled = 0;
         $this->agreed = 0;
+        $this->text = TextNormalizer::normalize($text);
 
         $raw = LlmPayload::toRaw($concurso, $payload, $url);
         /** @var array<string, int> $stamps */
@@ -137,7 +148,8 @@ final class ReconcileExtraction
             // das regras traz lixo do PDF (marca de nota, referência legal).
             // ("Contador*²" e "Contador" já têm a mesma chave normalizada, mas o nome exibido muda.)
             $better = ($llmKey !== $knownKey && mb_strlen((string) $llmKey) > mb_strlen((string) $knownKey))
-                || (self::garbled($cargo->nome) && ! self::garbled($rc->nome));
+                || (self::garbled($cargo->nome) && ! self::garbled($rc->nome))
+                || CargoName::contaminated((string) $knownKey, (string) $llmKey, array_map('strval', array_keys($llm)));
             if ($cargo->nome !== $rc->nome && $better && ! self::reviewed($cargo)) {
                 $renames[$cargo->id] = $rc->nome;
                 $cargo->nome = $rc->nome; // os campos parciais abaixo usam o nome novo
@@ -148,20 +160,26 @@ final class ReconcileExtraction
             }
         }
 
-        foreach ($unmatchedLlm as $rc) {
-            if ($known === [] || $rulesFailed) {
+        $added = [];
+        foreach ($unmatchedLlm as $llmKey => $rc) {
+            if ($known === [] || $rulesFailed || CargoName::foundIn((string) $llmKey, $this->text)) {
                 $out[] = $rc; // o quadro (ou o que faltava dele) vem do LLM
+                $added[] = (string) $llmKey;
                 $this->filled++;
             } else {
                 $this->conflict('Cargo não lido pelas regras', $rc->nome, null, 'incluir');
             }
         }
 
-        if ($rulesFailed) {
-            foreach ($known as $key => $cargo) {
-                if (! isset($matchedKnown[$key]) && ! self::reviewed($cargo)) {
-                    $removals[] = $cargo->id;
-                }
+        // Cargos do LLM que ficam na lista (casados ou acrescentados): um cargo das regras que é só
+        // pedaço de um deles, ou a mistura de dois (linhas vizinhas coladas), sai.
+        $kept = array_map('strval', [...array_keys($matches), ...$added]);
+        foreach ($known as $key => $cargo) {
+            if (isset($matchedKnown[$key]) || self::reviewed($cargo)) {
+                continue;
+            }
+            if ($rulesFailed || CargoName::coveredBy((string) $key, $kept)) {
+                $removals[] = $cargo->id;
             }
         }
 
@@ -186,7 +204,7 @@ final class ReconcileExtraction
         $candidates = [];
         foreach (array_diff_key($llm, $matches) as $lk => $rc) {
             foreach (array_diff_key($known, array_flip($matches)) as $kk => $cargo) {
-                if (self::contained((string) $lk, (string) $kk)) {
+                if (CargoName::contained((string) $lk, (string) $kk)) {
                     $candidates[$lk][] = $kk;
                 }
             }
@@ -204,22 +222,6 @@ final class ReconcileExtraction
         }
 
         return $matches;
-    }
-
-    /** As palavras significativas de um nome estão todas no outro. */
-    private static function contained(string $a, string $b): bool
-    {
-        $words = static fn(string $s): array => array_values(array_filter(
-            explode(' ', $s),
-            static fn(string $w) => mb_strlen($w) >= 3 && ! in_array($w, ['das', 'dos', 'com', 'para'], true),
-        ));
-        [$wa, $wb] = [$words($a), $words($b)];
-        if ($wa === [] || $wb === []) {
-            return false;
-        }
-        [$short, $long] = count($wa) <= count($wb) ? [$wa, $wb] : [$wb, $wa];
-
-        return array_diff($short, $long) === [];
     }
 
     /** "Contador*²", "Psicólogo * LEI Nº 9.735…": nome lido com sobras do rodapé. */

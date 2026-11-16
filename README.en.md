@@ -74,8 +74,9 @@ rules cannot read goes to the AI:
 - a daily limit, a prioritised queue (open registration and nearest deadline first) and an admin switch.
   In a real run, 8 notices cost about US$ 1.36;
 - **measured against a hand-checked answer key** (`llm:eval`, no API calls): on 10 notices and 306
-  positions, the rules find 80% of the positions, the AI 100% and the reconciled result 96%. The measurement
-  showed where reconciliation loses positions ([evaluation](docs/avaliacao.md), in Portuguese).
+  positions, the rules find 80% of the positions and the AI 100%. The measurement showed that reconciliation
+  was losing positions only the AI read (96%); fixed by checking them against the notice text, it reaches
+  100% on these notices ([evaluation](docs/avaliacao.md), in Portuguese, with method and limitations).
 
 **Position filter in two places, with a parity test.** The same filter exists in PHP (classification, in the
 domain) and in SQL (listing). A test guarantees both give the same result.

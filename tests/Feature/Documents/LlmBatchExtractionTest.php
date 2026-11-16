@@ -288,6 +288,49 @@ it('nome quebrado pelas regras casa com o da IA e adota o nome do edital', funct
         ->and($this->concurso->cargos()->count())->toBe(1);
 });
 
+it('cargo que só a IA leu entra quando o nome aparece no texto do edital', function () {
+    $this->doc->update(['texto' => "Fiscal de Tributos  02  R$ 4.500,00\n14 Nutricionista   C.R.   Superior   20h   R$ 2.878,92"]);
+
+    $s = recordLlm(llmPayload(overrides: ['cargos' => [...llmPayload()['cargos'], ...llmCargos(['Nutricionista', 'Astronauta'])]]));
+
+    expect($this->concurso->cargos()->pluck('nome')->sort()->values()->all())->toBe(['Fiscal de Tributos', 'Nutricionista'])
+        ->and(collect($s->conflicts)->where('campo', 'Cargo não lido pelas regras')->pluck('cargo')->all())->toBe(['Astronauta']);
+});
+
+it('lotações da IA substituem o cargo lido sem lotação; fragmentos das regras saem', function () {
+    $this->fiscal->update(['nome' => 'Agente Comunitário de Saúde']);
+    $fragmento = Cargo::factory()->for($this->concurso)->create(['nome' => 'de Votorantim']);
+    $this->doc->update(['texto' => "Agente Comunitário\n de Saúde UBS  C.R.  Médio  40h  R$ 3.036,00\n Centro\n"
+        . "Agente Comunitário\n de Saúde UBS  C.R.  Médio  40h  R$ 3.036,00\n Votorantim\n"]);
+
+    $s = recordLlm(llmPayload(overrides: ['cargos' => llmCargos(['Agente Comunitário de Saúde UBS Centro', 'Agente Comunitário de Saúde UBS Votorantim'])]));
+
+    expect($this->concurso->cargos()->pluck('nome')->sort()->values()->all())
+        ->toBe(['Agente Comunitário de Saúde UBS Centro', 'Agente Comunitário de Saúde UBS Votorantim'])
+        ->and(Cargo::query()->find($fragmento->id))->toBeNull()
+        ->and(collect($s->conflicts)->where('campo', 'Cargo não lido pelas regras'))->toBeEmpty();
+});
+
+it('nome com sobra da linha vizinha adota o nome da IA', function () {
+    $this->fiscal->update(['nome' => 'Galvani Agente de Combate às Endemias']);
+    $this->doc->update(['texto' => "Agente Comunitário de Saúde UBS Galvani  C.R.\nAgente de Combate às Endemias  C.R."]);
+
+    recordLlm(llmPayload(overrides: ['cargos' => llmCargos(['Agente de Combate às Endemias', 'Agente Comunitário de Saúde UBS Galvani'])]));
+
+    expect($this->concurso->cargos()->pluck('nome')->sort()->values()->all())
+        ->toBe(['Agente Comunitário de Saúde UBS Galvani', 'Agente de Combate às Endemias']);
+});
+
+it('cargo revisado à mão não sai como fragmento', function () {
+    $this->fiscal->update(['nome' => 'Agente Comunitário de Saúde', 'field_authority' => ['vagas' => DataAuthority::Manual->value]]);
+    $this->doc->update(['texto' => "Agente Comunitário de Saúde UBS Centro  C.R.\nAgente Comunitário de Saúde UBS Interior  C.R."]);
+
+    recordLlm(llmPayload(overrides: ['cargos' => llmCargos(['Agente Comunitário de Saúde UBS Centro', 'Agente Comunitário de Saúde UBS Interior'])]));
+
+    expect($this->concurso->cargos()->pluck('nome')->sort()->values()->all())
+        ->toBe(['Agente Comunitário de Saúde', 'Agente Comunitário de Saúde UBS Centro', 'Agente Comunitário de Saúde UBS Interior']);
+});
+
 it('nome contido em mais de um cargo não casa (ambíguo)', function () {
     $this->fiscal->update(['nome' => 'Professor']);
 
