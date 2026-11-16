@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Domain\Normalization;
 
+use App\Domain\Concursos\Cargos\GenericCargo;
 use App\Domain\Enums\Escolaridade;
 use App\Domain\Enums\Formacao;
 
@@ -61,7 +62,7 @@ final class FormacaoClassifier
         }
 
         $t = TextNormalizer::normalize($cargo);
-        if ($t === '' || $t === 'varios cargos') {
+        if ($t === '' || $t === GenericCargo::KEY) {
             return null;
         }
 

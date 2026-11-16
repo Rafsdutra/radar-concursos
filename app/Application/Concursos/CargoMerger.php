@@ -4,21 +4,15 @@ declare(strict_types=1);
 
 namespace App\Application\Concursos;
 
-use App\Application\Collection\Pipeline\CargoSynchronizer;
-use App\Domain\Enums\DataAuthority;
-use App\Domain\Normalization\TextNormalizer;
+use App\Domain\Concursos\Authority\AuthorityStamps;
+use App\Domain\Concursos\Cargos\CargoListMerge;
+use App\Domain\Concursos\Cargos\CargoRef;
 use App\Models\Cargo;
 use App\Models\Concurso;
 
 /**
- * Junta duas listas de cargos do mesmo concurso (fusão de duplicados).
- *
- * - A lista lida do edital (algum cargo com autoridade edital/manual) prevalece sobre a de quem
- *   só noticiou: os cargos que só existem na lista mais fraca saem, porque costumam ser o mesmo
- *   cargo escrito de outro jeito ("Professor Ciências" × "Professor de Ciências").
- * - Listas de mesma autoridade: união.
- * - Mesmo nome dos dois lados: fica o de maior autoridade (empate: o que já estava) e os campos
- *   vazios dele são preenchidos com os do outro.
+ * Aplica na persistência a fusão de duas listas de cargos decidida por
+ * {@see CargoListMerge::plan()} (as regras estão lá, no domínio).
  */
 final class CargoMerger
 {
@@ -31,84 +25,63 @@ final class CargoMerger
      */
     public function merge(Concurso $keep, iterable $ours, iterable $theirs): void
     {
-        $placeholder = TextNormalizer::normalize(CargoSynchronizer::PLACEHOLDER);
-        $ours = $this->byName($ours);
-        $theirs = $this->byName($theirs);
+        $ours = collect($ours)->keyBy(fn(Cargo $c) => $c->nome_normalizado);
+        $theirs = collect($theirs)->keyBy(fn(Cargo $c) => $c->nome_normalizado);
 
-        // Cargo genérico sai quando algum dos lados traz cargos de verdade; senão, fica um só
-        // (os dois genéricos têm o mesmo nome e caem na regra de "mesmo nome" abaixo).
-        $hasReal = $ours->keys()->merge($theirs->keys())->contains(fn(string $k) => $k !== $placeholder);
-        if ($hasReal) {
-            foreach ([$ours, $theirs] as $side) {
-                $generic = $side->pull($placeholder);
-                if ($generic?->exists) {
-                    $generic->delete();
-                }
-            }
+        $plan = CargoListMerge::plan(
+            array_values($ours->map(self::ref(...))->all()),
+            array_values($theirs->map(self::ref(...))->all()),
+        );
+
+        foreach ($plan->deleteOurs as $key) {
+            $ours->get($key)?->delete();
         }
-
-        $oursAuthority = $this->listAuthority($ours);
-        $theirsAuthority = $this->listAuthority($theirs);
-
-        foreach ($ours as $key => $cargo) {
-            if (! $theirs->has($key) && $theirsAuthority > $oursAuthority) {
-                $cargo->delete();
-            }
+        foreach ($plan->dropTheirs as $key) {
+            self::discard($theirs->get($key));
         }
-
-        foreach ($theirs as $key => $cargo) {
-            $mine = $ours->get($key);
-            if ($mine === null) {
-                if ($oursAuthority > $theirsAuthority) {
-                    if ($cargo->exists) {
-                        $cargo->delete();
-                    }
-                } else {
-                    $this->moveTo($keep, $cargo);
-                }
-
-                continue;
+        foreach ($plan->moveTheirs as $key) {
+            self::moveTo($keep, $theirs->get($key));
+        }
+        foreach ($plan->resolved as $resolution) {
+            [$winner, $loser] = $resolution->theirsWins
+                ? [$theirs->get($resolution->key), $ours->get($resolution->key)]
+                : [$ours->get($resolution->key), $theirs->get($resolution->key)];
+            self::discard($loser);
+            if ($winner !== null) {
+                $winner->forceFill($resolution->fill);
+                $winner->cadastro_reserva = $resolution->cadastroReserva;
+                self::moveTo($keep, $winner);
             }
-
-            [$winner, $loser] = self::authority($cargo) > self::authority($mine) ? [$cargo, $mine] : [$mine, $cargo];
-            foreach (self::FILLABLE as $field) {
-                if ($winner->getAttribute($field) === null && $loser->getAttribute($field) !== null) {
-                    $winner->setAttribute($field, $loser->getAttribute($field));
-                }
-            }
-            $winner->cadastro_reserva = $winner->cadastro_reserva || $loser->cadastro_reserva;
-            if ($loser->exists) {
-                $loser->delete();
-            }
-            $this->moveTo($keep, $winner);
         }
     }
 
-    /**
-     * @param  iterable<Cargo>  $cargos
-     * @return \Illuminate\Support\Collection<string, Cargo>
-     */
-    private function byName(iterable $cargos): \Illuminate\Support\Collection
+    public static function ref(Cargo $cargo): CargoRef
     {
-        return collect($cargos)->keyBy(fn(Cargo $c) => $c->nome_normalizado);
+        return new CargoRef(
+            key: $cargo->nome_normalizado,
+            stamps: self::stamps($cargo),
+            fillable: array_combine(self::FILLABLE, array_map(fn(string $f) => $cargo->getAttribute($f), self::FILLABLE)),
+            cadastroReserva: (bool) $cargo->cadastro_reserva,
+        );
     }
 
-    /** @param  \Illuminate\Support\Collection<string, Cargo>  $cargos */
-    private function listAuthority(\Illuminate\Support\Collection $cargos): int
+    public static function stamps(Cargo $cargo): AuthorityStamps
     {
-        return (int) $cargos->map(fn(Cargo $c) => self::authority($c))->max();
+        return AuthorityStamps::fromArray((array) ($cargo->field_authority ?? []));
     }
 
-    public static function authority(Cargo $cargo): int
+    private static function discard(?Cargo $cargo): void
     {
-        $stamps = array_map('intval', (array) ($cargo->field_authority ?? []));
-
-        return max([DataAuthority::Fonte->value, ...array_values($stamps)]);
+        if ($cargo?->exists) {
+            $cargo->delete();
+        }
     }
 
-    private function moveTo(Concurso $keep, Cargo $cargo): void
+    private static function moveTo(Concurso $keep, ?Cargo $cargo): void
     {
-        $cargo->concurso_id = $keep->id;
-        $cargo->save();
+        if ($cargo !== null) {
+            $cargo->concurso_id = $keep->id;
+            $cargo->save();
+        }
     }
 }

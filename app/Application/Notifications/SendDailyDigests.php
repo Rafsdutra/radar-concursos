@@ -63,9 +63,9 @@ final readonly class SendDailyDigests
             return false;
         }
 
-        $messages = $deliveries->map(fn(NotificationDelivery $d) => AlertMessage::fromArray((array) $d->payload))
+        $messages = array_values($deliveries->map(fn(NotificationDelivery $d) => AlertMessage::fromArray((array) $d->payload))
             ->sortByDesc(fn(AlertMessage $m) => $m->prioritario)
-            ->values()->all();
+            ->all());
 
         try {
             $this->sender->sendDigest($user, $messages);

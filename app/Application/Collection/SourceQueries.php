@@ -20,12 +20,12 @@ final readonly class SourceQueries
     /** @return list<SourceOverview> */
     public function all(): array
     {
-        return Source::query()
+        return array_values(Source::query()
             ->withCount('concursoSources')
             ->orderBy('prioridade')
             ->get()
             ->map(fn(Source $s) => $this->overview($s))
-            ->values()->all();
+            ->all());
     }
 
     public function detail(Source $source): SourceDetail

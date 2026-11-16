@@ -6,6 +6,7 @@ namespace App\Application\Concursos;
 
 use App\Application\Contracts\InterestCriteriaRepository;
 use App\Application\Filtering\FilterFacts;
+use App\Domain\Concursos\Cargos\GenericCargo;
 use App\Domain\Filtering\CargoFilter;
 use App\Domain\Filtering\FilterCriteria;
 use App\Domain\Filtering\FilterResult;
@@ -66,7 +67,7 @@ final readonly class ConcursoClassifier
                 if ($cargo->escolaridade === null) {
                     $reasons['escolaridade_desconhecida'] = true;
                 }
-                if ($cargo->nome_normalizado === 'varios cargos') {
+                if ($cargo->nome_normalizado === GenericCargo::KEY) {
                     $reasons['cargos_nao_identificados'] = true;
                 }
             }

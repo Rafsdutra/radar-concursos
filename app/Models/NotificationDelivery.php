@@ -16,6 +16,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  *
  * @property int $id
  * @property int $user_id
+ * @property-read User $user (chave estrangeira obrigatória)
  * @property int|null $concurso_event_id
  * @property NotificationType $notification_type
  * @property NotificationChannel $channel

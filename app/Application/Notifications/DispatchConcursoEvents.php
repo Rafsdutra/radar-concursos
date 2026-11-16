@@ -23,14 +23,6 @@ use Psr\Log\LoggerInterface;
  */
 final readonly class DispatchConcursoEvents
 {
-    /** Ordem de preferência quando vários eventos do mesmo concurso chegam juntos. */
-    private const array RANK = [
-        'novo_concurso' => 0,
-        'edital_publicado' => 1,
-        'inscricoes_abertas' => 2,
-        'alteracao_favorito' => 3,
-    ];
-
     public function __construct(
         private AlertAudience $audience,
         private ConcursoAlertFactory $messages,
@@ -96,7 +88,7 @@ final readonly class DispatchConcursoEvents
             $best = null;
             foreach ($events as $event) {
                 $type = EventRouting::typeFor($event->type, $who['matches'], $who['favorito']);
-                if ($type !== null && ($best === null || self::RANK[$type->value] < self::RANK[$best[1]->value])) {
+                if ($type !== null && ($best === null || $type->precedence() < $best[1]->precedence())) {
                     $best = [$event, $type];
                 }
             }

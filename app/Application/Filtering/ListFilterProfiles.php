@@ -22,14 +22,14 @@ final readonly class ListFilterProfiles
     {
         $profiles = $user->filterProfiles()->orderByDesc('is_default')->orderBy('nome')->get();
 
-        $municipioIds = $profiles
+        $municipioIds = array_values($profiles
             ->flatMap(fn(FilterProfile $p) => $p->filter_criteria->municipios)
-            ->unique()->values()->all();
+            ->unique()->all());
 
         return new FilterProfilesOverview(
-            profiles: $profiles
+            profiles: array_values($profiles
                 ->map(fn(FilterProfile $p) => ['profile' => $p, 'counts' => ($this->counter)($p->filter_criteria, $user)])
-                ->values()->all(),
+                ->all()),
             defaults: $this->globalCriteria->get(),
             municipios: $this->geography->municipiosByIds($municipioIds),
         );

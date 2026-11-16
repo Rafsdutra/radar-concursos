@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Domain\Concursos\Dedup;
 
+use App\Domain\Concursos\Cargos\GenericCargo;
 use App\Domain\Concursos\Fingerprint;
 use App\Domain\Normalization\OrgaoClassifier;
 
@@ -20,8 +21,6 @@ final class DuplicatePolicy
     public const float MIN_ORGAO_SIMILARITY = 0.55;
 
     public const float MIN_SCORE = 0.6;
-
-    private const string PLACEHOLDER = 'varios cargos';
 
     /** @param  list<DuplicateCandidate>  $candidates */
     public function best(IncomingConcurso $incoming, array $candidates): ?DuplicateCandidate
@@ -71,8 +70,8 @@ final class DuplicatePolicy
         $score = $c->orgaoSimilarity * 0.6;
 
         // Sobreposição de cargos (Jaccard). Sem cargos de um dos lados: neutro.
-        $existing = array_values(array_filter($c->cargoKeys, static fn(string $k) => $k !== self::PLACEHOLDER));
-        $incoming = array_values(array_filter($in->cargoKeys, static fn(string $k) => $k !== self::PLACEHOLDER));
+        $existing = array_values(array_filter($c->cargoKeys, static fn(string $k) => $k !== GenericCargo::KEY));
+        $incoming = array_values(array_filter($in->cargoKeys, static fn(string $k) => $k !== GenericCargo::KEY));
         if ($existing === [] || $incoming === []) {
             $score += 0.15;
         } else {

@@ -61,6 +61,14 @@
             "@php artisan config:clear --ansi @no_additional_args",
             "@php artisan test"
         ],
+        "analyse": [
+            "phpstan analyse --memory-limit=1G --no-progress",
+            "phpstan analyse -c phpstan-application.neon --memory-limit=1G --no-progress",
+            "phpstan analyse -c phpstan-domain.neon --memory-limit=1G --no-progress"
+        ],
+        "mutation": [
+            "pest tests/Unit/Domain --mutate --parallel --min=85"
+        ],
         "post-autoload-dump": [
             "Illuminate\\Foundation\\ComposerScripts::postAutoloadDump",
             "@php artisan package:discover --ansi"

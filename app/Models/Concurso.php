@@ -19,6 +19,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 /**
  * @property int $id
  * @property int $orgao_id
+ * @property-read Orgao $orgao (orgao_id é obrigatório)
  * @property int|null $banca_id
  * @property string|null $uf
  * @property int|null $municipio_id

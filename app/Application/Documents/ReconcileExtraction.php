@@ -6,7 +6,7 @@ namespace App\Application\Documents;
 
 use App\Application\Collection\DTO\RawCargo;
 use App\Application\Collection\DTO\RawConcurso;
-use App\Application\Collection\Pipeline\CargoSynchronizer;
+use App\Domain\Concursos\Cargos\GenericCargo;
 use App\Domain\Concursos\Fingerprint;
 use App\Domain\Enums\DataAuthority;
 use App\Domain\Normalization\SalaryInfo;
@@ -105,7 +105,7 @@ final class ReconcileExtraction
     {
         $renames = [];
         $removals = [];
-        $placeholder = TextNormalizer::normalize(CargoSynchronizer::PLACEHOLDER);
+        $placeholder = GenericCargo::KEY;
         /** @var array<string, Cargo> $known */
         $known = [];
         foreach ($concurso->cargos as $cargo) {

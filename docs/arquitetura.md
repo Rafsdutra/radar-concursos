@@ -16,8 +16,10 @@ app/
 │   ├── Enums/         máquina de estados do concurso, escolaridade, formação, canais...
 │   ├── Filtering/     FilterCriteria, CargoFilter (avalia CargoFacts/ConcursoFacts)
 │   ├── Concursos/     StatusResolver, Fingerprint, TitleSignals, Changes/ (regras de mudança),
-│   │                  Dedup/ (política de duplicatas), Bancas/ (identificação da banca)
-│   └── Normalization/ parsers de salário, datas, escolaridade, órgão, TI, formação
+│   │                  Dedup/ (política de duplicatas), Bancas/ (identificação da banca),
+│   │                  Authority/ (autoridade dos dados por campo), Cargos/ (fusão de listas de cargos)
+│   ├── Normalization/ parsers de salário, datas, escolaridade, órgão, TI, formação
+│   └── Support/       Typed (leitura tipada de JSON/snapshots)
 ├── Application/       casos de uso + portas
 │   ├── Contracts/     portas: ConcursoSearch, InterestCriteriaRepository, TransactionRunner, Mutex,
 │   │                  JobScheduler, Geography, BancaCatalog, DuplicateCandidateFinder, DocumentFetcher,
@@ -59,6 +61,25 @@ app/
 - Erros de regra de negócio não têm try/catch nos controllers: `BusinessRuleViolation` vira flash
   "error" (ou 422 em JSON) e `NotFound` vira 404, em `bootstrap/app.php`.
 - Portas são interfaces; a implementação é escolhida só no `ArchitectureServiceProvider`.
+
+**As regras de negócio mais delicadas ficam no domínio, sem banco.** A autoridade dos dados
+(fonte < edital < revisão manual) é uma regra só, usada na coleta, na leitura do edital, na revisão
+manual e na fusão de duplicados:
+
+- `AuthorityStamps`: objeto de valor imutável com a autoridade de cada campo (`field_authority`).
+- `FieldMerge::incorporate()` (informação nova de uma fonte) e `FieldMerge::combine()` (fusão de
+  dois registros duplicados).
+- `CargoListMerge::plan()`: decide, entre duas listas de cargos, o que fica, o que sai e o que é
+  completado; devolve um plano que a Application aplica no Eloquent (`CargoMerger`).
+  `CargoListMerge::acceptsNew()`: com a lista lida do edital, quem só noticia não acrescenta cargos.
+
+Essas regras nasceram em código da Application misturado com Eloquent e tiveram bugs em produção
+(cargos lidos do edital perdidos numa fusão, cargo genérico apagado dos dois lados). Extraídas para
+funções puras, ganharam testes unitários com tabela de casos e **teste de mutação**
+(`composer mutation`, Pest `--mutate`), que mede se os testes realmente pegam uma regra alterada.
+
+**Análise estática por camada:** o app inteiro roda o Larastan no nível 6; a `Application`, no 8
+(nulos tratados, listas tipadas); o `Domain`, no 10, o máximo (`composer analyse`).
 
 **SOLID na prática:**
 

@@ -32,6 +32,24 @@ enum NotificationType: string
         };
     }
 
+    /**
+     * Quando vários eventos do mesmo concurso chegam juntos, o usuário recebe um alerta só: o do
+     * tipo mais específico (menor número). Descobrir um concurso compatível diz mais que "o edital
+     * saiu", que diz mais que "abriram as inscrições", que diz mais que "algo mudou".
+     */
+    public function precedence(): int
+    {
+        return match ($this) {
+            self::NovoConcurso => 0,
+            self::EditalPublicado => 1,
+            self::InscricoesAbertas => 2,
+            self::AlteracaoFavorito => 3,
+            self::PrazoInscricao => 4,
+            self::ProvaProxima => 5,
+            self::FalhaFonte => 6,
+        };
+    }
+
     public function adminOnly(): bool
     {
         return $this === self::FalhaFonte;

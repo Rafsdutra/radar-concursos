@@ -4,14 +4,14 @@ declare(strict_types=1);
 
 namespace App\Application\Review;
 
-use App\Application\Collection\Pipeline\CargoSynchronizer;
 use App\Application\Concursos\ChangeRecorder;
 use App\Application\Concursos\ConcursoClassifier;
 use App\Application\Contracts\CountCache;
 use App\Application\Contracts\TransactionRunner;
 use App\Application\Exceptions\BusinessRuleViolation;
+use App\Domain\Concursos\Authority\AuthorityStamps;
+use App\Domain\Concursos\Cargos\GenericCargo;
 use App\Domain\Enums\DataAuthority;
-use App\Domain\Normalization\TextNormalizer;
 use App\Models\Cargo;
 use App\Models\Concurso;
 use App\Models\User;
@@ -48,8 +48,7 @@ final readonly class SaveReview
             $before = $this->changes->snapshot($concurso);
             $manual = DataAuthority::Manual;
 
-            /** @var array<string, int> $stamps */
-            $stamps = (array) ($concurso->field_authority ?? []);
+            $stamps = AuthorityStamps::fromArray((array) ($concurso->field_authority ?? []));
             $fields = [
                 'inscricao_inicio' => $data->inscricaoInicio?->toDateString(),
                 'inscricao_fim' => $data->inscricaoFim?->toDateString(),
@@ -59,9 +58,9 @@ final readonly class SaveReview
             ];
             foreach ($fields as $field => $value) {
                 $concurso->setAttribute($field, $value);
-                $stamps = $manual->stamp($stamps, $field);
+                $stamps = $stamps->stamp($field, $manual);
             }
-            $concurso->field_authority = $stamps;
+            $concurso->field_authority = $stamps->toArray();
 
             $this->cargos($concurso, $data->cargos);
 
@@ -111,16 +110,16 @@ final readonly class SaveReview
             $cargo->salario_desconhecido = ! $hasSalary && ($cargo->salario_min === null && $cargo->salario_max === null);
             $cargo->confianca = '1.00';
 
-            $stamps = (array) ($cargo->field_authority ?? []);
+            $stamps = AuthorityStamps::fromArray((array) ($cargo->field_authority ?? []));
             foreach (['vagas', 'escolaridade', 'formacao', 'salario', 'jornada'] as $field) {
-                $stamps = $manual->stamp($stamps, $field);
+                $stamps = $stamps->stamp($field, $manual);
             }
-            $cargo->field_authority = $stamps;
+            $cargo->field_authority = $stamps->toArray();
             $cargo->save();
         }
 
         // Cargo genérico some quando há cargos de verdade.
-        $placeholder = TextNormalizer::normalize(CargoSynchronizer::PLACEHOLDER);
+        $placeholder = GenericCargo::KEY;
         if ($concurso->cargos()->where('nome_normalizado', '!=', $placeholder)->exists()) {
             $concurso->cargos()->where('nome_normalizado', $placeholder)->delete();
         }

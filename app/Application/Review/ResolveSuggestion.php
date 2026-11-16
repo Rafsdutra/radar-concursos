@@ -42,6 +42,6 @@ final readonly class ResolveSuggestion
 
     public static function toRaw(Concurso $concurso, ExtractionSuggestion $s): RawConcurso
     {
-        return LlmPayload::toRaw($concurso, $s->payload, $s->document_id !== null ? $s->document->url : ('llm:' . $s->id));
+        return LlmPayload::toRaw($concurso, $s->payload, $s->document->url ?? ('llm:' . $s->id));
     }
 }

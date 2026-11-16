@@ -68,7 +68,7 @@ final readonly class CalendarQuery
     /** @return list<array{id: int, nome: string}> perfis para o seletor */
     public function profiles(User $user): array
     {
-        return $user->filterProfiles()->orderByDesc('is_default')->orderBy('nome')->get(['id', 'nome'])
-            ->map(fn(FilterProfile $p) => ['id' => $p->id, 'nome' => $p->nome])->values()->all();
+        return array_values($user->filterProfiles()->orderByDesc('is_default')->orderBy('nome')->get(['id', 'nome'])
+            ->map(fn(FilterProfile $p) => ['id' => $p->id, 'nome' => $p->nome])->all());
     }
 }

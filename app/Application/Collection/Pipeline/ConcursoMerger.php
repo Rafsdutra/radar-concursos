@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace App\Application\Collection\Pipeline;
 
 use App\Application\Collection\DTO\RawConcurso;
+use App\Domain\Concursos\Authority\AuthorityStamps;
+use App\Domain\Concursos\Authority\FieldMerge;
 use App\Domain\Concursos\Fingerprint;
 use App\Domain\Concursos\StatusResolver;
 use App\Domain\Enums\DataAuthority;
@@ -95,19 +97,15 @@ final class ConcursoMerger
 
         // Novo período de inscrição sem data de início: não mantém um início antigo incoerente.
         if ($raw->inscricaoFim !== null && $raw->inscricaoInicio === null
-            && $authority->canOverwrite((array) ($concurso->field_authority ?? []), 'inscricao_inicio')
+            && $authority->overrides(AuthorityStamps::fromArray((array) ($concurso->field_authority ?? []))->of('inscricao_inicio'))
             && $concurso->inscricao_inicio !== null && $concurso->inscricao_inicio->gt($raw->inscricaoFim)) {
             $concurso->inscricao_inicio = null;
         }
 
-        /** @var array<string, int> $stamps */
-        $stamps = (array) ($concurso->field_authority ?? []);
-        foreach ($incoming as $field => $value) {
-            if ($value !== null && $authority->canOverwrite($stamps, $field)) {
-                $concurso->setAttribute($field, $value);
-                $stamps = $authority->stamp($stamps, $field);
-            }
+        $result = FieldMerge::incorporate(AuthorityStamps::fromArray((array) ($concurso->field_authority ?? [])), $incoming, $authority);
+        foreach ($result->changes as $field => $value) {
+            $concurso->setAttribute($field, $value);
         }
-        $concurso->field_authority = $stamps;
+        $concurso->field_authority = $result->stamps->toArray();
     }
 }

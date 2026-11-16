@@ -9,6 +9,7 @@ use App\Domain\Enums\Esfera;
 use App\Domain\Enums\FaixaSalarialModo;
 use App\Domain\Enums\Formacao;
 use App\Domain\Enums\SalarioCampo;
+use App\Domain\Support\Typed;
 use JsonSerializable;
 
 /**
@@ -60,29 +61,29 @@ final readonly class FilterCriteria implements JsonSerializable
         $d = self::defaults();
 
         return new self(
-            ufs: array_values(array_map('strval', (array) ($data['ufs'] ?? $d->ufs))),
+            ufs: Typed::strings($data['ufs'] ?? $d->ufs),
             escolaridades: array_values(array_filter(array_map(
-                static fn($v) => $v instanceof Escolaridade ? $v : Escolaridade::tryFrom((string) $v),
+                static fn($v) => $v instanceof Escolaridade ? $v : Escolaridade::tryFrom(Typed::string($v)),
                 (array) ($data['escolaridades'] ?? $d->escolaridades),
             ))),
-            salarioMinimoCentavos: (int) ($data['salario_minimo_centavos'] ?? $d->salarioMinimoCentavos),
-            salarioCampo: SalarioCampo::tryFrom((string) ($data['salario_campo'] ?? '')) ?? $d->salarioCampo,
-            faixaModo: FaixaSalarialModo::tryFrom((string) ($data['faixa_modo'] ?? '')) ?? $d->faixaModo,
+            salarioMinimoCentavos: Typed::int($data['salario_minimo_centavos'] ?? null, $d->salarioMinimoCentavos),
+            salarioCampo: SalarioCampo::tryFrom(Typed::string($data['salario_campo'] ?? null)) ?? $d->salarioCampo,
+            faixaModo: FaixaSalarialModo::tryFrom(Typed::string($data['faixa_modo'] ?? null)) ?? $d->faixaModo,
             // "incluir_salario_desconhecido" era o nome antigo (antes de a aba cobrir também a formação)
-            incluirAConfirmar: (bool) ($data['incluir_a_confirmar'] ?? $data['incluir_salario_desconhecido'] ?? $d->incluirAConfirmar),
+            incluirAConfirmar: Typed::bool($data['incluir_a_confirmar'] ?? $data['incluir_salario_desconhecido'] ?? null, $d->incluirAConfirmar),
             // "apenas_ti" era o nome antigo (antes de Técnico em Enfermagem virar área prioritária)
-            apenasPrioritarios: (bool) ($data['apenas_prioritarios'] ?? $data['apenas_ti'] ?? $d->apenasPrioritarios),
+            apenasPrioritarios: Typed::bool($data['apenas_prioritarios'] ?? $data['apenas_ti'] ?? null, $d->apenasPrioritarios),
             esferas: array_values(array_filter(array_map(
-                static fn($v) => $v instanceof Esfera ? $v : Esfera::tryFrom((string) $v),
+                static fn($v) => $v instanceof Esfera ? $v : Esfera::tryFrom(Typed::string($v)),
                 (array) ($data['esferas'] ?? $d->esferas),
             ))),
-            municipios: array_values(array_map('intval', (array) ($data['municipios'] ?? []))),
-            palavrasChave: array_values(array_map('strval', (array) ($data['palavras_chave'] ?? []))),
+            municipios: Typed::ints($data['municipios'] ?? []),
+            palavrasChave: Typed::strings($data['palavras_chave'] ?? []),
             formacoes: array_values(array_filter(array_map(
-                static fn($v) => $v instanceof Formacao ? $v : Formacao::tryFrom((string) $v),
+                static fn($v) => $v instanceof Formacao ? $v : Formacao::tryFrom(Typed::string($v)),
                 (array) ($data['formacoes'] ?? $d->formacoes),
             ))),
-            formacoesExcecoes: array_values(array_map('strval', (array) ($data['formacoes_excecoes'] ?? $d->formacoesExcecoes))),
+            formacoesExcecoes: Typed::strings($data['formacoes_excecoes'] ?? $d->formacoesExcecoes),
         );
     }
 

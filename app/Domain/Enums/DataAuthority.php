@@ -6,7 +6,8 @@ namespace App\Domain\Enums;
 
 /**
  * Autoridade de quem informou um dado: o edital vale mais que a notícia do agregador,
- * e a correção manual vale mais que tudo. Um dado só é sobrescrito por autoridade igual ou maior.
+ * e a correção manual vale mais que tudo. Um dado só é sobrescrito por autoridade igual ou maior
+ * (registro por campo em {@see \App\Domain\Concursos\Authority\AuthorityStamps}).
  */
 enum DataAuthority: int
 {
@@ -14,27 +15,15 @@ enum DataAuthority: int
     case Edital = 2;
     case Manual = 3;
 
-    /**
-     * @param  array<string, int>  $current  autoridade registrada por campo
-     */
-    public function canOverwrite(array $current, string $field): bool
+    /** Quem tem esta autoridade pode sobrescrever um dado definido por $current? */
+    public function overrides(self $current): bool
     {
-        return ($current[$field] ?? self::Fonte->value) <= $this->value;
+        return $this->value >= $current->value;
     }
 
-    /**
-     * Registra a autoridade de um campo (só guarda o que é maior que "fonte").
-     *
-     * @param  array<string, int>  $current
-     * @return array<string, int>
-     */
-    public function stamp(array $current, string $field): array
+    public function isHigherThan(self $other): bool
     {
-        if ($this !== self::Fonte) {
-            $current[$field] = max($current[$field] ?? 0, $this->value);
-        }
-
-        return $current;
+        return $this->value > $other->value;
     }
 
     public function label(): string

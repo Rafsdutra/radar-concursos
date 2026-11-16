@@ -1,0 +1,11 @@
+# Domain com a régua máxima (nível 10): regras puras, sem `mixed` solto.
+# O resto do app usa phpstan.neon (nível 6) e a Application, phpstan-application.neon (nível 8).
+includes:
+    - vendor/larastan/larastan/extension.neon
+
+parameters:
+    level: 10
+    paths:
+        - app/Domain
+    tmpDir: storage/framework/cache/phpstan-domain
+    treatPhpDocTypesAsCertain: false

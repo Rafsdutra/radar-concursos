@@ -1,0 +1,11 @@
+# Application (casos de uso) no nível 8: nulos tratados e listas tipadas.
+# O resto do app usa phpstan.neon (nível 6) e o Domain, phpstan-domain.neon (nível 10).
+includes:
+    - vendor/larastan/larastan/extension.neon
+
+parameters:
+    level: 8
+    paths:
+        - app/Application
+    tmpDir: storage/framework/cache/phpstan-application
+    treatPhpDocTypesAsCertain: false

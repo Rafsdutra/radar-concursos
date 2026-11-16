@@ -7,6 +7,7 @@ namespace App\Domain\Concursos\Changes\Rules;
 use App\Domain\Concursos\Changes\ChangeRule;
 use App\Domain\Concursos\Changes\DetectedChange;
 use App\Domain\Enums\ConcursoEventType;
+use App\Domain\Support\Typed;
 
 /** Alteração de remuneração de algum cargo já conhecido, ou da faixa do concurso. */
 final class SalarioRule implements ChangeRule
@@ -15,7 +16,7 @@ final class SalarioRule implements ChangeRule
 
     public function detect(array $prev, array $curr): array
     {
-        $cargos = $this->cargoChanges((array) ($prev['cargos'] ?? []), (array) ($curr['cargos'] ?? []));
+        $cargos = $this->cargoChanges(Typed::maps($prev['cargos'] ?? []), Typed::maps($curr['cargos'] ?? []));
 
         if ($cargos === []
             && ! ChangedValue::changed($prev, $curr, 'salario_faixa_min')
@@ -27,27 +28,28 @@ final class SalarioRule implements ChangeRule
     }
 
     /**
-     * @param  array<mixed>  $prev
-     * @param  array<mixed>  $curr
+     * @param  list<array<string, mixed>>  $prev
+     * @param  list<array<string, mixed>>  $curr
      * @return list<array{cargo: string, de: array<string, mixed>, para: array<string, mixed>}>
      */
     private function cargoChanges(array $prev, array $curr): array
     {
         $byName = [];
         foreach ($prev as $c) {
-            $byName[$c['nome']] = $c;
+            $byName[Typed::string($c['nome'] ?? null)] = $c;
         }
 
         $changes = [];
         foreach ($curr as $c) {
-            $old = $byName[$c['nome']] ?? null;
+            $nome = Typed::string($c['nome'] ?? null);
+            $old = $byName[$nome] ?? null;
             if ($old === null) {
                 continue;
             }
             foreach (self::FIELDS as $field) {
-                if ($old[$field] !== null && $old[$field] !== $c[$field]) {
+                if (($old[$field] ?? null) !== null && $old[$field] !== ($c[$field] ?? null)) {
                     $changes[] = [
-                        'cargo' => $c['nome'],
+                        'cargo' => $nome,
                         'de' => array_intersect_key($old, array_flip(self::FIELDS)),
                         'para' => array_intersect_key($c, array_flip(self::FIELDS)),
                     ];

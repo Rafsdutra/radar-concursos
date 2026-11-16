@@ -7,7 +7,8 @@ namespace App\Application\Concursos;
 use App\Application\Contracts\CountCache;
 use App\Application\Contracts\TransactionRunner;
 use App\Application\Exceptions\BusinessRuleViolation;
-use App\Domain\Enums\DataAuthority;
+use App\Domain\Concursos\Authority\AuthorityStamps;
+use App\Domain\Concursos\Authority\FieldMerge;
 use App\Models\Cargo;
 use App\Models\Concurso;
 use App\Models\ConcursoEvent;
@@ -77,26 +78,17 @@ final readonly class MergeConcursos
 
     private function mergeFields(Concurso $keep, Concurso $absorb): void
     {
-        /** @var array<string, int> $keepStamps */
-        $keepStamps = (array) ($keep->field_authority ?? []);
-        /** @var array<string, int> $absorbStamps */
-        $absorbStamps = (array) ($absorb->field_authority ?? []);
-
-        foreach (self::FIELDS as $field) {
-            $value = $absorb->getAttribute($field);
-            if ($value === null) {
-                continue;
-            }
-            $theirs = $absorbStamps[$field] ?? DataAuthority::Fonte->value;
-            $ours = $keepStamps[$field] ?? DataAuthority::Fonte->value;
-            if ($keep->getAttribute($field) === null || $theirs > $ours) {
-                $keep->setAttribute($field, $value);
-                if ($theirs > DataAuthority::Fonte->value) {
-                    $keepStamps[$field] = max($ours, $theirs);
-                }
-            }
+        $values = fn(Concurso $c) => array_combine(self::FIELDS, array_map(fn(string $f) => $c->getAttribute($f), self::FIELDS));
+        $result = FieldMerge::combine(
+            $values($keep),
+            AuthorityStamps::fromArray((array) ($keep->field_authority ?? [])),
+            $values($absorb),
+            AuthorityStamps::fromArray((array) ($absorb->field_authority ?? [])),
+        );
+        foreach ($result->changes as $field => $value) {
+            $keep->setAttribute($field, $value);
         }
-        $keep->field_authority = $keepStamps;
+        $keep->field_authority = $result->stamps->toArray();
         $keep->confianca = (string) max((float) $keep->confianca, (float) $absorb->confianca);
         $keep->first_seen_at = $keep->first_seen_at->min($absorb->first_seen_at);
         if ($absorb->status->value !== $keep->status->value && $keep->status->canTransitionTo($absorb->status)) {

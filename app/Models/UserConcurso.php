@@ -14,6 +14,7 @@ use Illuminate\Database\Eloquent\Relations\Pivot;
  * @property int $id
  * @property int $user_id
  * @property int $concurso_id
+ * @property-read Concurso $concurso (chave estrangeira obrigatória)
  * @property bool $favorito
  * @property StatusPessoal|null $status_pessoal
  * @property string|null $anotacoes

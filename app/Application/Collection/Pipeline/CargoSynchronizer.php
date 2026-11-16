@@ -6,6 +6,8 @@ namespace App\Application\Collection\Pipeline;
 
 use App\Application\Collection\DTO\RawConcurso;
 use App\Application\Concursos\CargoMerger;
+use App\Domain\Concursos\Cargos\CargoListMerge;
+use App\Domain\Concursos\Cargos\GenericCargo;
 use App\Domain\Enums\DataAuthority;
 use App\Domain\Enums\Escolaridade;
 use App\Domain\Normalization\EscolaridadeParser;
@@ -23,13 +25,11 @@ use Illuminate\Support\Collection;
  */
 final class CargoSynchronizer
 {
-    public const string PLACEHOLDER = 'Vários cargos';
-
     public function sync(Concurso $concurso, RawConcurso $raw, DataAuthority $authority = DataAuthority::Fonte): void
     {
         /** @var Collection<string, Cargo> $cargos */
         $cargos = $concurso->cargos()->get()->keyBy('nome_normalizado');
-        $placeholderKey = TextNormalizer::normalize(self::PLACEHOLDER);
+        $placeholderKey = GenericCargo::KEY;
         $singleLevel = $this->singleLevel($raw->escolaridades);
 
         if ($raw->cargos !== [] && $cargos->has($placeholderKey)) {
@@ -37,20 +37,16 @@ final class CargoSynchronizer
             $cargos->forget($placeholderKey);
         }
 
-        // Lista de cargos lida do edital (ou revisada): quem só noticia completa os cargos que já
-        // existem, mas não acrescenta outros (seriam o mesmo cargo com outro nome).
-        $listAuthority = (int) $cargos->map(fn(Cargo $c) => CargoMerger::authority($c))->max();
-        $closedList = $authority === DataAuthority::Fonte && $listAuthority > DataAuthority::Fonte->value;
+        $acceptsNew = CargoListMerge::acceptsNew(CargoListMerge::listAuthority($cargos->map(CargoMerger::ref(...))), $authority);
 
         foreach ($raw->cargos as $rc) {
             $key = TextNormalizer::normalize($rc->nome);
-            if ($closedList && ! $cargos->has($key)) {
+            if (! $acceptsNew && ! $cargos->has($key)) {
                 continue;
             }
             $cargo = $cargos->get($key) ?? new Cargo(['concurso_id' => $concurso->id, 'nome' => mb_substr($rc->nome, 0, 255)]);
-            /** @var array<string, int> $stamps */
-            $stamps = (array) ($cargo->field_authority ?? []);
-            $can = static fn(string $field) => $authority->canOverwrite($stamps, $field);
+            $stamps = CargoMerger::stamps($cargo);
+            $can = static fn(string $field) => $authority->overrides($stamps->of($field));
             $touched = [];
 
             if ($rc->vagas !== null && $can('vagas')) {
@@ -80,9 +76,9 @@ final class CargoSynchronizer
                 }
             }
             foreach ($touched as $field) {
-                $stamps = $authority->stamp($stamps, $field);
+                $stamps = $stamps->stamp($field, $authority);
             }
-            $cargo->field_authority = $stamps;
+            $cargo->field_authority = $stamps->toArray();
             $cargo->save();
             $cargos->put($key, $cargo);
         }
@@ -90,7 +86,7 @@ final class CargoSynchronizer
         if ($cargos->isEmpty()) {
             $placeholder = new Cargo([
                 'concurso_id' => $concurso->id,
-                'nome' => self::PLACEHOLDER,
+                'nome' => GenericCargo::NAME,
                 'escolaridade' => $this->highestLevel($raw->escolaridades),
                 'confianca' => 0.3,
             ]);

@@ -64,8 +64,8 @@ jobs:
       - name: Pint
         run: vendor/bin/pint --test
 
-      - name: Larastan
-        run: vendor/bin/phpstan analyse --memory-limit=1G --no-progress
+      - name: Larastan (app nível 6, Application 8, Domain 10)
+        run: composer analyse
 
       - name: Pest
         run: vendor/bin/pest --parallel

@@ -8,6 +8,7 @@ use App\Domain\Concursos\Changes\ChangeRule;
 use App\Domain\Concursos\Changes\DetectedChange;
 use App\Domain\Enums\ConcursoEventType;
 use App\Domain\Enums\ConcursoStatus;
+use App\Domain\Support\Typed;
 
 /**
  * Mudança de status; além do evento genérico, sinaliza os marcos que viram alerta:
@@ -21,8 +22,8 @@ final class StatusRule implements ChangeRule
             return [];
         }
 
-        $de = ConcursoStatus::from((string) $prev['status']);
-        $para = ConcursoStatus::from((string) $curr['status']);
+        $de = ConcursoStatus::from(Typed::string($prev['status']));
+        $para = ConcursoStatus::from(Typed::string($curr['status']));
         $changes = [new DetectedChange(ConcursoEventType::StatusAlterado, ['de' => $de->value, 'para' => $para->value])];
 
         $editalRank = (int) ConcursoStatus::EditalPublicado->rank();

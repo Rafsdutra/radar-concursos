@@ -4,11 +4,10 @@ declare(strict_types=1);
 
 namespace App\Infrastructure\Persistence;
 
-use App\Application\Collection\Pipeline\CargoSynchronizer;
 use App\Application\Contracts\LlmQueue;
+use App\Domain\Concursos\Cargos\GenericCargo;
 use App\Domain\Enums\ConcursoStatus;
 use App\Domain\Enums\DocumentType;
-use App\Domain\Normalization\TextNormalizer;
 use App\Models\Concurso;
 use App\Models\Document;
 use App\Models\ExtractionSuggestion;
@@ -80,7 +79,7 @@ final class EloquentLlmQueue implements LlmQueue
 
     public function concursoHasCargos(int $concursoId): bool
     {
-        $placeholder = TextNormalizer::normalize(CargoSynchronizer::PLACEHOLDER);
+        $placeholder = GenericCargo::KEY;
 
         return Concurso::query()->whereKey($concursoId)
             ->whereHas('cargos', fn($q) => $q->where('nome_normalizado', '!=', $placeholder))->exists();
