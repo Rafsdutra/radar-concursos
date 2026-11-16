@@ -1,0 +1,310 @@
+{
+    "conferido": "Conferido no texto do edital.",
+    "notas": [
+        "Regras e IA concordaram em todos os cargos. Conferido: número de linhas do quadro igual ao de cargos; salários, datas e taxas presentes no texto; vagas, escolaridade e jornada por amostragem."
+    ],
+    "numero_edital": "02/2026",
+    "inscricao_inicio": "2026-04-07",
+    "inscricao_fim": "2026-05-06",
+    "data_prova": "2026-07-05",
+    "taxa_min_reais": 190.2,
+    "taxa_max_reais": 253.6,
+    "cargos": [
+        {
+            "nome": "Agente Administrativo III",
+            "vagas": 5,
+            "cadastro_reserva": true,
+            "escolaridade": "medio",
+            "salario_reais": 2783.69,
+            "jornada": "40h"
+        },
+        {
+            "nome": "Agente de Cadastramento em Programas Sociais",
+            "vagas": 0,
+            "cadastro_reserva": true,
+            "escolaridade": "medio",
+            "salario_reais": 2450.98,
+            "jornada": "40h"
+        },
+        {
+            "nome": "Agente Defesa Civil",
+            "vagas": 5,
+            "cadastro_reserva": true,
+            "escolaridade": "medio",
+            "salario_reais": 3178.78,
+            "jornada": "40h"
+        },
+        {
+            "nome": "Atendente Social",
+            "vagas": 3,
+            "cadastro_reserva": true,
+            "escolaridade": "medio",
+            "salario_reais": 2450.98,
+            "jornada": "40h"
+        },
+        {
+            "nome": "Auxiliar de Saúde Bucal",
+            "vagas": 5,
+            "cadastro_reserva": true,
+            "escolaridade": "medio",
+            "salario_reais": 2450.98,
+            "jornada": "40h"
+        },
+        {
+            "nome": "Educador Social",
+            "vagas": 0,
+            "cadastro_reserva": true,
+            "escolaridade": "medio",
+            "salario_reais": 2450.98,
+            "jornada": "40h"
+        },
+        {
+            "nome": "Fiscal Municipal",
+            "vagas": 0,
+            "cadastro_reserva": true,
+            "escolaridade": "medio",
+            "salario_reais": 2783.69,
+            "jornada": "40h"
+        },
+        {
+            "nome": "Agente de Fiscalização Ambiental Químico",
+            "vagas": 0,
+            "cadastro_reserva": true,
+            "escolaridade": "tecnico",
+            "salario_reais": 3199.72,
+            "jornada": "40h"
+        },
+        {
+            "nome": "Agente de Fiscalização Ambiental Tratamento de Efluentes",
+            "vagas": 0,
+            "cadastro_reserva": true,
+            "escolaridade": "tecnico",
+            "salario_reais": 3178.78,
+            "jornada": "40h"
+        },
+        {
+            "nome": "Técnico de Enfermagem",
+            "vagas": 3,
+            "cadastro_reserva": true,
+            "escolaridade": "tecnico",
+            "salario_reais": 3199.72,
+            "jornada": "36h"
+        },
+        {
+            "nome": "Técnico em Eletrotécnico",
+            "vagas": 0,
+            "cadastro_reserva": true,
+            "escolaridade": "tecnico",
+            "salario_reais": 3199.72,
+            "jornada": "40h"
+        },
+        {
+            "nome": "Técnico em Desenvolvimento de Sistemas",
+            "vagas": 2,
+            "cadastro_reserva": true,
+            "escolaridade": "tecnico",
+            "salario_reais": 3199.72,
+            "jornada": "40h"
+        },
+        {
+            "nome": "Técnico em Rede de Computadores",
+            "vagas": 4,
+            "cadastro_reserva": true,
+            "escolaridade": "tecnico",
+            "salario_reais": 3199.72,
+            "jornada": "40h"
+        },
+        {
+            "nome": "Técnico em Tecnologia da Informação",
+            "vagas": 12,
+            "cadastro_reserva": true,
+            "escolaridade": "tecnico",
+            "salario_reais": 3199.72,
+            "jornada": "40h"
+        },
+        {
+            "nome": "Topógrafo",
+            "vagas": 0,
+            "cadastro_reserva": true,
+            "escolaridade": "tecnico",
+            "salario_reais": 3199.72,
+            "jornada": "40h"
+        },
+        {
+            "nome": "Analista de Sistemas",
+            "vagas": 0,
+            "cadastro_reserva": true,
+            "escolaridade": "superior",
+            "salario_reais": 6938.4,
+            "jornada": "30h"
+        },
+        {
+            "nome": "Analista em Segurança da Informação",
+            "vagas": 1,
+            "cadastro_reserva": true,
+            "escolaridade": "superior",
+            "salario_reais": 6938.4,
+            "jornada": "30h"
+        },
+        {
+            "nome": "Analista em Tecnologia da Informação",
+            "vagas": 3,
+            "cadastro_reserva": true,
+            "escolaridade": "superior",
+            "salario_reais": 6938.4,
+            "jornada": "30h"
+        },
+        {
+            "nome": "Arquiteto",
+            "vagas": 0,
+            "cadastro_reserva": true,
+            "escolaridade": "superior",
+            "salario_reais": 6009.98,
+            "jornada": "30h"
+        },
+        {
+            "nome": "Arquivista",
+            "vagas": 1,
+            "cadastro_reserva": true,
+            "escolaridade": "superior",
+            "salario_reais": 5388.78,
+            "jornada": "30h"
+        },
+        {
+            "nome": "Assistente Social",
+            "vagas": 0,
+            "cadastro_reserva": true,
+            "escolaridade": "superior",
+            "salario_reais": 6009.98,
+            "jornada": "30h"
+        },
+        {
+            "nome": "Biólogo",
+            "vagas": 0,
+            "cadastro_reserva": true,
+            "escolaridade": "superior",
+            "salario_reais": 6009.98,
+            "jornada": "30h"
+        },
+        {
+            "nome": "Cirurgião Dentista/Endodontista",
+            "vagas": 1,
+            "cadastro_reserva": true,
+            "escolaridade": "superior",
+            "salario_reais": 6009.98,
+            "jornada": "24h"
+        },
+        {
+            "nome": "Cirurgião Dentista/Periodontista",
+            "vagas": 0,
+            "cadastro_reserva": true,
+            "escolaridade": "superior",
+            "salario_reais": 6009.98,
+            "jornada": "24h"
+        },
+        {
+            "nome": "Contador",
+            "vagas": 0,
+            "cadastro_reserva": true,
+            "escolaridade": "superior",
+            "salario_reais": 6938.4,
+            "jornada": "30h"
+        },
+        {
+            "nome": "Enfermeiro",
+            "vagas": 0,
+            "cadastro_reserva": true,
+            "escolaridade": "superior",
+            "salario_reais": 6009.98,
+            "jornada": "30h"
+        },
+        {
+            "nome": "Engenheiro Ambiental",
+            "vagas": 0,
+            "cadastro_reserva": true,
+            "escolaridade": "superior",
+            "salario_reais": 6009.98,
+            "jornada": "30h"
+        },
+        {
+            "nome": "Engenheiro Civil",
+            "vagas": 0,
+            "cadastro_reserva": true,
+            "escolaridade": "superior",
+            "salario_reais": 6009.98,
+            "jornada": "30h"
+        },
+        {
+            "nome": "Fiscal Tributário",
+            "vagas": 0,
+            "cadastro_reserva": true,
+            "escolaridade": "superior",
+            "salario_reais": 6938.4,
+            "jornada": "40h"
+        },
+        {
+            "nome": "Fonoaudiólogo",
+            "vagas": 0,
+            "cadastro_reserva": true,
+            "escolaridade": "superior",
+            "salario_reais": 5388.78,
+            "jornada": "30h"
+        },
+        {
+            "nome": "Médico do Trabalho",
+            "vagas": 0,
+            "cadastro_reserva": true,
+            "escolaridade": "superior",
+            "salario_reais": 7211.97,
+            "jornada": "24h"
+        },
+        {
+            "nome": "Médico Veterinário",
+            "vagas": 0,
+            "cadastro_reserva": true,
+            "escolaridade": "superior",
+            "salario_reais": 7211.97,
+            "jornada": "24h"
+        },
+        {
+            "nome": "Nutricionista",
+            "vagas": 0,
+            "cadastro_reserva": true,
+            "escolaridade": "superior",
+            "salario_reais": 6009.98,
+            "jornada": "30h"
+        },
+        {
+            "nome": "Odontólogo Cirurgião Bucomaxilofacial",
+            "vagas": 0,
+            "cadastro_reserva": true,
+            "escolaridade": "superior",
+            "salario_reais": 6009.98,
+            "jornada": "24h"
+        },
+        {
+            "nome": "Odontopediatra",
+            "vagas": 0,
+            "cadastro_reserva": true,
+            "escolaridade": "superior",
+            "salario_reais": 6009.98,
+            "jornada": "24h"
+        },
+        {
+            "nome": "Procurador do Município",
+            "vagas": 0,
+            "cadastro_reserva": true,
+            "escolaridade": "superior",
+            "salario_reais": 6938.4,
+            "jornada": "20h"
+        },
+        {
+            "nome": "Psicólogo",
+            "vagas": 0,
+            "cadastro_reserva": true,
+            "escolaridade": "superior",
+            "salario_reais": 6009.98,
+            "jornada": "30h"
+        }
+    ]
+}

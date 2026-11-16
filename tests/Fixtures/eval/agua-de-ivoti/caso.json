@@ -1,0 +1,22 @@
+{
+    "sugestao": 6,
+    "documento": 177,
+    "url": "https://fundacaolasalle.org.br/wp-content/uploads/2026/08/ed_abert_aguadeivoti1026.pdf",
+    "titulo": "Edital de Abertura",
+    "orgao": "Água de Ivoti",
+    "uf": "RS",
+    "banca": "Fundação La Salle",
+    "ia_meta": {
+        "batch": "msgbatch_01CAD4ZfRhpCzsssp6W5M3Dn",
+        "input": "text",
+        "truncated": true,
+        "sent_chars": 200000,
+        "text_chars": 218354
+    },
+    "ia_uso": {
+        "modelo": "claude-opus-5-5",
+        "api": "Message Batches",
+        "tokens_entrada": 79410,
+        "tokens_saida": 1647
+    }
+}

@@ -1,0 +1,22 @@
+{
+    "sugestao": 8,
+    "documento": 10,
+    "url": "https://anexos-r2.selecao.net.br/uploads/361/concursos/2629/anexos/d7d4b2b7-a8ea-4a5e-a196-977eabe0b24b.pdf",
+    "titulo": "Edital N° 01/2026 - Edital de Abertura das Inscrições",
+    "orgao": "Prefeitura de Ipê",
+    "uf": "RS",
+    "banca": "Objetiva Concursos",
+    "ia_meta": {
+        "batch": "msgbatch_01CAD4ZfRhpCzsssp6W5M3Dn",
+        "input": "text",
+        "truncated": true,
+        "sent_chars": 200000,
+        "text_chars": 459869
+    },
+    "ia_uso": {
+        "modelo": "claude-opus-5-5",
+        "api": "Message Batches",
+        "tokens_entrada": 77200,
+        "tokens_saida": 6452
+    }
+}

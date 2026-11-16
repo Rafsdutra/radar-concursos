@@ -1,0 +1,94 @@
+{
+    "conferido": "Conferido no texto do edital.",
+    "notas": [
+        "Regras e IA concordaram em todos os cargos. Conferido: número de linhas do quadro igual ao de cargos; salários, datas e taxas presentes no texto; vagas, escolaridade e jornada por amostragem."
+    ],
+    "numero_edital": "01/2026",
+    "inscricao_inicio": "2026-08-03",
+    "inscricao_fim": "2026-09-02",
+    "data_prova": "2026-10-18",
+    "taxa_min_reais": 105.75,
+    "taxa_max_reais": 211.5,
+    "cargos": [
+        {
+            "nome": "Agente Operacional",
+            "vagas": 1,
+            "cadastro_reserva": true,
+            "escolaridade": "fundamental",
+            "salario_reais": 3431.51,
+            "jornada": "44h"
+        },
+        {
+            "nome": "Agente Administrativo",
+            "vagas": 0,
+            "cadastro_reserva": true,
+            "escolaridade": "medio",
+            "salario_reais": 4650.29,
+            "jornada": "40h"
+        },
+        {
+            "nome": "Fiscal de Saneamento",
+            "vagas": 1,
+            "cadastro_reserva": true,
+            "escolaridade": "tecnico",
+            "salario_reais": 4886.95,
+            "jornada": "40h"
+        },
+        {
+            "nome": "Técnico Contábil",
+            "vagas": 0,
+            "cadastro_reserva": true,
+            "escolaridade": "tecnico",
+            "salario_reais": 4886.95,
+            "jornada": "40h"
+        },
+        {
+            "nome": "Técnico em Tratamento e Qualidade de Água e Esgoto",
+            "vagas": 0,
+            "cadastro_reserva": true,
+            "escolaridade": "tecnico",
+            "salario_reais": 4886.95,
+            "jornada": "40h"
+        },
+        {
+            "nome": "Advogado",
+            "vagas": 0,
+            "cadastro_reserva": true,
+            "escolaridade": "superior",
+            "salario_reais": 4650.29,
+            "jornada": "20h"
+        },
+        {
+            "nome": "Analista de Tratamento e Qualidade de Água e Esgoto",
+            "vagas": 1,
+            "cadastro_reserva": true,
+            "escolaridade": "superior",
+            "salario_reais": 9111.26,
+            "jornada": "40h"
+        },
+        {
+            "nome": "Contador",
+            "vagas": 0,
+            "cadastro_reserva": true,
+            "escolaridade": "superior",
+            "salario_reais": 4650.29,
+            "jornada": "20h"
+        },
+        {
+            "nome": "Engenheiro Civil",
+            "vagas": 0,
+            "cadastro_reserva": true,
+            "escolaridade": "superior",
+            "salario_reais": 9111.26,
+            "jornada": "40h"
+        },
+        {
+            "nome": "Engenheiro Sanitarista",
+            "vagas": 0,
+            "cadastro_reserva": true,
+            "escolaridade": "superior",
+            "salario_reais": 9111.26,
+            "jornada": "40h"
+        }
+    ]
+}

@@ -1,0 +1,381 @@
+{
+    "cargos": [
+        {
+            "nome": "Agente Administrativo III",
+            "vagas": 5,
+            "jornada": "40h",
+            "formacao": "qualquer_area",
+            "escolaridade": "medio",
+            "cadastro_reserva": true,
+            "salario_base_reais": 2783.69,
+            "remuneracao_total_reais": null
+        },
+        {
+            "nome": "Agente de Cadastramento em Programas Sociais",
+            "vagas": null,
+            "jornada": "40h",
+            "formacao": "qualquer_area",
+            "escolaridade": "medio",
+            "cadastro_reserva": true,
+            "salario_base_reais": 2450.98,
+            "remuneracao_total_reais": null
+        },
+        {
+            "nome": "Agente Defesa Civil",
+            "vagas": 5,
+            "jornada": "40h",
+            "formacao": "qualquer_area",
+            "escolaridade": "medio",
+            "cadastro_reserva": true,
+            "salario_base_reais": 3178.78,
+            "remuneracao_total_reais": null
+        },
+        {
+            "nome": "Atendente Social",
+            "vagas": 3,
+            "jornada": "40h",
+            "formacao": "qualquer_area",
+            "escolaridade": "medio",
+            "cadastro_reserva": true,
+            "salario_base_reais": 2450.98,
+            "remuneracao_total_reais": null
+        },
+        {
+            "nome": "Auxiliar de Saúde Bucal",
+            "vagas": 5,
+            "jornada": "40h",
+            "formacao": "especifica",
+            "escolaridade": "medio",
+            "cadastro_reserva": true,
+            "salario_base_reais": 2450.98,
+            "remuneracao_total_reais": null
+        },
+        {
+            "nome": "Educador Social",
+            "vagas": null,
+            "jornada": "40h",
+            "formacao": "qualquer_area",
+            "escolaridade": "medio",
+            "cadastro_reserva": true,
+            "salario_base_reais": 2450.98,
+            "remuneracao_total_reais": null
+        },
+        {
+            "nome": "Fiscal Municipal",
+            "vagas": null,
+            "jornada": "40h",
+            "formacao": "qualquer_area",
+            "escolaridade": "medio",
+            "cadastro_reserva": true,
+            "salario_base_reais": 2783.69,
+            "remuneracao_total_reais": null
+        },
+        {
+            "nome": "Agente de Fiscalização Ambiental Químico",
+            "vagas": null,
+            "jornada": "40h",
+            "formacao": "especifica",
+            "escolaridade": "tecnico",
+            "cadastro_reserva": true,
+            "salario_base_reais": 3199.72,
+            "remuneracao_total_reais": null
+        },
+        {
+            "nome": "Agente de Fiscalização Ambiental Tratamento de Efluentes",
+            "vagas": null,
+            "jornada": "40h",
+            "formacao": "especifica",
+            "escolaridade": "tecnico",
+            "cadastro_reserva": true,
+            "salario_base_reais": 3178.78,
+            "remuneracao_total_reais": null
+        },
+        {
+            "nome": "Técnico de Enfermagem",
+            "vagas": 3,
+            "jornada": "36h",
+            "formacao": "tecnico_enfermagem",
+            "escolaridade": "tecnico",
+            "cadastro_reserva": true,
+            "salario_base_reais": 3199.72,
+            "remuneracao_total_reais": null
+        },
+        {
+            "nome": "Técnico em Eletrotécnico",
+            "vagas": null,
+            "jornada": "40h",
+            "formacao": "especifica",
+            "escolaridade": "tecnico",
+            "cadastro_reserva": true,
+            "salario_base_reais": 3199.72,
+            "remuneracao_total_reais": null
+        },
+        {
+            "nome": "Técnico em Desenvolvimento de Sistemas",
+            "vagas": 2,
+            "jornada": "40h",
+            "formacao": "ti",
+            "escolaridade": "tecnico",
+            "cadastro_reserva": true,
+            "salario_base_reais": 3199.72,
+            "remuneracao_total_reais": null
+        },
+        {
+            "nome": "Técnico em Rede de Computadores",
+            "vagas": 4,
+            "jornada": "40h",
+            "formacao": "ti",
+            "escolaridade": "tecnico",
+            "cadastro_reserva": true,
+            "salario_base_reais": 3199.72,
+            "remuneracao_total_reais": null
+        },
+        {
+            "nome": "Técnico em Tecnologia da Informação",
+            "vagas": 12,
+            "jornada": "40h",
+            "formacao": "ti",
+            "escolaridade": "tecnico",
+            "cadastro_reserva": true,
+            "salario_base_reais": 3199.72,
+            "remuneracao_total_reais": null
+        },
+        {
+            "nome": "Topógrafo",
+            "vagas": null,
+            "jornada": "40h",
+            "formacao": "especifica",
+            "escolaridade": "tecnico",
+            "cadastro_reserva": true,
+            "salario_base_reais": 3199.72,
+            "remuneracao_total_reais": null
+        },
+        {
+            "nome": "Analista de Sistemas",
+            "vagas": null,
+            "jornada": "30h",
+            "formacao": "ti",
+            "escolaridade": "superior",
+            "cadastro_reserva": true,
+            "salario_base_reais": 6938.4,
+            "remuneracao_total_reais": null
+        },
+        {
+            "nome": "Analista em Segurança da Informação",
+            "vagas": 1,
+            "jornada": "30h",
+            "formacao": "ti",
+            "escolaridade": "superior",
+            "cadastro_reserva": true,
+            "salario_base_reais": 6938.4,
+            "remuneracao_total_reais": null
+        },
+        {
+            "nome": "Analista em Tecnologia da Informação",
+            "vagas": 3,
+            "jornada": "30h",
+            "formacao": "ti",
+            "escolaridade": "superior",
+            "cadastro_reserva": true,
+            "salario_base_reais": 6938.4,
+            "remuneracao_total_reais": null
+        },
+        {
+            "nome": "Arquiteto",
+            "vagas": null,
+            "jornada": "30h",
+            "formacao": "especifica",
+            "escolaridade": "superior",
+            "cadastro_reserva": true,
+            "salario_base_reais": 6009.98,
+            "remuneracao_total_reais": null
+        },
+        {
+            "nome": "Arquivista",
+            "vagas": 1,
+            "jornada": "30h",
+            "formacao": "especifica",
+            "escolaridade": "superior",
+            "cadastro_reserva": true,
+            "salario_base_reais": 5388.78,
+            "remuneracao_total_reais": null
+        },
+        {
+            "nome": "Assistente Social",
+            "vagas": null,
+            "jornada": "30h",
+            "formacao": "especifica",
+            "escolaridade": "superior",
+            "cadastro_reserva": true,
+            "salario_base_reais": 6009.98,
+            "remuneracao_total_reais": null
+        },
+        {
+            "nome": "Biólogo",
+            "vagas": null,
+            "jornada": "30h",
+            "formacao": "especifica",
+            "escolaridade": "superior",
+            "cadastro_reserva": true,
+            "salario_base_reais": 6009.98,
+            "remuneracao_total_reais": null
+        },
+        {
+            "nome": "Cirurgião Dentista/Endodontista",
+            "vagas": 1,
+            "jornada": "24h",
+            "formacao": "especifica",
+            "escolaridade": "superior",
+            "cadastro_reserva": true,
+            "salario_base_reais": 6009.98,
+            "remuneracao_total_reais": null
+        },
+        {
+            "nome": "Cirurgião Dentista/Periodontista",
+            "vagas": null,
+            "jornada": "24h",
+            "formacao": "especifica",
+            "escolaridade": "superior",
+            "cadastro_reserva": true,
+            "salario_base_reais": 6009.98,
+            "remuneracao_total_reais": null
+        },
+        {
+            "nome": "Contador",
+            "vagas": null,
+            "jornada": "30h",
+            "formacao": "especifica",
+            "escolaridade": "superior",
+            "cadastro_reserva": true,
+            "salario_base_reais": 6938.4,
+            "remuneracao_total_reais": null
+        },
+        {
+            "nome": "Enfermeiro",
+            "vagas": null,
+            "jornada": "30h",
+            "formacao": "especifica",
+            "escolaridade": "superior",
+            "cadastro_reserva": true,
+            "salario_base_reais": 6009.98,
+            "remuneracao_total_reais": null
+        },
+        {
+            "nome": "Engenheiro Ambiental",
+            "vagas": null,
+            "jornada": "30h",
+            "formacao": "especifica",
+            "escolaridade": "superior",
+            "cadastro_reserva": true,
+            "salario_base_reais": 6009.98,
+            "remuneracao_total_reais": null
+        },
+        {
+            "nome": "Engenheiro Civil",
+            "vagas": null,
+            "jornada": "30h",
+            "formacao": "especifica",
+            "escolaridade": "superior",
+            "cadastro_reserva": true,
+            "salario_base_reais": 6009.98,
+            "remuneracao_total_reais": null
+        },
+        {
+            "nome": "Fiscal Tributário",
+            "vagas": null,
+            "jornada": "40h",
+            "formacao": null,
+            "escolaridade": "superior",
+            "cadastro_reserva": true,
+            "salario_base_reais": 6938.4,
+            "remuneracao_total_reais": null
+        },
+        {
+            "nome": "Fonoaudiólogo",
+            "vagas": null,
+            "jornada": "30h",
+            "formacao": "especifica",
+            "escolaridade": "superior",
+            "cadastro_reserva": true,
+            "salario_base_reais": 5388.78,
+            "remuneracao_total_reais": null
+        },
+        {
+            "nome": "Médico do Trabalho",
+            "vagas": null,
+            "jornada": "24h",
+            "formacao": "especifica",
+            "escolaridade": "superior",
+            "cadastro_reserva": true,
+            "salario_base_reais": 7211.97,
+            "remuneracao_total_reais": null
+        },
+        {
+            "nome": "Médico Veterinário",
+            "vagas": null,
+            "jornada": "24h",
+            "formacao": "especifica",
+            "escolaridade": "superior",
+            "cadastro_reserva": true,
+            "salario_base_reais": 7211.97,
+            "remuneracao_total_reais": null
+        },
+        {
+            "nome": "Nutricionista",
+            "vagas": null,
+            "jornada": "30h",
+            "formacao": "especifica",
+            "escolaridade": "superior",
+            "cadastro_reserva": true,
+            "salario_base_reais": 6009.98,
+            "remuneracao_total_reais": null
+        },
+        {
+            "nome": "Odontólogo Cirurgião Bucomaxilofacial",
+            "vagas": null,
+            "jornada": "24h",
+            "formacao": "especifica",
+            "escolaridade": "superior",
+            "cadastro_reserva": true,
+            "salario_base_reais": 6009.98,
+            "remuneracao_total_reais": null
+        },
+        {
+            "nome": "Odontopediatra",
+            "vagas": null,
+            "jornada": "24h",
+            "formacao": "especifica",
+            "escolaridade": "superior",
+            "cadastro_reserva": true,
+            "salario_base_reais": 6009.98,
+            "remuneracao_total_reais": null
+        },
+        {
+            "nome": "Procurador do Município",
+            "vagas": null,
+            "jornada": "20h",
+            "formacao": "especifica",
+            "escolaridade": "superior",
+            "cadastro_reserva": true,
+            "salario_base_reais": 6938.4,
+            "remuneracao_total_reais": null
+        },
+        {
+            "nome": "Psicólogo",
+            "vagas": null,
+            "jornada": "30h",
+            "formacao": "especifica",
+            "escolaridade": "superior",
+            "cadastro_reserva": true,
+            "salario_base_reais": 6009.98,
+            "remuneracao_total_reais": null
+        }
+    ],
+    "data_prova": "2026-07-05",
+    "observacoes": "Edital prevê programa alimentação (R$ 792,74) e auxílio-transporte (R$ 257,40), que não foram somados como gratificação fixa. Texto do Anexo I está truncado após Assistente Social; requisitos dos cargos superiores seguintes (ex.: Fiscal Tributário) não aparecem e a formação foi inferida pelo nome do cargo quando óbvia.",
+    "inscricao_fim": "2026-05-06",
+    "numero_edital": "02/2026",
+    "taxa_max_reais": 253.6,
+    "taxa_min_reais": 190.2,
+    "inscricao_inicio": "2026-04-07"
+}

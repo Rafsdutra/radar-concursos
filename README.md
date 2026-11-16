@@ -67,7 +67,10 @@ O que as regras não conseguem vai para a IA:
 - uma **conciliação** compara as duas leituras: lacuna é preenchida, concordância é registrada e divergência vai
   para a revisão humana com as duas versões lado a lado;
 - limite diário, fila priorizada (inscrições abertas e prazo mais curto primeiro) e um interruptor no painel.
-  Num teste real, 8 editais custaram cerca de US$ 1,36.
+  Num teste real, 8 editais custaram cerca de US$ 1,36;
+- **medida contra um gabarito conferido à mão** (`llm:eval`, sem chamar a API): em 10 editais e 306 cargos,
+  as regras encontram 80% dos cargos, a IA 100% e o resultado conciliado 96%. A medida apontou onde a
+  conciliação perde cargos ([avaliação](docs/avaliacao.md)).
 
 **Filtro por cargo em dois lugares, com teste de paridade.** O mesmo filtro existe em PHP (classificação, no
 domínio) e em SQL (listagem). Um teste garante que os dois dão o mesmo resultado.
@@ -128,6 +131,7 @@ App em http://localhost:8000 · e-mails no Mailpit (http://localhost:8025). Deta
 | [Arquitetura](docs/arquitetura.md) | diagramas C4, camadas, portas, regras verificadas por teste, PSRs |
 | [ADRs](docs/adr/) (PT/EN) | [0001](docs/adr/0001-arquitetura-em-camadas-pragmatica.md) camadas pragmáticas · [0002](docs/adr/0002-autoridade-dos-dados.md) autoridade dos dados · [0003](docs/adr/0003-eventos-como-outbox.md) eventos como outbox · [0004](docs/adr/0004-deduplicacao-entre-fontes.md) deduplicação · [0005](docs/adr/0005-leitura-de-editais-regras-e-ia.md) editais: regras + IA |
 | [Coleta, editais e IA](docs/coleta.md) | fontes, pipeline, leitura de PDF, IA e como criar um adapter |
+| [Avaliação da leitura](docs/avaliacao.md) | regras × IA × conciliado contra gabarito: método, resultado e limitações |
 | [Funcionalidades](docs/funcionalidades.md) | dashboard, filtros, calendário, revisão e alertas |
 | [Desenvolvimento](docs/desenvolvimento.md) | ambiente, testes, E2E, performance |
 | [Deploy e operação](docs/deploy.md) | produção com Docker, Oracle Cloud gratuita, backups, push |

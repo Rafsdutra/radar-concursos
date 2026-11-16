@@ -1,0 +1,22 @@
+{
+    "sugestao": 1,
+    "documento": 424,
+    "url": "https://fundacaolasalle.org.br/wp-content/uploads/2025/07/ed_abert_nmt0126.pdf",
+    "titulo": "Edital de Abertura 01/2026",
+    "orgao": "Prefeitura Municipal de Não-Me-Toque",
+    "uf": "RS",
+    "banca": "Fundação La Salle",
+    "ia_meta": {
+        "batch": "msgbatch_01Me9ZrGGm7ELePzoQLLjfFB",
+        "input": "pdf",
+        "truncated": false,
+        "sent_chars": 0,
+        "text_chars": 254089
+    },
+    "ia_uso": {
+        "modelo": "claude-opus-5-5",
+        "api": "Message Batches",
+        "tokens_entrada": 197678,
+        "tokens_saida": 2937
+    }
+}

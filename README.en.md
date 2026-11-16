@@ -72,7 +72,10 @@ rules cannot read goes to the AI:
 - a **reconciliation** step compares both readings: gaps are filled, agreement is recorded and disagreements go
   to human review with both versions side by side;
 - a daily limit, a prioritised queue (open registration and nearest deadline first) and an admin switch.
-  In a real run, 8 notices cost about US$ 1.36.
+  In a real run, 8 notices cost about US$ 1.36;
+- **measured against a hand-checked answer key** (`llm:eval`, no API calls): on 10 notices and 306
+  positions, the rules find 80% of the positions, the AI 100% and the reconciled result 96%. The measurement
+  showed where reconciliation loses positions ([evaluation](docs/avaliacao.md), in Portuguese).
 
 **Position filter in two places, with a parity test.** The same filter exists in PHP (classification, in the
 domain) and in SQL (listing). A test guarantees both give the same result.
@@ -133,6 +136,7 @@ App at http://localhost:8000 · e-mails in Mailpit (http://localhost:8025). More
 | [Architecture](docs/arquitetura.md) | C4 diagrams, layers, ports, test-enforced rules, PSRs |
 | [ADRs](docs/adr/) (PT/EN) | [0001](docs/adr/0001-arquitetura-em-camadas-pragmatica.md#english) pragmatic layers · [0002](docs/adr/0002-autoridade-dos-dados.md#english) data authority · [0003](docs/adr/0003-eventos-como-outbox.md#english) events as an outbox · [0004](docs/adr/0004-deduplicacao-entre-fontes.md#english) deduplication · [0005](docs/adr/0005-leitura-de-editais-regras-e-ia.md#english) notices: rules + AI |
 | [Scraping, notices and AI](docs/coleta.md) | sources, pipeline, PDF reading, AI and how to write an adapter |
+| [Reading evaluation](docs/avaliacao.md) | rules × AI × reconciled against an answer key: method, results, limits |
 | [Features](docs/funcionalidades.md) | dashboard, filters, calendar, review and alerts |
 | [Development](docs/desenvolvimento.md) | environment, tests, E2E, performance |
 | [Deployment](docs/deploy.md) | Docker in production, free Oracle Cloud, backups, push |

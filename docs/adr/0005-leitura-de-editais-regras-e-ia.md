@@ -43,8 +43,9 @@ cada número dependente de um modelo probabilístico, sem forma simples de audit
 - Num teste real, 8 editais custaram cerca de US$ 1,36; metade foi aplicada sozinha e metade foi para revisão
   com as divergências destacadas.
 - O número que o usuário vê tem origem rastreável: regra, IA ou revisão.
-- Ainda não há medida sistemática da precisão. Próximo passo: um conjunto de editais com o resultado esperado
-  para comparar regras e IA por campo.
+- A precisão é medida pelo `llm:eval` contra um gabarito conferido à mão ([avaliação](../avaliacao.md)): em
+  10 editais (306 cargos), regras 80%, IA 100% e conciliado 96% dos cargos encontrados. A medida mostrou
+  que a conciliação não acrescenta cargos que só a IA encontrou.
 
 ---
 
@@ -87,5 +88,6 @@ would make every number depend on a probabilistic model with no simple way to au
 - In a real run, 8 notices cost about US$ 1.36; half were applied automatically and half went to review with
   the disagreements highlighted.
 - Every number the user sees has a traceable origin: rules, AI or review.
-- Accuracy is not yet measured systematically. Next step: a set of notices with expected results to compare
-  rules and AI per field.
+- Accuracy is measured by `llm:eval` against a hand-checked answer key ([evaluation](../avaliacao.md), in
+  Portuguese): on 10 notices (306 positions), rules found 80%, the AI 100% and the reconciled result 96% of the
+  positions. The measurement showed that reconciliation does not add positions that only the AI found.

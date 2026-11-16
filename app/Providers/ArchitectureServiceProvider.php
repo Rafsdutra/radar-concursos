@@ -17,12 +17,14 @@ use App\Application\Contracts\DocumentFetcher;
 use App\Application\Contracts\DocumentTextExtractor;
 use App\Application\Contracts\DuplicateCandidateFinder;
 use App\Application\Contracts\EditalParser;
+use App\Application\Contracts\EvaluationDataset;
 use App\Application\Contracts\Geography;
 use App\Application\Contracts\InterestCriteriaRepository;
 use App\Application\Contracts\JobScheduler;
 use App\Application\Contracts\LlmQueue;
 use App\Application\Contracts\LlmSwitch;
 use App\Application\Contracts\Mutex;
+use App\Application\Contracts\ReconciliationSandbox;
 use App\Application\Contracts\ReviewQueueQuery;
 use App\Application\Contracts\StructuredExtractor;
 use App\Application\Contracts\TransactionRunner;
@@ -39,6 +41,8 @@ use App\Infrastructure\Documents\AnthropicStructuredExtractor;
 use App\Infrastructure\Documents\DocumentTextReader;
 use App\Infrastructure\Documents\EditalTextParser;
 use App\Infrastructure\Documents\PoliteDocumentFetcher;
+use App\Infrastructure\Evaluation\DatabaseReconciliationSandbox;
+use App\Infrastructure\Evaluation\FixtureEvaluationDataset;
 use App\Infrastructure\Notifications\LaravelAlertSender;
 use App\Infrastructure\Persistence\ConcursoListingQuery;
 use App\Infrastructure\Persistence\DatabaseTransactionRunner;
@@ -88,6 +92,7 @@ final class ArchitectureServiceProvider extends ServiceProvider
         DocumentFetcher::class => PoliteDocumentFetcher::class,
         DocumentTextExtractor::class => DocumentTextReader::class,
         EditalParser::class => EditalTextParser::class,
+        ReconciliationSandbox::class => DatabaseReconciliationSandbox::class,
     ];
 
     /** @var array<class-string, class-string> */
@@ -98,6 +103,7 @@ final class ArchitectureServiceProvider extends ServiceProvider
     public function register(): void
     {
         $this->app->bind(TransactionRunner::class, fn(Application $app) => new DatabaseTransactionRunner($app->make(ConnectionInterface::class)));
+        $this->app->bind(EvaluationDataset::class, fn() => new FixtureEvaluationDataset(base_path('tests/Fixtures/eval')));
 
         $this->app->bind(Mutex::class, function (Application $app): Mutex {
             $store = $app->make(CacheRepository::class)->getStore();

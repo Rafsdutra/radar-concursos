@@ -13,6 +13,9 @@ use App\Application\Documents\ProcessPendingDocuments;
 use App\Application\Documents\QueueLlmBackfill;
 use App\Application\Documents\RecordLlmExtraction;
 use App\Application\Documents\SubmitLlmBatch;
+use App\Application\Evaluation\DraftExpected;
+use App\Application\Evaluation\EvaluateExtraction;
+use App\Application\Evaluation\EvaluationReport;
 use App\Application\Notifications\DispatchConcursoEvents;
 use App\Application\Notifications\FlushDeferredAlerts;
 use App\Application\Notifications\SendDailyDigests;
@@ -74,6 +77,42 @@ Artisan::command('llm:reapply {id? : id da sugestão, pendente ou aplicada (sem 
         $this->info("Sugestão {$s->id}: {$s->status}" . ($s->conflicts ? ' (' . count($s->conflicts) . ' divergência(s))' : ''));
     }
 })->purpose('Reconcilia de novo as sugestões pendentes com o resultado da IA já guardado (sem custo de API)');
+
+Artisan::command('llm:eval {edital? : só este edital (pasta em tests/Fixtures/eval)} {--rascunho : gera esperado.rascunho.json para conferência} {--erros : lista exemplos de erro} {--markdown= : grava o relatório neste arquivo}', function (EvaluateExtraction $evaluate, DraftExpected $draft) {
+    $only = $this->argument('edital');
+    if ($this->option('rascunho')) {
+        foreach ($draft($only) as $slug => $d) {
+            $this->line("{$slug}: {$d['cargos']} cargo(s), {$d['conferir']} item(ns) a conferir → {$d['path']}");
+        }
+
+        return;
+    }
+
+    $report = $evaluate($only);
+    if ($report->rows === []) {
+        $this->warn('Nenhum edital com gabarito (esperado.json). Gere um rascunho com --rascunho e confira no edital.');
+
+        return;
+    }
+    $readings = $report->readings();
+    $this->table(['', ...array_map(EvaluationReport::label(...), $readings)], array_map(
+        static fn(string $label, array $values) => [$label, ...array_map(static fn(string $r) => $values[$r] ?? '', $readings)],
+        array_keys($report->table()),
+        $report->table(),
+    ));
+    if ($this->option('erros')) {
+        foreach ($report->totals() as $reading => $score) {
+            $this->line("<comment>{$reading}</comment>");
+            foreach (array_slice($score->misses, 0, 25) as $miss) {
+                $this->line("  · {$miss}");
+            }
+        }
+    }
+    if (is_string($this->option('markdown'))) {
+        file_put_contents($this->option('markdown'), $report->toMarkdown());
+        $this->info('Relatório gravado em ' . $this->option('markdown'));
+    }
+})->purpose('Mede a leitura de editais (regras × IA × conciliado) contra o gabarito, sem chamar a API');
 
 Artisan::command('documents:llm {id : id do documento}', function (ExtractWithLlm $extract) {
     $doc = Document::query()->findOrFail((int) $this->argument('id'));

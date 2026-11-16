@@ -1,0 +1,504 @@
+{
+    "conferido": "Conferido no texto do edital.",
+    "notas": [
+        "Quadro de 61 cargos (linhas numeradas 1 a 61) conferido; 11 lotações de Agente Comunitário de Saúde, uma por UBS.",
+        "A leitura por regras picotou nomes que quebram em várias linhas (\"de Votorantim\", \"Galvani Agente de Combate às Endemias\") e criou 11 cargos inexistentes.",
+        "Médicos: o salário é o vencimento básico; a gratificação (ESF, generalista) não entra."
+    ],
+    "numero_edital": "02/2026",
+    "inscricao_inicio": "2026-04-09",
+    "inscricao_fim": "2026-05-04",
+    "data_prova": "2026-06-14",
+    "taxa_min_reais": 70,
+    "taxa_max_reais": 150,
+    "cargos": [
+        {
+            "nome": "Sepultador",
+            "vagas": 0,
+            "cadastro_reserva": true,
+            "escolaridade": "fundamental",
+            "salario_reais": 2115.01,
+            "jornada": "40h"
+        },
+        {
+            "nome": "Mecânico de Veículos",
+            "vagas": 0,
+            "cadastro_reserva": true,
+            "escolaridade": "fundamental",
+            "salario_reais": 1724.25,
+            "jornada": "40h"
+        },
+        {
+            "nome": "Operador de Máquinas",
+            "vagas": 0,
+            "cadastro_reserva": true,
+            "escolaridade": "fundamental",
+            "salario_reais": 2422.02,
+            "jornada": "40h"
+        },
+        {
+            "nome": "Agente Comunitário de Saúde UBS Novo Esteio",
+            "vagas": 0,
+            "cadastro_reserva": true,
+            "escolaridade": "medio",
+            "salario_reais": 3036,
+            "jornada": "40h"
+        },
+        {
+            "nome": "Agente Comunitário de Saúde UBS Parque do Sabiá",
+            "vagas": 0,
+            "cadastro_reserva": true,
+            "escolaridade": "medio",
+            "salario_reais": 3036,
+            "jornada": "40h"
+        },
+        {
+            "nome": "Assistente Administrativo",
+            "vagas": 0,
+            "cadastro_reserva": true,
+            "escolaridade": "medio",
+            "salario_reais": 2115.01,
+            "jornada": "40h"
+        },
+        {
+            "nome": "Fiscal",
+            "vagas": 0,
+            "cadastro_reserva": true,
+            "escolaridade": "medio",
+            "salario_reais": 2115.01,
+            "jornada": "40h"
+        },
+        {
+            "nome": "Guarda Municipal",
+            "vagas": 0,
+            "cadastro_reserva": true,
+            "escolaridade": "medio",
+            "salario_reais": 2546.09,
+            "jornada": "40h"
+        },
+        {
+            "nome": "Técnico de Enfermagem",
+            "vagas": 0,
+            "cadastro_reserva": true,
+            "escolaridade": "tecnico",
+            "salario_reais": 3727.64,
+            "jornada": "40h"
+        },
+        {
+            "nome": "Técnico em Biblioteconomia",
+            "vagas": 0,
+            "cadastro_reserva": true,
+            "escolaridade": "tecnico",
+            "salario_reais": 2660.81,
+            "jornada": "40h"
+        },
+        {
+            "nome": "Técnico em Informática",
+            "vagas": 0,
+            "cadastro_reserva": true,
+            "escolaridade": "tecnico",
+            "salario_reais": 2660.81,
+            "jornada": "40h"
+        },
+        {
+            "nome": "Técnico em Nutrição",
+            "vagas": 0,
+            "cadastro_reserva": true,
+            "escolaridade": "tecnico",
+            "salario_reais": 2660.81,
+            "jornada": "40h"
+        },
+        {
+            "nome": "Analista Administrativo",
+            "vagas": 0,
+            "cadastro_reserva": true,
+            "escolaridade": "superior",
+            "salario_reais": 5565.1,
+            "jornada": "40h"
+        },
+        {
+            "nome": "Analista de Sistemas",
+            "vagas": 0,
+            "cadastro_reserva": true,
+            "escolaridade": "superior",
+            "salario_reais": 5565.1,
+            "jornada": "40h"
+        },
+        {
+            "nome": "Arquiteto",
+            "vagas": 0,
+            "cadastro_reserva": true,
+            "escolaridade": "superior",
+            "salario_reais": 4923.15,
+            "jornada": "30h"
+        },
+        {
+            "nome": "Arquivista",
+            "vagas": 0,
+            "cadastro_reserva": true,
+            "escolaridade": "superior",
+            "salario_reais": 4923.15,
+            "jornada": "30h"
+        },
+        {
+            "nome": "Assistente Social",
+            "vagas": 0,
+            "cadastro_reserva": true,
+            "escolaridade": "superior",
+            "salario_reais": 4923.15,
+            "jornada": "30h"
+        },
+        {
+            "nome": "Auditor Fiscal de Tributos",
+            "vagas": 0,
+            "cadastro_reserva": true,
+            "escolaridade": "superior",
+            "salario_reais": 6564.2,
+            "jornada": "40h"
+        },
+        {
+            "nome": "Bibliotecário",
+            "vagas": 0,
+            "cadastro_reserva": true,
+            "escolaridade": "superior",
+            "salario_reais": 4923.15,
+            "jornada": "30h"
+        },
+        {
+            "nome": "Biólogo",
+            "vagas": 0,
+            "cadastro_reserva": true,
+            "escolaridade": "superior",
+            "salario_reais": 4923.15,
+            "jornada": "30h"
+        },
+        {
+            "nome": "Contador",
+            "vagas": 0,
+            "cadastro_reserva": true,
+            "escolaridade": "superior",
+            "salario_reais": 4923.15,
+            "jornada": "30h"
+        },
+        {
+            "nome": "Enfermeiro Assistencial",
+            "vagas": 0,
+            "cadastro_reserva": true,
+            "escolaridade": "superior",
+            "salario_reais": 8024.34,
+            "jornada": "40h"
+        },
+        {
+            "nome": "Engenheiro Agrônomo",
+            "vagas": 0,
+            "cadastro_reserva": true,
+            "escolaridade": "superior",
+            "salario_reais": 4923.15,
+            "jornada": "30h"
+        },
+        {
+            "nome": "Engenheiro Civil",
+            "vagas": 0,
+            "cadastro_reserva": true,
+            "escolaridade": "superior",
+            "salario_reais": 4923.15,
+            "jornada": "30h"
+        },
+        {
+            "nome": "Engenheiro do Trabalho",
+            "vagas": 0,
+            "cadastro_reserva": true,
+            "escolaridade": "superior",
+            "salario_reais": 4923.15,
+            "jornada": "30h"
+        },
+        {
+            "nome": "Engenheiro Eletricista",
+            "vagas": 0,
+            "cadastro_reserva": true,
+            "escolaridade": "superior",
+            "salario_reais": 4923.15,
+            "jornada": "30h"
+        },
+        {
+            "nome": "Engenheiro Químico",
+            "vagas": 0,
+            "cadastro_reserva": true,
+            "escolaridade": "superior",
+            "salario_reais": 4923.15,
+            "jornada": "30h"
+        },
+        {
+            "nome": "Farmacêutico",
+            "vagas": 0,
+            "cadastro_reserva": true,
+            "escolaridade": "superior",
+            "salario_reais": 5565.1,
+            "jornada": "40h"
+        },
+        {
+            "nome": "Fisioterapeuta",
+            "vagas": 0,
+            "cadastro_reserva": true,
+            "escolaridade": "superior",
+            "salario_reais": 4923.15,
+            "jornada": "30h"
+        },
+        {
+            "nome": "Fonoaudiólogo",
+            "vagas": 0,
+            "cadastro_reserva": true,
+            "escolaridade": "superior",
+            "salario_reais": 4923.15,
+            "jornada": "30h"
+        },
+        {
+            "nome": "Jornalista",
+            "vagas": 0,
+            "cadastro_reserva": true,
+            "escolaridade": "superior",
+            "salario_reais": 4923.15,
+            "jornada": "30h"
+        },
+        {
+            "nome": "Médico Comunitário PSF",
+            "vagas": 0,
+            "cadastro_reserva": true,
+            "escolaridade": "superior",
+            "salario_reais": 11248.03,
+            "jornada": "40h"
+        },
+        {
+            "nome": "Médico Generalista",
+            "vagas": 0,
+            "cadastro_reserva": true,
+            "escolaridade": "superior",
+            "salario_reais": 6153.95,
+            "jornada": "20h"
+        },
+        {
+            "nome": "Médico Gineco-Obstetra",
+            "vagas": 0,
+            "cadastro_reserva": true,
+            "escolaridade": "superior",
+            "salario_reais": 4923.15,
+            "jornada": "16h"
+        },
+        {
+            "nome": "Médico Infectologista",
+            "vagas": 0,
+            "cadastro_reserva": true,
+            "escolaridade": "superior",
+            "salario_reais": 4923.15,
+            "jornada": "16h"
+        },
+        {
+            "nome": "Médico Infectologista Infantil",
+            "vagas": 0,
+            "cadastro_reserva": true,
+            "escolaridade": "superior",
+            "salario_reais": 4923.15,
+            "jornada": "16h"
+        },
+        {
+            "nome": "Médico Pediatra",
+            "vagas": 0,
+            "cadastro_reserva": true,
+            "escolaridade": "superior",
+            "salario_reais": 4923.15,
+            "jornada": "16h"
+        },
+        {
+            "nome": "Médico Psiquiatra",
+            "vagas": 0,
+            "cadastro_reserva": true,
+            "escolaridade": "superior",
+            "salario_reais": 4923.15,
+            "jornada": "16h"
+        },
+        {
+            "nome": "Médico Psiquiatra Infantil",
+            "vagas": 0,
+            "cadastro_reserva": true,
+            "escolaridade": "superior",
+            "salario_reais": 4923.15,
+            "jornada": "16h"
+        },
+        {
+            "nome": "Médico Veterinário",
+            "vagas": 0,
+            "cadastro_reserva": true,
+            "escolaridade": "superior",
+            "salario_reais": 4923.15,
+            "jornada": "30h"
+        },
+        {
+            "nome": "Museólogo",
+            "vagas": 0,
+            "cadastro_reserva": true,
+            "escolaridade": "superior",
+            "salario_reais": 4923.15,
+            "jornada": "30h"
+        },
+        {
+            "nome": "Nutricionista",
+            "vagas": 0,
+            "cadastro_reserva": true,
+            "escolaridade": "superior",
+            "salario_reais": 4923.15,
+            "jornada": "30h"
+        },
+        {
+            "nome": "Odontólogo",
+            "vagas": 0,
+            "cadastro_reserva": true,
+            "escolaridade": "superior",
+            "salario_reais": 6564.2,
+            "jornada": "40h"
+        },
+        {
+            "nome": "Preparador Físico",
+            "vagas": 0,
+            "cadastro_reserva": true,
+            "escolaridade": "superior",
+            "salario_reais": 1876.21,
+            "jornada": "20h"
+        },
+        {
+            "nome": "Procurador Municipal",
+            "vagas": 0,
+            "cadastro_reserva": true,
+            "escolaridade": "superior",
+            "salario_reais": 4923.15,
+            "jornada": "30h"
+        },
+        {
+            "nome": "Psicólogo",
+            "vagas": 0,
+            "cadastro_reserva": true,
+            "escolaridade": "superior",
+            "salario_reais": 4923.15,
+            "jornada": "30h"
+        },
+        {
+            "nome": "Psicopedagogo",
+            "vagas": 0,
+            "cadastro_reserva": true,
+            "escolaridade": "superior",
+            "salario_reais": 4923.15,
+            "jornada": "30h"
+        },
+        {
+            "nome": "Terapeuta Ocupacional",
+            "vagas": 0,
+            "cadastro_reserva": true,
+            "escolaridade": "superior",
+            "salario_reais": 4923.15,
+            "jornada": "30h"
+        },
+        {
+            "nome": "Agente Comunitário de Saúde UBS Cruzeiro",
+            "vagas": 0,
+            "cadastro_reserva": true,
+            "escolaridade": "medio",
+            "salario_reais": 3036,
+            "jornada": "40h"
+        },
+        {
+            "nome": "Agente Comunitário de Saúde UBS Esperança",
+            "vagas": 0,
+            "cadastro_reserva": true,
+            "escolaridade": "medio",
+            "salario_reais": 3036,
+            "jornada": "40h"
+        },
+        {
+            "nome": "Agente Comunitário de Saúde UBS Caic",
+            "vagas": 0,
+            "cadastro_reserva": true,
+            "escolaridade": "medio",
+            "salario_reais": 3036,
+            "jornada": "40h"
+        },
+        {
+            "nome": "Agente Comunitário de Saúde UBS Votorantim",
+            "vagas": 0,
+            "cadastro_reserva": true,
+            "escolaridade": "medio",
+            "salario_reais": 3036,
+            "jornada": "40h"
+        },
+        {
+            "nome": "Agente Comunitário de Saúde UBS Ezequiel",
+            "vagas": 0,
+            "cadastro_reserva": true,
+            "escolaridade": "medio",
+            "salario_reais": 3036,
+            "jornada": "40h"
+        },
+        {
+            "nome": "Agente Comunitário de Saúde UBS Pedreira",
+            "vagas": 0,
+            "cadastro_reserva": true,
+            "escolaridade": "medio",
+            "salario_reais": 3036,
+            "jornada": "40h"
+        },
+        {
+            "nome": "Agente Comunitário de Saúde UBS TAMANDARÉ",
+            "vagas": 0,
+            "cadastro_reserva": true,
+            "escolaridade": "medio",
+            "salario_reais": 3036,
+            "jornada": "40h"
+        },
+        {
+            "nome": "Agente Comunitário de Saúde UBS Planalto",
+            "vagas": 0,
+            "cadastro_reserva": true,
+            "escolaridade": "medio",
+            "salario_reais": 3036,
+            "jornada": "40h"
+        },
+        {
+            "nome": "Agente Comunitário de Saúde UBS Galvani",
+            "vagas": 0,
+            "cadastro_reserva": true,
+            "escolaridade": "medio",
+            "salario_reais": 3036,
+            "jornada": "40h"
+        },
+        {
+            "nome": "Agente de Combate às Endemias",
+            "vagas": 0,
+            "cadastro_reserva": true,
+            "escolaridade": "medio",
+            "salario_reais": 3036,
+            "jornada": "40h"
+        },
+        {
+            "nome": "Técnico de Enfermagem do Trabalho",
+            "vagas": 0,
+            "cadastro_reserva": true,
+            "escolaridade": "tecnico",
+            "salario_reais": 3727.64,
+            "jornada": "40h"
+        },
+        {
+            "nome": "Técnico de Saúde Bucal",
+            "vagas": 0,
+            "cadastro_reserva": true,
+            "escolaridade": "tecnico",
+            "salario_reais": 3727.64,
+            "jornada": "40h"
+        },
+        {
+            "nome": "Técnico em Segurança do Trabalho",
+            "vagas": 0,
+            "cadastro_reserva": true,
+            "escolaridade": "tecnico",
+            "salario_reais": 2660.81,
+            "jornada": "40h"
+        }
+    ]
+}

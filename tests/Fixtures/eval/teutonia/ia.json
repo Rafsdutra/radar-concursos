@@ -1,0 +1,311 @@
+{
+    "cargos": [
+        {
+            "nome": "Assistente de Plenário",
+            "vagas": 1,
+            "jornada": "40h",
+            "formacao": "qualquer_area",
+            "escolaridade": "medio",
+            "cadastro_reserva": true,
+            "salario_base_reais": 5639.49,
+            "remuneracao_total_reais": null
+        },
+        {
+            "nome": "Assistente Social",
+            "vagas": 1,
+            "jornada": "40h",
+            "formacao": "especifica",
+            "escolaridade": "superior",
+            "cadastro_reserva": true,
+            "salario_base_reais": 6464.57,
+            "remuneracao_total_reais": null
+        },
+        {
+            "nome": "Auxiliar de Biblioteca",
+            "vagas": 1,
+            "jornada": "40h",
+            "formacao": "qualquer_area",
+            "escolaridade": "medio",
+            "cadastro_reserva": true,
+            "salario_base_reais": 2424.17,
+            "remuneracao_total_reais": null
+        },
+        {
+            "nome": "Auxiliar de Consultório Dentário - ACD",
+            "vagas": 0,
+            "jornada": "40h",
+            "formacao": "especifica",
+            "escolaridade": "tecnico",
+            "cadastro_reserva": true,
+            "salario_base_reais": 2424.17,
+            "remuneracao_total_reais": null
+        },
+        {
+            "nome": "Bibliotecário",
+            "vagas": 0,
+            "jornada": "40h",
+            "formacao": "especifica",
+            "escolaridade": "superior",
+            "cadastro_reserva": true,
+            "salario_base_reais": 5126.81,
+            "remuneracao_total_reais": null
+        },
+        {
+            "nome": "Biólogo",
+            "vagas": 0,
+            "jornada": "40h",
+            "formacao": "especifica",
+            "escolaridade": "superior",
+            "cadastro_reserva": true,
+            "salario_base_reais": 4579.11,
+            "remuneracao_total_reais": null
+        },
+        {
+            "nome": "Fonoaudiólogo",
+            "vagas": 0,
+            "jornada": "20h",
+            "formacao": "especifica",
+            "escolaridade": "superior",
+            "cadastro_reserva": true,
+            "salario_base_reais": 5126.81,
+            "remuneracao_total_reais": null
+        },
+        {
+            "nome": "Intérprete de Libras",
+            "vagas": 0,
+            "jornada": "20h",
+            "formacao": "especifica",
+            "escolaridade": "medio",
+            "cadastro_reserva": true,
+            "salario_base_reais": 1885.46,
+            "remuneracao_total_reais": null
+        },
+        {
+            "nome": "Médico Gineco-Obstetra",
+            "vagas": 1,
+            "jornada": "20h",
+            "formacao": "especifica",
+            "escolaridade": "superior",
+            "cadastro_reserva": true,
+            "salario_base_reais": 13844.56,
+            "remuneracao_total_reais": null
+        },
+        {
+            "nome": "Médico Pediatra",
+            "vagas": 1,
+            "jornada": "20h",
+            "formacao": "especifica",
+            "escolaridade": "superior",
+            "cadastro_reserva": true,
+            "salario_base_reais": 13844.56,
+            "remuneracao_total_reais": null
+        },
+        {
+            "nome": "Médico Psiquiatra",
+            "vagas": 1,
+            "jornada": "20h",
+            "formacao": "especifica",
+            "escolaridade": "superior",
+            "cadastro_reserva": true,
+            "salario_base_reais": 13844.56,
+            "remuneracao_total_reais": null
+        },
+        {
+            "nome": "Médico Veterinário",
+            "vagas": 0,
+            "jornada": "40h",
+            "formacao": "especifica",
+            "escolaridade": "superior",
+            "cadastro_reserva": true,
+            "salario_base_reais": 10770.95,
+            "remuneracao_total_reais": null
+        },
+        {
+            "nome": "Merendeira Escolar",
+            "vagas": 1,
+            "jornada": "40h",
+            "formacao": "qualquer_area",
+            "escolaridade": "fundamental",
+            "cadastro_reserva": true,
+            "salario_base_reais": 2424.17,
+            "remuneracao_total_reais": null
+        },
+        {
+            "nome": "Monitor Escolar 31h",
+            "vagas": 0,
+            "jornada": "31h",
+            "formacao": "qualquer_area",
+            "escolaridade": "medio",
+            "cadastro_reserva": true,
+            "salario_base_reais": 2348.41,
+            "remuneracao_total_reais": null
+        },
+        {
+            "nome": "Monitor Escolar 40h",
+            "vagas": 0,
+            "jornada": "40h",
+            "formacao": "qualquer_area",
+            "escolaridade": "medio",
+            "cadastro_reserva": true,
+            "salario_base_reais": 3030.21,
+            "remuneracao_total_reais": null
+        },
+        {
+            "nome": "Operador",
+            "vagas": 0,
+            "jornada": "40h",
+            "formacao": "qualquer_area",
+            "escolaridade": "fundamental",
+            "cadastro_reserva": true,
+            "salario_base_reais": 5639.49,
+            "remuneracao_total_reais": null
+        },
+        {
+            "nome": "Operário",
+            "vagas": 1,
+            "jornada": "40h",
+            "formacao": "qualquer_area",
+            "escolaridade": null,
+            "cadastro_reserva": true,
+            "salario_base_reais": 2424.17,
+            "remuneracao_total_reais": null
+        },
+        {
+            "nome": "Operário Especializado - Instalador Hidráulico",
+            "vagas": 1,
+            "jornada": "40h",
+            "formacao": "qualquer_area",
+            "escolaridade": "fundamental",
+            "cadastro_reserva": true,
+            "salario_base_reais": 2962.9,
+            "remuneracao_total_reais": null
+        },
+        {
+            "nome": "Operário Especializado - Pedreiro",
+            "vagas": 1,
+            "jornada": "40h",
+            "formacao": "qualquer_area",
+            "escolaridade": "fundamental",
+            "cadastro_reserva": true,
+            "salario_base_reais": 2962.9,
+            "remuneracao_total_reais": null
+        },
+        {
+            "nome": "Procurador",
+            "vagas": 0,
+            "jornada": "40h",
+            "formacao": "especifica",
+            "escolaridade": "superior",
+            "cadastro_reserva": true,
+            "salario_base_reais": 12924.77,
+            "remuneracao_total_reais": null
+        },
+        {
+            "nome": "Professor - Artes",
+            "vagas": 0,
+            "jornada": "25h",
+            "formacao": "especifica",
+            "escolaridade": "superior",
+            "cadastro_reserva": true,
+            "salario_base_reais": 3791.91,
+            "remuneracao_total_reais": null
+        },
+        {
+            "nome": "Professor - Atendimento Educacional Especializado - AEE",
+            "vagas": 0,
+            "jornada": "25h",
+            "formacao": "especifica",
+            "escolaridade": "superior",
+            "cadastro_reserva": true,
+            "salario_base_reais": 3791.91,
+            "remuneracao_total_reais": null
+        },
+        {
+            "nome": "Professor - Geografia",
+            "vagas": 0,
+            "jornada": "25h",
+            "formacao": "especifica",
+            "escolaridade": "superior",
+            "cadastro_reserva": true,
+            "salario_base_reais": 3791.91,
+            "remuneracao_total_reais": null
+        },
+        {
+            "nome": "Professor - Informática",
+            "vagas": 0,
+            "jornada": "25h",
+            "formacao": "especifica",
+            "escolaridade": "superior",
+            "cadastro_reserva": true,
+            "salario_base_reais": 3791.91,
+            "remuneracao_total_reais": null
+        },
+        {
+            "nome": "Professor - Língua Espanhola",
+            "vagas": 1,
+            "jornada": "25h",
+            "formacao": "especifica",
+            "escolaridade": "superior",
+            "cadastro_reserva": true,
+            "salario_base_reais": 3791.91,
+            "remuneracao_total_reais": null
+        },
+        {
+            "nome": "Professor - Matemática",
+            "vagas": 0,
+            "jornada": "25h",
+            "formacao": "especifica",
+            "escolaridade": "superior",
+            "cadastro_reserva": true,
+            "salario_base_reais": 3791.91,
+            "remuneracao_total_reais": null
+        },
+        {
+            "nome": "Professor - Música",
+            "vagas": 0,
+            "jornada": "25h",
+            "formacao": "especifica",
+            "escolaridade": "superior",
+            "cadastro_reserva": true,
+            "salario_base_reais": 3791.91,
+            "remuneracao_total_reais": null
+        },
+        {
+            "nome": "Psicólogo",
+            "vagas": 1,
+            "jornada": "40h",
+            "formacao": "especifica",
+            "escolaridade": "superior",
+            "cadastro_reserva": true,
+            "salario_base_reais": 10253.6,
+            "remuneracao_total_reais": null
+        },
+        {
+            "nome": "Secretário de Escola",
+            "vagas": 0,
+            "jornada": "40h",
+            "formacao": "qualquer_area",
+            "escolaridade": "medio",
+            "cadastro_reserva": true,
+            "salario_base_reais": 2424.17,
+            "remuneracao_total_reais": null
+        },
+        {
+            "nome": "Tesoureiro",
+            "vagas": 0,
+            "jornada": "40h",
+            "formacao": "especifica",
+            "escolaridade": "tecnico",
+            "cadastro_reserva": true,
+            "salario_base_reais": 6464.57,
+            "remuneracao_total_reais": null
+        }
+    ],
+    "data_prova": null,
+    "observacoes": "Cronograma (Anexo IV) não consta no texto extraído, por isso datas de inscrição e prova ficaram nulas. Assistente de Plenário aparece com dois valores (5.639,49 corrigido pelo Edital 003/2026 e 4.579,11 original); usado o corrigido. Operário exige apenas ser alfabetizado (escolaridade deixada nula).",
+    "inscricao_fim": null,
+    "numero_edital": "001/2026",
+    "taxa_max_reais": 190,
+    "taxa_min_reais": 120,
+    "inscricao_inicio": null
+}

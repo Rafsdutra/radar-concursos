@@ -1,0 +1,281 @@
+{
+    "cargos": [
+        {
+            "nome": "Ciências Agrárias - Agronomia",
+            "vagas": 1,
+            "jornada": "40h",
+            "formacao": "especifica",
+            "escolaridade": "superior",
+            "cadastro_reserva": false,
+            "salario_base_reais": 6180.86,
+            "remuneracao_total_reais": null
+        },
+        {
+            "nome": "Arte - Arte",
+            "vagas": 4,
+            "jornada": "40h",
+            "formacao": "especifica",
+            "escolaridade": "superior",
+            "cadastro_reserva": false,
+            "salario_base_reais": 6180.86,
+            "remuneracao_total_reais": null
+        },
+        {
+            "nome": "Biologia - Biologia",
+            "vagas": 6,
+            "jornada": "40h",
+            "formacao": "especifica",
+            "escolaridade": "superior",
+            "cadastro_reserva": false,
+            "salario_base_reais": 6180.86,
+            "remuneracao_total_reais": null
+        },
+        {
+            "nome": "Ciência de Alimentos - Ciência e Tecnologia de Alimentos",
+            "vagas": 3,
+            "jornada": "40h",
+            "formacao": "especifica",
+            "escolaridade": "superior",
+            "cadastro_reserva": false,
+            "salario_base_reais": 6180.86,
+            "remuneracao_total_reais": null
+        },
+        {
+            "nome": "Ciência da Computação - Ciência da Computação",
+            "vagas": 7,
+            "jornada": "40h",
+            "formacao": "ti",
+            "escolaridade": "superior",
+            "cadastro_reserva": false,
+            "salario_base_reais": 6180.86,
+            "remuneracao_total_reais": null
+        },
+        {
+            "nome": "Design - Design",
+            "vagas": 1,
+            "jornada": "40h",
+            "formacao": "especifica",
+            "escolaridade": "superior",
+            "cadastro_reserva": false,
+            "salario_base_reais": 6180.86,
+            "remuneracao_total_reais": null
+        },
+        {
+            "nome": "Educação - Educação",
+            "vagas": 6,
+            "jornada": "40h",
+            "formacao": "especifica",
+            "escolaridade": "superior",
+            "cadastro_reserva": false,
+            "salario_base_reais": 6180.86,
+            "remuneracao_total_reais": null
+        },
+        {
+            "nome": "Educação Física - Educação Física",
+            "vagas": 4,
+            "jornada": "40h",
+            "formacao": "especifica",
+            "escolaridade": "superior",
+            "cadastro_reserva": false,
+            "salario_base_reais": 6180.86,
+            "remuneracao_total_reais": null
+        },
+        {
+            "nome": "Engenharia - Engenharia Civil",
+            "vagas": 1,
+            "jornada": "40h",
+            "formacao": "especifica",
+            "escolaridade": "superior",
+            "cadastro_reserva": false,
+            "salario_base_reais": 6180.86,
+            "remuneracao_total_reais": null
+        },
+        {
+            "nome": "Engenharia - Engenharia da Computação",
+            "vagas": 1,
+            "jornada": "40h",
+            "formacao": "ti",
+            "escolaridade": "superior",
+            "cadastro_reserva": false,
+            "salario_base_reais": 6180.86,
+            "remuneracao_total_reais": null
+        },
+        {
+            "nome": "Engenharia - Engenharia Elétrica",
+            "vagas": 3,
+            "jornada": "40h",
+            "formacao": "especifica",
+            "escolaridade": "superior",
+            "cadastro_reserva": false,
+            "salario_base_reais": 6180.86,
+            "remuneracao_total_reais": null
+        },
+        {
+            "nome": "Engenharia - Higiene e Segurança do Trabalho",
+            "vagas": 2,
+            "jornada": "40h",
+            "formacao": "especifica",
+            "escolaridade": "superior",
+            "cadastro_reserva": false,
+            "salario_base_reais": 6180.86,
+            "remuneracao_total_reais": null
+        },
+        {
+            "nome": "Engenharia - Engenharia Mecânica",
+            "vagas": 1,
+            "jornada": "40h",
+            "formacao": "especifica",
+            "escolaridade": "superior",
+            "cadastro_reserva": false,
+            "salario_base_reais": 6180.86,
+            "remuneracao_total_reais": null
+        },
+        {
+            "nome": "Engenharia - Engenharia Química",
+            "vagas": 2,
+            "jornada": "40h",
+            "formacao": "especifica",
+            "escolaridade": "superior",
+            "cadastro_reserva": false,
+            "salario_base_reais": 6180.86,
+            "remuneracao_total_reais": null
+        },
+        {
+            "nome": "Engenharia - Engenharia Sanitária",
+            "vagas": 1,
+            "jornada": "40h",
+            "formacao": "especifica",
+            "escolaridade": "superior",
+            "cadastro_reserva": false,
+            "salario_base_reais": 6180.86,
+            "remuneracao_total_reais": null
+        },
+        {
+            "nome": "Filosofia - Filosofia",
+            "vagas": 2,
+            "jornada": "40h",
+            "formacao": "especifica",
+            "escolaridade": "superior",
+            "cadastro_reserva": false,
+            "salario_base_reais": 6180.86,
+            "remuneracao_total_reais": null
+        },
+        {
+            "nome": "Física - Física",
+            "vagas": 8,
+            "jornada": "40h",
+            "formacao": "especifica",
+            "escolaridade": "superior",
+            "cadastro_reserva": false,
+            "salario_base_reais": 6180.86,
+            "remuneracao_total_reais": null
+        },
+        {
+            "nome": "Geografia - Geografia",
+            "vagas": 6,
+            "jornada": "40h",
+            "formacao": "especifica",
+            "escolaridade": "superior",
+            "cadastro_reserva": false,
+            "salario_base_reais": 6180.86,
+            "remuneracao_total_reais": null
+        },
+        {
+            "nome": "História - História",
+            "vagas": 4,
+            "jornada": "40h",
+            "formacao": "especifica",
+            "escolaridade": "superior",
+            "cadastro_reserva": false,
+            "salario_base_reais": 6180.86,
+            "remuneracao_total_reais": null
+        },
+        {
+            "nome": "Letras - Língua Portuguesa",
+            "vagas": 1,
+            "jornada": "40h",
+            "formacao": "especifica",
+            "escolaridade": "superior",
+            "cadastro_reserva": false,
+            "salario_base_reais": 6180.86,
+            "remuneracao_total_reais": null
+        },
+        {
+            "nome": "Letras - Língua Portuguesa e Língua Inglesa",
+            "vagas": 1,
+            "jornada": "40h",
+            "formacao": "especifica",
+            "escolaridade": "superior",
+            "cadastro_reserva": false,
+            "salario_base_reais": 6180.86,
+            "remuneracao_total_reais": null
+        },
+        {
+            "nome": "Letras - Língua Portuguesa e LIBRAS",
+            "vagas": 1,
+            "jornada": "40h",
+            "formacao": "especifica",
+            "escolaridade": "superior",
+            "cadastro_reserva": false,
+            "salario_base_reais": 6180.86,
+            "remuneracao_total_reais": null
+        },
+        {
+            "nome": "Matemática - Matemática",
+            "vagas": 17,
+            "jornada": "40h",
+            "formacao": "especifica",
+            "escolaridade": "superior",
+            "cadastro_reserva": false,
+            "salario_base_reais": 6180.86,
+            "remuneracao_total_reais": null
+        },
+        {
+            "nome": "Química - Química",
+            "vagas": 3,
+            "jornada": "40h",
+            "formacao": "especifica",
+            "escolaridade": "superior",
+            "cadastro_reserva": false,
+            "salario_base_reais": 6180.86,
+            "remuneracao_total_reais": null
+        },
+        {
+            "nome": "Recursos Pesqueiros - Recursos Pesqueiros e Engenharia de Pesca",
+            "vagas": 1,
+            "jornada": "40h",
+            "formacao": "especifica",
+            "escolaridade": "superior",
+            "cadastro_reserva": false,
+            "salario_base_reais": 6180.86,
+            "remuneracao_total_reais": null
+        },
+        {
+            "nome": "Sociologia - Sociologia",
+            "vagas": 4,
+            "jornada": "40h",
+            "formacao": "especifica",
+            "escolaridade": "superior",
+            "cadastro_reserva": false,
+            "salario_base_reais": 6180.86,
+            "remuneracao_total_reais": null
+        },
+        {
+            "nome": "Zootecnia - Zootecnia",
+            "vagas": 3,
+            "jornada": "40h",
+            "formacao": "especifica",
+            "escolaridade": "superior",
+            "cadastro_reserva": false,
+            "salario_base_reais": 6180.86,
+            "remuneracao_total_reais": null
+        }
+    ],
+    "data_prova": "2025-10-19",
+    "observacoes": "Cargo único de Professor EBTT (40h DE) dividido por área/subárea; remuneração total varia conforme titulação (RT): de R$ 6.180,86 (graduação) a R$ 13.288,85 (doutorado), por isso não preenchida. Edital indica retificação em 12/05/2026, mas o cronograma do texto é de 2025.",
+    "inscricao_fim": "2025-09-09",
+    "numero_edital": "01/2025/CC-EBTT",
+    "taxa_max_reais": 160,
+    "taxa_min_reais": 160,
+    "inscricao_inicio": "2025-08-19"
+}

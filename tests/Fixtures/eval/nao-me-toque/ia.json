@@ -1,0 +1,241 @@
+{
+    "cargos": [
+        {
+            "nome": "Auxiliar de Operações",
+            "vagas": 0,
+            "jornada": "44h",
+            "formacao": "qualquer_area",
+            "escolaridade": "fundamental",
+            "cadastro_reserva": true,
+            "salario_base_reais": 1871.78,
+            "remuneracao_total_reais": null
+        },
+        {
+            "nome": "Auxiliar de Serviços Gerais",
+            "vagas": 0,
+            "jornada": "44h",
+            "formacao": "qualquer_area",
+            "escolaridade": "fundamental",
+            "cadastro_reserva": true,
+            "salario_base_reais": 1871.78,
+            "remuneracao_total_reais": null
+        },
+        {
+            "nome": "Auxiliar de Educador / Cuidador",
+            "vagas": 0,
+            "jornada": "44h",
+            "formacao": "qualquer_area",
+            "escolaridade": "fundamental",
+            "cadastro_reserva": true,
+            "salario_base_reais": 2310.04,
+            "remuneracao_total_reais": null
+        },
+        {
+            "nome": "Cozinheiro",
+            "vagas": 0,
+            "jornada": "44h",
+            "formacao": "qualquer_area",
+            "escolaridade": "fundamental",
+            "cadastro_reserva": true,
+            "salario_base_reais": 1947.91,
+            "remuneracao_total_reais": null
+        },
+        {
+            "nome": "Eletricista",
+            "vagas": 0,
+            "jornada": "44h",
+            "formacao": "especifica",
+            "escolaridade": "fundamental",
+            "cadastro_reserva": true,
+            "salario_base_reais": 2616.63,
+            "remuneracao_total_reais": null
+        },
+        {
+            "nome": "Motorista",
+            "vagas": 2,
+            "jornada": "44h",
+            "formacao": "especifica",
+            "escolaridade": "fundamental",
+            "cadastro_reserva": true,
+            "salario_base_reais": 2499.23,
+            "remuneracao_total_reais": null
+        },
+        {
+            "nome": "Operador de Máquinas",
+            "vagas": 0,
+            "jornada": "44h",
+            "formacao": "especifica",
+            "escolaridade": "fundamental",
+            "cadastro_reserva": true,
+            "salario_base_reais": 2766.6,
+            "remuneracao_total_reais": null
+        },
+        {
+            "nome": "Educador / Cuidador",
+            "vagas": 0,
+            "jornada": "44h",
+            "formacao": "qualquer_area",
+            "escolaridade": "medio",
+            "cadastro_reserva": true,
+            "salario_base_reais": 3117.18,
+            "remuneracao_total_reais": null
+        },
+        {
+            "nome": "Oficial Administrativo",
+            "vagas": 3,
+            "jornada": "34h",
+            "formacao": "qualquer_area",
+            "escolaridade": "medio",
+            "cadastro_reserva": true,
+            "salario_base_reais": 3117.18,
+            "remuneracao_total_reais": null
+        },
+        {
+            "nome": "Orientador / Educador Social",
+            "vagas": 0,
+            "jornada": "40h",
+            "formacao": "qualquer_area",
+            "escolaridade": "medio",
+            "cadastro_reserva": true,
+            "salario_base_reais": 2616.63,
+            "remuneracao_total_reais": null
+        },
+        {
+            "nome": "Técnico em Contabilidade",
+            "vagas": 0,
+            "jornada": "34h",
+            "formacao": "especifica",
+            "escolaridade": "tecnico",
+            "cadastro_reserva": true,
+            "salario_base_reais": 4140.06,
+            "remuneracao_total_reais": null
+        },
+        {
+            "nome": "Técnico em Informática",
+            "vagas": 1,
+            "jornada": "34h",
+            "formacao": "ti",
+            "escolaridade": "tecnico",
+            "cadastro_reserva": true,
+            "salario_base_reais": 4140.06,
+            "remuneracao_total_reais": null
+        },
+        {
+            "nome": "Agente de Controle Interno",
+            "vagas": 1,
+            "jornada": "34h",
+            "formacao": "especifica",
+            "escolaridade": "superior",
+            "cadastro_reserva": true,
+            "salario_base_reais": 6364.81,
+            "remuneracao_total_reais": null
+        },
+        {
+            "nome": "Arquiteto",
+            "vagas": 0,
+            "jornada": "34h",
+            "formacao": "especifica",
+            "escolaridade": "superior",
+            "cadastro_reserva": true,
+            "salario_base_reais": 6364.81,
+            "remuneracao_total_reais": null
+        },
+        {
+            "nome": "Assistente Social",
+            "vagas": 0,
+            "jornada": "40h",
+            "formacao": "especifica",
+            "escolaridade": "superior",
+            "cadastro_reserva": true,
+            "salario_base_reais": 6364.81,
+            "remuneracao_total_reais": null
+        },
+        {
+            "nome": "Contador",
+            "vagas": 0,
+            "jornada": "34h",
+            "formacao": "especifica",
+            "escolaridade": "superior",
+            "cadastro_reserva": true,
+            "salario_base_reais": 6364.81,
+            "remuneracao_total_reais": null
+        },
+        {
+            "nome": "Engenheiro Civil",
+            "vagas": 0,
+            "jornada": "34h",
+            "formacao": "especifica",
+            "escolaridade": "superior",
+            "cadastro_reserva": true,
+            "salario_base_reais": 6364.81,
+            "remuneracao_total_reais": null
+        },
+        {
+            "nome": "Engenheiro Eletricista",
+            "vagas": 1,
+            "jornada": "34h",
+            "formacao": "especifica",
+            "escolaridade": "superior",
+            "cadastro_reserva": true,
+            "salario_base_reais": 6364.81,
+            "remuneracao_total_reais": null
+        },
+        {
+            "nome": "Fonoaudiólogo",
+            "vagas": 0,
+            "jornada": "40h",
+            "formacao": "especifica",
+            "escolaridade": "superior",
+            "cadastro_reserva": true,
+            "salario_base_reais": 6364.81,
+            "remuneracao_total_reais": null
+        },
+        {
+            "nome": "Médico",
+            "vagas": 0,
+            "jornada": "10h",
+            "formacao": "especifica",
+            "escolaridade": "superior",
+            "cadastro_reserva": true,
+            "salario_base_reais": 8251.66,
+            "remuneracao_total_reais": null
+        },
+        {
+            "nome": "Médico Pediatra",
+            "vagas": 0,
+            "jornada": "10h",
+            "formacao": "especifica",
+            "escolaridade": "superior",
+            "cadastro_reserva": true,
+            "salario_base_reais": 9065.25,
+            "remuneracao_total_reais": null
+        },
+        {
+            "nome": "Médico Psiquiatra",
+            "vagas": 1,
+            "jornada": "10h",
+            "formacao": "especifica",
+            "escolaridade": "superior",
+            "cadastro_reserva": true,
+            "salario_base_reais": 9065.25,
+            "remuneracao_total_reais": null
+        },
+        {
+            "nome": "Psicólogo",
+            "vagas": 0,
+            "jornada": "40h",
+            "formacao": "especifica",
+            "escolaridade": "superior",
+            "cadastro_reserva": true,
+            "salario_base_reais": 6364.81,
+            "remuneracao_total_reais": null
+        }
+    ],
+    "data_prova": "2026-05-31",
+    "observacoes": "Cargo Médico (10h) pode receber valores maiores se convocado para regime suplementar/ESF (R$ 15.488,52 a R$ 30.977,04 conforme carga), mas não são gratificações fixas; remuneração total deixada nula. Auxiliar de Operações e Serviços Gerais exigem apenas 4ª série (classificados como fundamental); Eletricista exige curso adequado ou experiência.",
+    "inscricao_fim": "2026-04-13",
+    "numero_edital": "01/2026",
+    "taxa_max_reais": 140,
+    "taxa_min_reais": 50,
+    "inscricao_inicio": "2026-03-13"
+}

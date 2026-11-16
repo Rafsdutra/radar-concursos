@@ -1,0 +1,22 @@
+{
+    "sugestao": 2,
+    "documento": 536,
+    "url": "https://fundacaolasalle.org.br/wp-content/uploads/2026/02/ed_abert_v3__saoleopoldo0226.pdf",
+    "titulo": "Edital de Abertura 02/2026",
+    "orgao": "Prefeitura Municipal de São Leopoldo",
+    "uf": "RS",
+    "banca": "Fundação La Salle",
+    "ia_meta": {
+        "batch": "msgbatch_01Me9ZrGGm7ELePzoQLLjfFB",
+        "input": "text",
+        "truncated": true,
+        "sent_chars": 200000,
+        "text_chars": 368745
+    },
+    "ia_uso": {
+        "modelo": "claude-opus-5-5",
+        "api": "Message Batches",
+        "tokens_entrada": 79688,
+        "tokens_saida": 4229
+    }
+}

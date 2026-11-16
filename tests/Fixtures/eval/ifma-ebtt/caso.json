@@ -1,0 +1,22 @@
+{
+    "sugestao": 3,
+    "documento": 537,
+    "url": "https://www.fsaduconcursos.org.br/c/1357/get_doc.php?id=1&c=f80a7f4a90f6c04462e545fd55a19c89cceb00bc",
+    "titulo": "Edital 001/2025- Edital de Abertura do Concurso Publico (Retificado em 12/05/2026)",
+    "orgao": "Instituto Federal de Educação, Ciência e Tecnologia do Maranhão - IFMA",
+    "uf": "MA",
+    "banca": "Objetiva Concursos",
+    "ia_meta": {
+        "batch": "msgbatch_01Me9ZrGGm7ELePzoQLLjfFB",
+        "input": "text",
+        "truncated": true,
+        "sent_chars": 200000,
+        "text_chars": 221141
+    },
+    "ia_uso": {
+        "modelo": "claude-opus-5-5",
+        "api": "Message Batches",
+        "tokens_entrada": 75481,
+        "tokens_saida": 3782
+    }
+}

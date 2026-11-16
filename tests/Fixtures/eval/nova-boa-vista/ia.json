@@ -1,0 +1,261 @@
+{
+    "cargos": [
+        {
+            "nome": "Agente Administrativo Auxiliar",
+            "vagas": 0,
+            "jornada": "40h",
+            "formacao": "qualquer_area",
+            "escolaridade": "medio",
+            "cadastro_reserva": true,
+            "salario_base_reais": 2486.34,
+            "remuneracao_total_reais": null
+        },
+        {
+            "nome": "Atendente de Farmácia",
+            "vagas": 1,
+            "jornada": "40h",
+            "formacao": "qualquer_area",
+            "escolaridade": "medio",
+            "cadastro_reserva": true,
+            "salario_base_reais": 2878.92,
+            "remuneracao_total_reais": null
+        },
+        {
+            "nome": "Motorista",
+            "vagas": 0,
+            "jornada": "40h",
+            "formacao": "qualquer_area",
+            "escolaridade": "medio",
+            "cadastro_reserva": true,
+            "salario_base_reais": 2748.06,
+            "remuneracao_total_reais": null
+        },
+        {
+            "nome": "Operador de Máquinas",
+            "vagas": 1,
+            "jornada": "40h",
+            "formacao": "qualquer_area",
+            "escolaridade": "medio",
+            "cadastro_reserva": true,
+            "salario_base_reais": 3598.65,
+            "remuneracao_total_reais": null
+        },
+        {
+            "nome": "Técnico de Contabilidade",
+            "vagas": 0,
+            "jornada": "40h",
+            "formacao": "especifica",
+            "escolaridade": "tecnico",
+            "cadastro_reserva": true,
+            "salario_base_reais": 4580.1,
+            "remuneracao_total_reais": null
+        },
+        {
+            "nome": "Técnico de Enfermagem",
+            "vagas": 0,
+            "jornada": "40h",
+            "formacao": "tecnico_enfermagem",
+            "escolaridade": "tecnico",
+            "cadastro_reserva": true,
+            "salario_base_reais": 2878.92,
+            "remuneracao_total_reais": null
+        },
+        {
+            "nome": "Agente Administrativo I",
+            "vagas": 0,
+            "jornada": "40h",
+            "formacao": "especifica",
+            "escolaridade": "superior",
+            "cadastro_reserva": true,
+            "salario_base_reais": 3402.36,
+            "remuneracao_total_reais": null
+        },
+        {
+            "nome": "Contador",
+            "vagas": 0,
+            "jornada": "40h",
+            "formacao": "especifica",
+            "escolaridade": "superior",
+            "cadastro_reserva": true,
+            "salario_base_reais": 8375.04,
+            "remuneracao_total_reais": null
+        },
+        {
+            "nome": "Educador Físico",
+            "vagas": 1,
+            "jornada": "20h",
+            "formacao": "especifica",
+            "escolaridade": "superior",
+            "cadastro_reserva": true,
+            "salario_base_reais": 3140.64,
+            "remuneracao_total_reais": null
+        },
+        {
+            "nome": "Enfermeiro",
+            "vagas": 1,
+            "jornada": "40h",
+            "formacao": "especifica",
+            "escolaridade": "superior",
+            "cadastro_reserva": true,
+            "salario_base_reais": 7197.3,
+            "remuneracao_total_reais": null
+        },
+        {
+            "nome": "Farmacêutico",
+            "vagas": 0,
+            "jornada": "40h",
+            "formacao": "especifica",
+            "escolaridade": "superior",
+            "cadastro_reserva": true,
+            "salario_base_reais": 4580.1,
+            "remuneracao_total_reais": null
+        },
+        {
+            "nome": "Fisioterapeuta",
+            "vagas": 1,
+            "jornada": "20h",
+            "formacao": "especifica",
+            "escolaridade": "superior",
+            "cadastro_reserva": true,
+            "salario_base_reais": 2878.92,
+            "remuneracao_total_reais": null
+        },
+        {
+            "nome": "Médico Clínico Geral",
+            "vagas": 1,
+            "jornada": "40h",
+            "formacao": "especifica",
+            "escolaridade": "superior",
+            "cadastro_reserva": true,
+            "salario_base_reais": 12039.12,
+            "remuneracao_total_reais": null
+        },
+        {
+            "nome": "Nutricionista",
+            "vagas": 0,
+            "jornada": "20h",
+            "formacao": "especifica",
+            "escolaridade": "superior",
+            "cadastro_reserva": true,
+            "salario_base_reais": 2878.92,
+            "remuneracao_total_reais": null
+        },
+        {
+            "nome": "Odontólogo",
+            "vagas": 1,
+            "jornada": "40h",
+            "formacao": "especifica",
+            "escolaridade": "superior",
+            "cadastro_reserva": true,
+            "salario_base_reais": 6543,
+            "remuneracao_total_reais": null
+        },
+        {
+            "nome": "Professor de Educação Especial",
+            "vagas": 1,
+            "jornada": "20h",
+            "formacao": "especifica",
+            "escolaridade": "superior",
+            "cadastro_reserva": true,
+            "salario_base_reais": 2762.46,
+            "remuneracao_total_reais": null
+        },
+        {
+            "nome": "Professor de Educação Infantil",
+            "vagas": 4,
+            "jornada": "20h",
+            "formacao": "especifica",
+            "escolaridade": "superior",
+            "cadastro_reserva": true,
+            "salario_base_reais": 2762.46,
+            "remuneracao_total_reais": null
+        },
+        {
+            "nome": "Professor de Ensino Fundamental",
+            "vagas": 1,
+            "jornada": "20h",
+            "formacao": "especifica",
+            "escolaridade": "superior",
+            "cadastro_reserva": true,
+            "salario_base_reais": 2762.46,
+            "remuneracao_total_reais": null
+        },
+        {
+            "nome": "Professor de Educação Física",
+            "vagas": 1,
+            "jornada": "20h",
+            "formacao": "especifica",
+            "escolaridade": "superior",
+            "cadastro_reserva": true,
+            "salario_base_reais": 2762.46,
+            "remuneracao_total_reais": null
+        },
+        {
+            "nome": "Professor de Geografia",
+            "vagas": 1,
+            "jornada": "20h",
+            "formacao": "especifica",
+            "escolaridade": "superior",
+            "cadastro_reserva": true,
+            "salario_base_reais": 2762.46,
+            "remuneracao_total_reais": null
+        },
+        {
+            "nome": "Professor de Informática",
+            "vagas": 1,
+            "jornada": "20h",
+            "formacao": "especifica",
+            "escolaridade": "superior",
+            "cadastro_reserva": true,
+            "salario_base_reais": 2762.46,
+            "remuneracao_total_reais": null
+        },
+        {
+            "nome": "Professor de Matemática",
+            "vagas": 1,
+            "jornada": "20h",
+            "formacao": "especifica",
+            "escolaridade": "superior",
+            "cadastro_reserva": true,
+            "salario_base_reais": 2762.46,
+            "remuneracao_total_reais": null
+        },
+        {
+            "nome": "Professor de Música",
+            "vagas": 1,
+            "jornada": "20h",
+            "formacao": "especifica",
+            "escolaridade": "superior",
+            "cadastro_reserva": true,
+            "salario_base_reais": 2762.46,
+            "remuneracao_total_reais": null
+        },
+        {
+            "nome": "Professor de Português",
+            "vagas": 1,
+            "jornada": "20h",
+            "formacao": "especifica",
+            "escolaridade": "superior",
+            "cadastro_reserva": true,
+            "salario_base_reais": 2762.46,
+            "remuneracao_total_reais": null
+        },
+        {
+            "nome": "Tesoureiro",
+            "vagas": 1,
+            "jornada": "40h",
+            "formacao": null,
+            "escolaridade": "superior",
+            "cadastro_reserva": true,
+            "salario_base_reais": 5234.4,
+            "remuneracao_total_reais": null
+        }
+    ],
+    "data_prova": "2026-12-06",
+    "observacoes": "Edital de Abertura nº 088/2026 abre o Concurso Público nº 01/2026. O texto do Anexo I está truncado (requisitos de Professores de Informática, Matemática, Música, Português e Tesoureiro não aparecem); por isso a formação do Tesoureiro ficou null. Cargos somente C.R. foram registrados com 0 vagas imediatas. Há auxílio-alimentação de R$ 15,00 por dia útil, não somado ao vencimento.",
+    "inscricao_fim": "2026-11-10",
+    "numero_edital": "01/2026",
+    "taxa_max_reais": 320,
+    "taxa_min_reais": 250,
+    "inscricao_inicio": "2026-10-14"
+}

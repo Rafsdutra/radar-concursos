@@ -1,0 +1,399 @@
+{
+    "conferido": "Conferido no texto do edital.",
+    "notas": [
+        "Agente Comunitário de Saúde: três lotações (ESF Centro, Interior e Porteirinha), cada uma com vagas próprias (CR); o gabarito tem uma entrada por lotação.",
+        "Engenheiro Agrônomo e Ambiental: jornada alterada pelo Edital 01-A/2026 (nota 12); o texto extraído mostra os dois valores (40h/44h e 20h/30h) sem indicar o vigente — jornada fora da avaliação."
+    ],
+    "numero_edital": "01/2026",
+    "inscricao_inicio": "2026-10-23",
+    "inscricao_fim": "2026-11-23",
+    "data_prova": "2027-01-17",
+    "taxa_min_reais": 50,
+    "taxa_max_reais": 150,
+    "cargos": [
+        {
+            "nome": "Agente Administrativo",
+            "vagas": 1,
+            "cadastro_reserva": true,
+            "escolaridade": "medio",
+            "salario_reais": 2254.9,
+            "jornada": "40h"
+        },
+        {
+            "nome": "Agente de Combate a Endemias",
+            "vagas": 0,
+            "cadastro_reserva": true,
+            "escolaridade": "medio",
+            "salario_reais": 3242,
+            "jornada": "40h"
+        },
+        {
+            "nome": "Agente de Controle Interno",
+            "vagas": 0,
+            "cadastro_reserva": true,
+            "escolaridade": "superior",
+            "salario_reais": 3607.84,
+            "jornada": "20h"
+        },
+        {
+            "nome": "Agente de Fiscalização Tributária",
+            "vagas": 0,
+            "cadastro_reserva": true,
+            "escolaridade": "superior",
+            "salario_reais": 4509.8,
+            "jornada": "40h"
+        },
+        {
+            "nome": "Assistente Social",
+            "vagas": 0,
+            "cadastro_reserva": true,
+            "escolaridade": "superior",
+            "salario_reais": 6313.72,
+            "jornada": "30h"
+        },
+        {
+            "nome": "Atendente de Consultório Dentário do PSF",
+            "vagas": 1,
+            "cadastro_reserva": true,
+            "escolaridade": "medio",
+            "salario_reais": 2254.9,
+            "jornada": "40h"
+        },
+        {
+            "nome": "Atendente de Creche",
+            "vagas": 2,
+            "cadastro_reserva": true,
+            "escolaridade": "medio",
+            "salario_reais": 1803.92,
+            "jornada": "40h"
+        },
+        {
+            "nome": "Atendente de Farmácia",
+            "vagas": 0,
+            "cadastro_reserva": true,
+            "escolaridade": "medio",
+            "salario_reais": 2254.9,
+            "jornada": "40h"
+        },
+        {
+            "nome": "Auxiliar de Serviços Gerais",
+            "vagas": 3,
+            "cadastro_reserva": true,
+            "escolaridade": "fundamental",
+            "salario_reais": 1623.53,
+            "jornada": "40h"
+        },
+        {
+            "nome": "Contador",
+            "vagas": 0,
+            "cadastro_reserva": true,
+            "escolaridade": "superior",
+            "salario_reais": 6313.72,
+            "jornada": "40h"
+        },
+        {
+            "nome": "Coordenador do CRAS",
+            "vagas": 0,
+            "cadastro_reserva": true,
+            "escolaridade": "superior",
+            "salario_reais": 4509.8,
+            "jornada": "40h"
+        },
+        {
+            "nome": "Eletricista",
+            "vagas": 0,
+            "cadastro_reserva": true,
+            "escolaridade": "fundamental",
+            "salario_reais": 2254.9,
+            "jornada": "40h"
+        },
+        {
+            "nome": "Enfermeiro",
+            "vagas": 0,
+            "cadastro_reserva": true,
+            "escolaridade": "superior",
+            "salario_reais": 6313.72,
+            "jornada": "40h"
+        },
+        {
+            "nome": "Engenheiro Agrônomo",
+            "vagas": 0,
+            "cadastro_reserva": true,
+            "escolaridade": "superior",
+            "salario_reais": 6313.72,
+            "jornada": null
+        },
+        {
+            "nome": "Engenheiro Ambiental",
+            "vagas": 0,
+            "cadastro_reserva": true,
+            "escolaridade": "superior",
+            "salario_reais": 3607.84,
+            "jornada": null
+        },
+        {
+            "nome": "Engenheiro Civil",
+            "vagas": 0,
+            "cadastro_reserva": true,
+            "escolaridade": "superior",
+            "salario_reais": 3607.84,
+            "jornada": "20h"
+        },
+        {
+            "nome": "Farmacêutico",
+            "vagas": 0,
+            "cadastro_reserva": true,
+            "escolaridade": "superior",
+            "salario_reais": 6313.72,
+            "jornada": "40h"
+        },
+        {
+            "nome": "Fiscal",
+            "vagas": 0,
+            "cadastro_reserva": true,
+            "escolaridade": "fundamental",
+            "salario_reais": 2705.88,
+            "jornada": "40h"
+        },
+        {
+            "nome": "Fiscal Ambiental",
+            "vagas": 0,
+            "cadastro_reserva": true,
+            "escolaridade": "medio",
+            "salario_reais": 2705.88,
+            "jornada": "40h"
+        },
+        {
+            "nome": "Fiscal Sanitário",
+            "vagas": 0,
+            "cadastro_reserva": true,
+            "escolaridade": "medio",
+            "salario_reais": 2705.88,
+            "jornada": "40h"
+        },
+        {
+            "nome": "Fisioterapeuta",
+            "vagas": 0,
+            "cadastro_reserva": true,
+            "escolaridade": "superior",
+            "salario_reais": 4509.8,
+            "jornada": "20h"
+        },
+        {
+            "nome": "Mecânico",
+            "vagas": 0,
+            "cadastro_reserva": true,
+            "escolaridade": "fundamental",
+            "salario_reais": 2705.88,
+            "jornada": "40h"
+        },
+        {
+            "nome": "Médico 20 horas",
+            "vagas": 0,
+            "cadastro_reserva": true,
+            "escolaridade": "superior",
+            "salario_reais": 9019.6,
+            "jornada": "20h"
+        },
+        {
+            "nome": "Médico 40 horas",
+            "vagas": 1,
+            "cadastro_reserva": true,
+            "escolaridade": "superior",
+            "salario_reais": 20745.08,
+            "jornada": "40h"
+        },
+        {
+            "nome": "Médico Ginecologista e Obstetra",
+            "vagas": 1,
+            "cadastro_reserva": true,
+            "escolaridade": "superior",
+            "salario_reais": 9019.6,
+            "jornada": "20h"
+        },
+        {
+            "nome": "Médico Pediatra",
+            "vagas": 1,
+            "cadastro_reserva": true,
+            "escolaridade": "superior",
+            "salario_reais": 9019.6,
+            "jornada": "20h"
+        },
+        {
+            "nome": "Merendeiro",
+            "vagas": 2,
+            "cadastro_reserva": true,
+            "escolaridade": "fundamental",
+            "salario_reais": 1623.53,
+            "jornada": "40h"
+        },
+        {
+            "nome": "Monitor Escolar",
+            "vagas": 0,
+            "cadastro_reserva": true,
+            "escolaridade": "medio",
+            "salario_reais": 2074.51,
+            "jornada": "40h"
+        },
+        {
+            "nome": "Motorista",
+            "vagas": 3,
+            "cadastro_reserva": true,
+            "escolaridade": "fundamental",
+            "salario_reais": 2254.9,
+            "jornada": "40h"
+        },
+        {
+            "nome": "Nutricionista",
+            "vagas": 0,
+            "cadastro_reserva": true,
+            "escolaridade": "superior",
+            "salario_reais": 4509.8,
+            "jornada": "20h"
+        },
+        {
+            "nome": "Odontólogo do PSF",
+            "vagas": 0,
+            "cadastro_reserva": true,
+            "escolaridade": "superior",
+            "salario_reais": 10823.52,
+            "jornada": "40h"
+        },
+        {
+            "nome": "Operador de Máquinas",
+            "vagas": 5,
+            "cadastro_reserva": true,
+            "escolaridade": "fundamental",
+            "salario_reais": 2254.9,
+            "jornada": "40h"
+        },
+        {
+            "nome": "Operário",
+            "vagas": 2,
+            "cadastro_reserva": true,
+            "escolaridade": "fundamental",
+            "salario_reais": 1803.92,
+            "jornada": "40h"
+        },
+        {
+            "nome": "Operário Especializado",
+            "vagas": 0,
+            "cadastro_reserva": true,
+            "escolaridade": "fundamental",
+            "salario_reais": 2074.51,
+            "jornada": "40h"
+        },
+        {
+            "nome": "Pedagogo",
+            "vagas": 1,
+            "cadastro_reserva": true,
+            "escolaridade": "superior",
+            "salario_reais": 2705.88,
+            "jornada": "20h"
+        },
+        {
+            "nome": "Pedreiro",
+            "vagas": 1,
+            "cadastro_reserva": true,
+            "escolaridade": "fundamental",
+            "salario_reais": 2254.9,
+            "jornada": "40h"
+        },
+        {
+            "nome": "Professor Ciências",
+            "vagas": 0,
+            "cadastro_reserva": true,
+            "escolaridade": "superior",
+            "salario_reais": 2705.88,
+            "jornada": "20h"
+        },
+        {
+            "nome": "Professor Educação Infantil",
+            "vagas": 0,
+            "cadastro_reserva": true,
+            "escolaridade": "superior",
+            "salario_reais": 2705.88,
+            "jornada": "20h"
+        },
+        {
+            "nome": "Professor Geografia",
+            "vagas": 1,
+            "cadastro_reserva": true,
+            "escolaridade": "superior",
+            "salario_reais": 2705.88,
+            "jornada": "20h"
+        },
+        {
+            "nome": "Professor Matemática",
+            "vagas": 1,
+            "cadastro_reserva": true,
+            "escolaridade": "superior",
+            "salario_reais": 2705.88,
+            "jornada": "20h"
+        },
+        {
+            "nome": "Psicólogo 20 horas",
+            "vagas": 0,
+            "cadastro_reserva": true,
+            "escolaridade": "superior",
+            "salario_reais": 4509.8,
+            "jornada": "20h"
+        },
+        {
+            "nome": "Recepcionista",
+            "vagas": 1,
+            "cadastro_reserva": true,
+            "escolaridade": "fundamental",
+            "salario_reais": 1623.53,
+            "jornada": "40h"
+        },
+        {
+            "nome": "Técnico em enfermagem",
+            "vagas": 0,
+            "cadastro_reserva": true,
+            "escolaridade": "tecnico",
+            "salario_reais": 4509.8,
+            "jornada": "40h"
+        },
+        {
+            "nome": "Tesoureiro",
+            "vagas": 0,
+            "cadastro_reserva": true,
+            "escolaridade": "medio",
+            "salario_reais": 4509.8,
+            "jornada": "40h"
+        },
+        {
+            "nome": "Vigilante",
+            "vagas": 1,
+            "cadastro_reserva": true,
+            "escolaridade": "fundamental",
+            "salario_reais": 1623.53,
+            "jornada": "40h"
+        },
+        {
+            "nome": "Agente Comunitário de Saúde - ESF - Centro",
+            "vagas": 0,
+            "cadastro_reserva": true,
+            "escolaridade": "medio",
+            "salario_reais": 3242,
+            "jornada": "40h"
+        },
+        {
+            "nome": "Agente Comunitário de Saúde - ESF - Interior",
+            "vagas": 0,
+            "cadastro_reserva": true,
+            "escolaridade": "medio",
+            "salario_reais": 3242,
+            "jornada": "40h"
+        },
+        {
+            "nome": "Agente Comunitário de Saúde - ESF - Porteirinha",
+            "vagas": 0,
+            "cadastro_reserva": true,
+            "escolaridade": "medio",
+            "salario_reais": 3242,
+            "jornada": "40h"
+        }
+    ]
+}

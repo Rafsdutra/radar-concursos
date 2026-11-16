@@ -1,0 +1,126 @@
+{
+    "conferido": "Conferido no texto do edital.",
+    "notas": [
+        "Regras e IA concordaram em todos os cargos. Conferido: número de linhas do quadro igual ao de cargos; salários, datas e taxas presentes no texto; vagas, escolaridade e jornada por amostragem."
+    ],
+    "numero_edital": "01/2026",
+    "inscricao_inicio": "2026-04-09",
+    "inscricao_fim": "2026-05-04",
+    "data_prova": "2026-06-21",
+    "taxa_min_reais": 150,
+    "taxa_max_reais": 150,
+    "cargos": [
+        {
+            "nome": "Professor de Anos Iniciais",
+            "vagas": 0,
+            "cadastro_reserva": true,
+            "escolaridade": "superior",
+            "salario_reais": 3102.52,
+            "jornada": "24h"
+        },
+        {
+            "nome": "Professor de Artes",
+            "vagas": 0,
+            "cadastro_reserva": true,
+            "escolaridade": "superior",
+            "salario_reais": 3102.52,
+            "jornada": "24h"
+        },
+        {
+            "nome": "Professor de Ciências",
+            "vagas": 0,
+            "cadastro_reserva": true,
+            "escolaridade": "superior",
+            "salario_reais": 3102.52,
+            "jornada": "24h"
+        },
+        {
+            "nome": "Professor de Educação Física",
+            "vagas": 0,
+            "cadastro_reserva": true,
+            "escolaridade": "superior",
+            "salario_reais": 3102.52,
+            "jornada": "24h"
+        },
+        {
+            "nome": "Professor de Educação Infantil 36h",
+            "vagas": 0,
+            "cadastro_reserva": true,
+            "escolaridade": "superior",
+            "salario_reais": 4940.94,
+            "jornada": "36h"
+        },
+        {
+            "nome": "Professor de Espanhol",
+            "vagas": 0,
+            "cadastro_reserva": true,
+            "escolaridade": "superior",
+            "salario_reais": 3102.52,
+            "jornada": "24h"
+        },
+        {
+            "nome": "Professor de Filosofia",
+            "vagas": 0,
+            "cadastro_reserva": true,
+            "escolaridade": "superior",
+            "salario_reais": 3102.52,
+            "jornada": "24h"
+        },
+        {
+            "nome": "Professor de Geografia",
+            "vagas": 0,
+            "cadastro_reserva": true,
+            "escolaridade": "superior",
+            "salario_reais": 3102.52,
+            "jornada": "24h"
+        },
+        {
+            "nome": "Professor de História",
+            "vagas": 0,
+            "cadastro_reserva": true,
+            "escolaridade": "superior",
+            "salario_reais": 3102.52,
+            "jornada": "24h"
+        },
+        {
+            "nome": "Professor de Inglês",
+            "vagas": 0,
+            "cadastro_reserva": true,
+            "escolaridade": "superior",
+            "salario_reais": 3102.52,
+            "jornada": "24h"
+        },
+        {
+            "nome": "Professor de Libras",
+            "vagas": 0,
+            "cadastro_reserva": true,
+            "escolaridade": "superior",
+            "salario_reais": 3102.52,
+            "jornada": "24h"
+        },
+        {
+            "nome": "Professor de Matemática",
+            "vagas": 0,
+            "cadastro_reserva": true,
+            "escolaridade": "superior",
+            "salario_reais": 3102.52,
+            "jornada": "24h"
+        },
+        {
+            "nome": "Professor de Música",
+            "vagas": 0,
+            "cadastro_reserva": true,
+            "escolaridade": "superior",
+            "salario_reais": 3102.52,
+            "jornada": "24h"
+        },
+        {
+            "nome": "Professor de Português",
+            "vagas": 0,
+            "cadastro_reserva": true,
+            "escolaridade": "superior",
+            "salario_reais": 3102.52,
+            "jornada": "24h"
+        }
+    ]
+}

@@ -1,0 +1,151 @@
+{
+    "cargos": [
+        {
+            "nome": "Professor de Anos Iniciais",
+            "vagas": null,
+            "jornada": "24h",
+            "formacao": "especifica",
+            "escolaridade": "superior",
+            "cadastro_reserva": true,
+            "salario_base_reais": 3102.52,
+            "remuneracao_total_reais": null
+        },
+        {
+            "nome": "Professor de Artes",
+            "vagas": null,
+            "jornada": "24h",
+            "formacao": "especifica",
+            "escolaridade": "superior",
+            "cadastro_reserva": true,
+            "salario_base_reais": 3102.52,
+            "remuneracao_total_reais": null
+        },
+        {
+            "nome": "Professor de Ciências",
+            "vagas": null,
+            "jornada": "24h",
+            "formacao": "especifica",
+            "escolaridade": "superior",
+            "cadastro_reserva": true,
+            "salario_base_reais": 3102.52,
+            "remuneracao_total_reais": null
+        },
+        {
+            "nome": "Professor de Educação Física",
+            "vagas": null,
+            "jornada": "24h",
+            "formacao": "especifica",
+            "escolaridade": "superior",
+            "cadastro_reserva": true,
+            "salario_base_reais": 3102.52,
+            "remuneracao_total_reais": null
+        },
+        {
+            "nome": "Professor de Educação Infantil 36h",
+            "vagas": null,
+            "jornada": "36h",
+            "formacao": "especifica",
+            "escolaridade": "superior",
+            "cadastro_reserva": true,
+            "salario_base_reais": 4940.94,
+            "remuneracao_total_reais": null
+        },
+        {
+            "nome": "Professor de Espanhol",
+            "vagas": null,
+            "jornada": "24h",
+            "formacao": "especifica",
+            "escolaridade": "superior",
+            "cadastro_reserva": true,
+            "salario_base_reais": 3102.52,
+            "remuneracao_total_reais": null
+        },
+        {
+            "nome": "Professor de Filosofia",
+            "vagas": null,
+            "jornada": "24h",
+            "formacao": "especifica",
+            "escolaridade": "superior",
+            "cadastro_reserva": true,
+            "salario_base_reais": 3102.52,
+            "remuneracao_total_reais": null
+        },
+        {
+            "nome": "Professor de Geografia",
+            "vagas": null,
+            "jornada": "24h",
+            "formacao": "especifica",
+            "escolaridade": "superior",
+            "cadastro_reserva": true,
+            "salario_base_reais": 3102.52,
+            "remuneracao_total_reais": null
+        },
+        {
+            "nome": "Professor de História",
+            "vagas": null,
+            "jornada": "24h",
+            "formacao": "especifica",
+            "escolaridade": "superior",
+            "cadastro_reserva": true,
+            "salario_base_reais": 3102.52,
+            "remuneracao_total_reais": null
+        },
+        {
+            "nome": "Professor de Inglês",
+            "vagas": null,
+            "jornada": "24h",
+            "formacao": "especifica",
+            "escolaridade": "superior",
+            "cadastro_reserva": true,
+            "salario_base_reais": 3102.52,
+            "remuneracao_total_reais": null
+        },
+        {
+            "nome": "Professor de Libras",
+            "vagas": null,
+            "jornada": "24h",
+            "formacao": "especifica",
+            "escolaridade": "superior",
+            "cadastro_reserva": true,
+            "salario_base_reais": 3102.52,
+            "remuneracao_total_reais": null
+        },
+        {
+            "nome": "Professor de Matemática",
+            "vagas": null,
+            "jornada": "24h",
+            "formacao": "especifica",
+            "escolaridade": "superior",
+            "cadastro_reserva": true,
+            "salario_base_reais": 3102.52,
+            "remuneracao_total_reais": null
+        },
+        {
+            "nome": "Professor de Música",
+            "vagas": null,
+            "jornada": "24h",
+            "formacao": "especifica",
+            "escolaridade": "superior",
+            "cadastro_reserva": true,
+            "salario_base_reais": 3102.52,
+            "remuneracao_total_reais": null
+        },
+        {
+            "nome": "Professor de Português",
+            "vagas": null,
+            "jornada": "24h",
+            "formacao": "especifica",
+            "escolaridade": "superior",
+            "cadastro_reserva": true,
+            "salario_base_reais": 3102.52,
+            "remuneracao_total_reais": null
+        }
+    ],
+    "data_prova": "2026-06-21",
+    "observacoes": "Todos os cargos são apenas cadastro de reserva (sem vagas imediatas). O texto extraído foi truncado no Anexo I (requisitos de Professor de Música e Português não aparecem). Auxílios alimentação e cesta básica são citados sem valores.",
+    "inscricao_fim": "2026-05-04",
+    "numero_edital": "01/2026",
+    "taxa_max_reais": 150,
+    "taxa_min_reais": 150,
+    "inscricao_inicio": "2026-04-09"
+}

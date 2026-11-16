@@ -1,0 +1,22 @@
+{
+    "sugestao": 10,
+    "documento": 135,
+    "url": "https://fundacaolasalle.org.br/wp-content/uploads/2026/09/ed_abert_nbv8826.pdf",
+    "titulo": "Edital de Abertura",
+    "orgao": "Prefeitura Municipal de Nova Boa Vista",
+    "uf": "RS",
+    "banca": "Fundação La Salle",
+    "ia_meta": {
+        "batch": "msgbatch_01CAD4ZfRhpCzsssp6W5M3Dn",
+        "input": "text",
+        "truncated": true,
+        "sent_chars": 200000,
+        "text_chars": 289744
+    },
+    "ia_uso": {
+        "modelo": "claude-opus-5-5",
+        "api": "Message Batches",
+        "tokens_entrada": 78374,
+        "tokens_saida": 3217
+    }
+}

@@ -1,0 +1,256 @@
+{
+    "conferido": "Conferido no texto do edital.",
+    "notas": [
+        "Assistente de Plenário: valor inicial corrigido pelo Edital 003/2026 (nota 9) = R$ 5.639,49; a leitura por regras pegou a taxa (R$ 160).",
+        "Tesoureiro: 'Técnico em Contabilidade ou Superior em Ciências Contábeis' → mínimo técnico.",
+        "Operário: 'Ser alfabetizado' → fundamental (nível mais baixo do sistema)."
+    ],
+    "numero_edital": "01/2026",
+    "inscricao_inicio": "2026-10-30",
+    "inscricao_fim": "2026-11-18",
+    "data_prova": "2026-12-13",
+    "taxa_min_reais": 120,
+    "taxa_max_reais": 190,
+    "cargos": [
+        {
+            "nome": "Assistente de Plenário",
+            "vagas": 1,
+            "cadastro_reserva": true,
+            "escolaridade": "medio",
+            "salario_reais": 5639.49,
+            "jornada": "40h"
+        },
+        {
+            "nome": "Assistente Social",
+            "vagas": 1,
+            "cadastro_reserva": true,
+            "escolaridade": "superior",
+            "salario_reais": 6464.57,
+            "jornada": "40h"
+        },
+        {
+            "nome": "Auxiliar de Biblioteca",
+            "vagas": 1,
+            "cadastro_reserva": true,
+            "escolaridade": "medio",
+            "salario_reais": 2424.17,
+            "jornada": "40h"
+        },
+        {
+            "nome": "Auxiliar de Consultório Dentário - ACD",
+            "vagas": 0,
+            "cadastro_reserva": true,
+            "escolaridade": "tecnico",
+            "salario_reais": 2424.17,
+            "jornada": "40h"
+        },
+        {
+            "nome": "Bibliotecário",
+            "vagas": 0,
+            "cadastro_reserva": true,
+            "escolaridade": "superior",
+            "salario_reais": 5126.81,
+            "jornada": "40h"
+        },
+        {
+            "nome": "Biólogo",
+            "vagas": 0,
+            "cadastro_reserva": true,
+            "escolaridade": "superior",
+            "salario_reais": 4579.11,
+            "jornada": "40h"
+        },
+        {
+            "nome": "Fonoaudiólogo",
+            "vagas": 0,
+            "cadastro_reserva": true,
+            "escolaridade": "superior",
+            "salario_reais": 5126.81,
+            "jornada": "20h"
+        },
+        {
+            "nome": "Intérprete de Libras",
+            "vagas": 0,
+            "cadastro_reserva": true,
+            "escolaridade": "medio",
+            "salario_reais": 1885.46,
+            "jornada": "20h"
+        },
+        {
+            "nome": "Médico Gineco-Obstetra",
+            "vagas": 1,
+            "cadastro_reserva": true,
+            "escolaridade": "superior",
+            "salario_reais": 13844.56,
+            "jornada": "20h"
+        },
+        {
+            "nome": "Médico Pediatra",
+            "vagas": 1,
+            "cadastro_reserva": true,
+            "escolaridade": "superior",
+            "salario_reais": 13844.56,
+            "jornada": "20h"
+        },
+        {
+            "nome": "Médico Psiquiatra",
+            "vagas": 1,
+            "cadastro_reserva": true,
+            "escolaridade": "superior",
+            "salario_reais": 13844.56,
+            "jornada": "20h"
+        },
+        {
+            "nome": "Médico Veterinário",
+            "vagas": 0,
+            "cadastro_reserva": true,
+            "escolaridade": "superior",
+            "salario_reais": 10770.95,
+            "jornada": "40h"
+        },
+        {
+            "nome": "Merendeira Escolar",
+            "vagas": 1,
+            "cadastro_reserva": true,
+            "escolaridade": "fundamental",
+            "salario_reais": 2424.17,
+            "jornada": "40h"
+        },
+        {
+            "nome": "Monitor Escolar 31h",
+            "vagas": 0,
+            "cadastro_reserva": true,
+            "escolaridade": "medio",
+            "salario_reais": 2348.41,
+            "jornada": "31h"
+        },
+        {
+            "nome": "Monitor Escolar 40h",
+            "vagas": 0,
+            "cadastro_reserva": true,
+            "escolaridade": "medio",
+            "salario_reais": 3030.21,
+            "jornada": "40h"
+        },
+        {
+            "nome": "Operador",
+            "vagas": 0,
+            "cadastro_reserva": true,
+            "escolaridade": "fundamental",
+            "salario_reais": 5639.49,
+            "jornada": "40h"
+        },
+        {
+            "nome": "Operário",
+            "vagas": 1,
+            "cadastro_reserva": true,
+            "escolaridade": "fundamental",
+            "salario_reais": 2424.17,
+            "jornada": "40h"
+        },
+        {
+            "nome": "Operário Especializado - Instalador Hidráulico",
+            "vagas": 1,
+            "cadastro_reserva": true,
+            "escolaridade": "fundamental",
+            "salario_reais": 2962.9,
+            "jornada": "40h"
+        },
+        {
+            "nome": "Operário Especializado - Pedreiro",
+            "vagas": 1,
+            "cadastro_reserva": true,
+            "escolaridade": "fundamental",
+            "salario_reais": 2962.9,
+            "jornada": "40h"
+        },
+        {
+            "nome": "Procurador",
+            "vagas": 0,
+            "cadastro_reserva": true,
+            "escolaridade": "superior",
+            "salario_reais": 12924.77,
+            "jornada": "40h"
+        },
+        {
+            "nome": "Professor - Artes",
+            "vagas": 0,
+            "cadastro_reserva": true,
+            "escolaridade": "superior",
+            "salario_reais": 3791.91,
+            "jornada": "25h"
+        },
+        {
+            "nome": "Professor - Atendimento Educacional Especializado - AEE",
+            "vagas": 0,
+            "cadastro_reserva": true,
+            "escolaridade": "superior",
+            "salario_reais": 3791.91,
+            "jornada": "25h"
+        },
+        {
+            "nome": "Professor - Geografia",
+            "vagas": 0,
+            "cadastro_reserva": true,
+            "escolaridade": "superior",
+            "salario_reais": 3791.91,
+            "jornada": "25h"
+        },
+        {
+            "nome": "Professor - Informática",
+            "vagas": 0,
+            "cadastro_reserva": true,
+            "escolaridade": "superior",
+            "salario_reais": 3791.91,
+            "jornada": "25h"
+        },
+        {
+            "nome": "Professor - Língua Espanhola",
+            "vagas": 1,
+            "cadastro_reserva": true,
+            "escolaridade": "superior",
+            "salario_reais": 3791.91,
+            "jornada": "25h"
+        },
+        {
+            "nome": "Professor - Matemática",
+            "vagas": 0,
+            "cadastro_reserva": true,
+            "escolaridade": "superior",
+            "salario_reais": 3791.91,
+            "jornada": "25h"
+        },
+        {
+            "nome": "Professor - Música",
+            "vagas": 0,
+            "cadastro_reserva": true,
+            "escolaridade": "superior",
+            "salario_reais": 3791.91,
+            "jornada": "25h"
+        },
+        {
+            "nome": "Psicólogo",
+            "vagas": 1,
+            "cadastro_reserva": true,
+            "escolaridade": "superior",
+            "salario_reais": 10253.6,
+            "jornada": "40h"
+        },
+        {
+            "nome": "Secretário de Escola",
+            "vagas": 0,
+            "cadastro_reserva": true,
+            "escolaridade": "medio",
+            "salario_reais": 2424.17,
+            "jornada": "40h"
+        },
+        {
+            "nome": "Tesoureiro",
+            "vagas": 0,
+            "cadastro_reserva": true,
+            "escolaridade": "tecnico",
+            "salario_reais": 6464.57,
+            "jornada": "40h"
+        }
+    ]
+}

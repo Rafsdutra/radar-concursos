@@ -36,3 +36,6 @@ Thumbs.db
 
 # Credenciais do rclone (backup fora do servidor)
 /docker/rclone/rclone.conf
+
+# Rascunho do gabarito da avaliação (llm:eval --rascunho): só o esperado.json conferido entra no repositório
+tests/Fixtures/eval/*/esperado.rascunho.json

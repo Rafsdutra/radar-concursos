@@ -1,0 +1,22 @@
+{
+    "sugestao": 13,
+    "documento": 726,
+    "url": "https://fundacaolasalle.org.br/wp-content/uploads/2026/04/ed_abert_v3_esteio0226.pdf",
+    "titulo": "Edital de Abertura 02/2026",
+    "orgao": "Prefeitura Municipal de Esteio",
+    "uf": "RS",
+    "banca": "Fundação La Salle",
+    "ia_meta": {
+        "batch": "msgbatch_01CJCSthqiRpupCMT8BAswQr",
+        "input": "text",
+        "truncated": true,
+        "sent_chars": 200000,
+        "text_chars": 508183
+    },
+    "ia_uso": {
+        "modelo": "claude-opus-5-5",
+        "api": "Message Batches",
+        "tokens_entrada": 73544,
+        "tokens_saida": 6799
+    }
+}

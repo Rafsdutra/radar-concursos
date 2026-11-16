@@ -1,0 +1,214 @@
+{
+    "conferido": "Conferido no texto do edital.",
+    "notas": [
+        "Nutricionista: C.R., superior, 20h, R$ 2.878,92 (as regras não leram a linha)."
+    ],
+    "numero_edital": "01/2026",
+    "inscricao_inicio": "2026-10-14",
+    "inscricao_fim": "2026-11-10",
+    "data_prova": "2026-12-06",
+    "taxa_min_reais": 250,
+    "taxa_max_reais": 320,
+    "cargos": [
+        {
+            "nome": "Agente Administrativo Auxiliar",
+            "vagas": 0,
+            "cadastro_reserva": true,
+            "escolaridade": "medio",
+            "salario_reais": 2486.34,
+            "jornada": "40h"
+        },
+        {
+            "nome": "Atendente de Farmácia",
+            "vagas": 1,
+            "cadastro_reserva": true,
+            "escolaridade": "medio",
+            "salario_reais": 2878.92,
+            "jornada": "40h"
+        },
+        {
+            "nome": "Motorista",
+            "vagas": 0,
+            "cadastro_reserva": true,
+            "escolaridade": "medio",
+            "salario_reais": 2748.06,
+            "jornada": "40h"
+        },
+        {
+            "nome": "Operador de Máquinas",
+            "vagas": 1,
+            "cadastro_reserva": true,
+            "escolaridade": "medio",
+            "salario_reais": 3598.65,
+            "jornada": "40h"
+        },
+        {
+            "nome": "Técnico de Contabilidade",
+            "vagas": 0,
+            "cadastro_reserva": true,
+            "escolaridade": "tecnico",
+            "salario_reais": 4580.1,
+            "jornada": "40h"
+        },
+        {
+            "nome": "Técnico de Enfermagem",
+            "vagas": 0,
+            "cadastro_reserva": true,
+            "escolaridade": "tecnico",
+            "salario_reais": 2878.92,
+            "jornada": "40h"
+        },
+        {
+            "nome": "Agente Administrativo I",
+            "vagas": 0,
+            "cadastro_reserva": true,
+            "escolaridade": "superior",
+            "salario_reais": 3402.36,
+            "jornada": "40h"
+        },
+        {
+            "nome": "Contador",
+            "vagas": 0,
+            "cadastro_reserva": true,
+            "escolaridade": "superior",
+            "salario_reais": 8375.04,
+            "jornada": "40h"
+        },
+        {
+            "nome": "Educador Físico",
+            "vagas": 1,
+            "cadastro_reserva": true,
+            "escolaridade": "superior",
+            "salario_reais": 3140.64,
+            "jornada": "20h"
+        },
+        {
+            "nome": "Enfermeiro",
+            "vagas": 1,
+            "cadastro_reserva": true,
+            "escolaridade": "superior",
+            "salario_reais": 7197.3,
+            "jornada": "40h"
+        },
+        {
+            "nome": "Farmacêutico",
+            "vagas": 0,
+            "cadastro_reserva": true,
+            "escolaridade": "superior",
+            "salario_reais": 4580.1,
+            "jornada": "40h"
+        },
+        {
+            "nome": "Fisioterapeuta",
+            "vagas": 1,
+            "cadastro_reserva": true,
+            "escolaridade": "superior",
+            "salario_reais": 2878.92,
+            "jornada": "20h"
+        },
+        {
+            "nome": "Médico Clínico Geral",
+            "vagas": 1,
+            "cadastro_reserva": true,
+            "escolaridade": "superior",
+            "salario_reais": 12039.12,
+            "jornada": "40h"
+        },
+        {
+            "nome": "Odontólogo",
+            "vagas": 1,
+            "cadastro_reserva": true,
+            "escolaridade": "superior",
+            "salario_reais": 6543,
+            "jornada": "40h"
+        },
+        {
+            "nome": "Professor de Educação Especial",
+            "vagas": 1,
+            "cadastro_reserva": true,
+            "escolaridade": "superior",
+            "salario_reais": 2762.46,
+            "jornada": "20h"
+        },
+        {
+            "nome": "Professor de Educação Infantil",
+            "vagas": 4,
+            "cadastro_reserva": true,
+            "escolaridade": "superior",
+            "salario_reais": 2762.46,
+            "jornada": "20h"
+        },
+        {
+            "nome": "Professor de Ensino Fundamental",
+            "vagas": 1,
+            "cadastro_reserva": true,
+            "escolaridade": "superior",
+            "salario_reais": 2762.46,
+            "jornada": "20h"
+        },
+        {
+            "nome": "Professor de Educação Física",
+            "vagas": 1,
+            "cadastro_reserva": true,
+            "escolaridade": "superior",
+            "salario_reais": 2762.46,
+            "jornada": "20h"
+        },
+        {
+            "nome": "Professor de Geografia",
+            "vagas": 1,
+            "cadastro_reserva": true,
+            "escolaridade": "superior",
+            "salario_reais": 2762.46,
+            "jornada": "20h"
+        },
+        {
+            "nome": "Professor de Informática",
+            "vagas": 1,
+            "cadastro_reserva": true,
+            "escolaridade": "superior",
+            "salario_reais": 2762.46,
+            "jornada": "20h"
+        },
+        {
+            "nome": "Professor de Matemática",
+            "vagas": 1,
+            "cadastro_reserva": true,
+            "escolaridade": "superior",
+            "salario_reais": 2762.46,
+            "jornada": "20h"
+        },
+        {
+            "nome": "Professor de Música",
+            "vagas": 1,
+            "cadastro_reserva": true,
+            "escolaridade": "superior",
+            "salario_reais": 2762.46,
+            "jornada": "20h"
+        },
+        {
+            "nome": "Professor de Português",
+            "vagas": 1,
+            "cadastro_reserva": true,
+            "escolaridade": "superior",
+            "salario_reais": 2762.46,
+            "jornada": "20h"
+        },
+        {
+            "nome": "Tesoureiro",
+            "vagas": 1,
+            "cadastro_reserva": true,
+            "escolaridade": "superior",
+            "salario_reais": 5234.4,
+            "jornada": "40h"
+        },
+        {
+            "nome": "Nutricionista",
+            "vagas": 0,
+            "cadastro_reserva": true,
+            "escolaridade": "superior",
+            "salario_reais": 2878.92,
+            "jornada": "20h"
+        }
+    ]
+}

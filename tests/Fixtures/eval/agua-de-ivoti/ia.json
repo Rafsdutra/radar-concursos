@@ -1,0 +1,111 @@
+{
+    "cargos": [
+        {
+            "nome": "Agente Operacional",
+            "vagas": 1,
+            "jornada": "44h",
+            "formacao": "qualquer_area",
+            "escolaridade": "fundamental",
+            "cadastro_reserva": true,
+            "salario_base_reais": 3431.51,
+            "remuneracao_total_reais": null
+        },
+        {
+            "nome": "Agente Administrativo",
+            "vagas": 0,
+            "jornada": "40h",
+            "formacao": "qualquer_area",
+            "escolaridade": "medio",
+            "cadastro_reserva": true,
+            "salario_base_reais": 4650.29,
+            "remuneracao_total_reais": null
+        },
+        {
+            "nome": "Fiscal de Saneamento",
+            "vagas": 1,
+            "jornada": "40h",
+            "formacao": "especifica",
+            "escolaridade": "tecnico",
+            "cadastro_reserva": true,
+            "salario_base_reais": 4886.95,
+            "remuneracao_total_reais": null
+        },
+        {
+            "nome": "Técnico Contábil",
+            "vagas": 0,
+            "jornada": "40h",
+            "formacao": "especifica",
+            "escolaridade": "tecnico",
+            "cadastro_reserva": true,
+            "salario_base_reais": 4886.95,
+            "remuneracao_total_reais": null
+        },
+        {
+            "nome": "Técnico em Tratamento e Qualidade de Água e Esgoto",
+            "vagas": 0,
+            "jornada": "40h",
+            "formacao": "especifica",
+            "escolaridade": "tecnico",
+            "cadastro_reserva": true,
+            "salario_base_reais": 4886.95,
+            "remuneracao_total_reais": null
+        },
+        {
+            "nome": "Advogado",
+            "vagas": 0,
+            "jornada": "20h",
+            "formacao": "especifica",
+            "escolaridade": "superior",
+            "cadastro_reserva": true,
+            "salario_base_reais": 4650.29,
+            "remuneracao_total_reais": null
+        },
+        {
+            "nome": "Analista de Tratamento e Qualidade de Água e Esgoto",
+            "vagas": 1,
+            "jornada": "40h",
+            "formacao": "especifica",
+            "escolaridade": "superior",
+            "cadastro_reserva": true,
+            "salario_base_reais": 9111.26,
+            "remuneracao_total_reais": null
+        },
+        {
+            "nome": "Contador",
+            "vagas": 0,
+            "jornada": "20h",
+            "formacao": "especifica",
+            "escolaridade": "superior",
+            "cadastro_reserva": true,
+            "salario_base_reais": 4650.29,
+            "remuneracao_total_reais": null
+        },
+        {
+            "nome": "Engenheiro Civil",
+            "vagas": 0,
+            "jornada": "40h",
+            "formacao": "especifica",
+            "escolaridade": "superior",
+            "cadastro_reserva": true,
+            "salario_base_reais": 9111.26,
+            "remuneracao_total_reais": null
+        },
+        {
+            "nome": "Engenheiro Sanitarista",
+            "vagas": 0,
+            "jornada": "40h",
+            "formacao": "especifica",
+            "escolaridade": "superior",
+            "cadastro_reserva": true,
+            "salario_base_reais": 9111.26,
+            "remuneracao_total_reais": null
+        }
+    ],
+    "data_prova": "2026-10-18",
+    "observacoes": "Concurso Público nº 01/2026 aberto pelo Edital nº 10/2026; cargos só com C.R. registrados com 0 vagas imediatas. Auxílio alimentação de R$ 54,00 por dia útil não somado à remuneração (não é gratificação fixa mensal).",
+    "inscricao_fim": "2026-09-02",
+    "numero_edital": "01/2026",
+    "taxa_max_reais": 211.5,
+    "taxa_min_reais": 105.75,
+    "inscricao_inicio": "2026-08-03"
+}

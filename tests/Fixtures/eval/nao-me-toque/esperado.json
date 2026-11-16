@@ -1,0 +1,198 @@
+{
+    "conferido": "Conferido no texto do edital.",
+    "notas": [
+        "Quadro conferido linha a linha (23 cargos). A leitura por regras não reconheceu o modelo do quadro (colunas Nº, cargo, vagas, turno, nível, tipo de prova); a IA leu o PDF."
+    ],
+    "numero_edital": "01/2026",
+    "inscricao_inicio": "2026-03-13",
+    "inscricao_fim": "2026-04-13",
+    "data_prova": "2026-05-31",
+    "taxa_min_reais": 50,
+    "taxa_max_reais": 140,
+    "cargos": [
+        {
+            "nome": "Auxiliar de Operações",
+            "vagas": 0,
+            "cadastro_reserva": true,
+            "escolaridade": "fundamental",
+            "salario_reais": 1871.78,
+            "jornada": "44h"
+        },
+        {
+            "nome": "Auxiliar de Serviços Gerais",
+            "vagas": 0,
+            "cadastro_reserva": true,
+            "escolaridade": "fundamental",
+            "salario_reais": 1871.78,
+            "jornada": "44h"
+        },
+        {
+            "nome": "Auxiliar de Educador / Cuidador",
+            "vagas": 0,
+            "cadastro_reserva": true,
+            "escolaridade": "fundamental",
+            "salario_reais": 2310.04,
+            "jornada": "44h"
+        },
+        {
+            "nome": "Cozinheiro",
+            "vagas": 0,
+            "cadastro_reserva": true,
+            "escolaridade": "fundamental",
+            "salario_reais": 1947.91,
+            "jornada": "44h"
+        },
+        {
+            "nome": "Eletricista",
+            "vagas": 0,
+            "cadastro_reserva": true,
+            "escolaridade": "fundamental",
+            "salario_reais": 2616.63,
+            "jornada": "44h"
+        },
+        {
+            "nome": "Motorista",
+            "vagas": 2,
+            "cadastro_reserva": true,
+            "escolaridade": "fundamental",
+            "salario_reais": 2499.23,
+            "jornada": "44h"
+        },
+        {
+            "nome": "Operador de Máquinas",
+            "vagas": 0,
+            "cadastro_reserva": true,
+            "escolaridade": "fundamental",
+            "salario_reais": 2766.6,
+            "jornada": "44h"
+        },
+        {
+            "nome": "Educador / Cuidador",
+            "vagas": 0,
+            "cadastro_reserva": true,
+            "escolaridade": "medio",
+            "salario_reais": 3117.18,
+            "jornada": "44h"
+        },
+        {
+            "nome": "Oficial Administrativo",
+            "vagas": 3,
+            "cadastro_reserva": true,
+            "escolaridade": "medio",
+            "salario_reais": 3117.18,
+            "jornada": "34h"
+        },
+        {
+            "nome": "Orientador / Educador Social",
+            "vagas": 0,
+            "cadastro_reserva": true,
+            "escolaridade": "medio",
+            "salario_reais": 2616.63,
+            "jornada": "40h"
+        },
+        {
+            "nome": "Técnico em Contabilidade",
+            "vagas": 0,
+            "cadastro_reserva": true,
+            "escolaridade": "tecnico",
+            "salario_reais": 4140.06,
+            "jornada": "34h"
+        },
+        {
+            "nome": "Técnico em Informática",
+            "vagas": 1,
+            "cadastro_reserva": true,
+            "escolaridade": "tecnico",
+            "salario_reais": 4140.06,
+            "jornada": "34h"
+        },
+        {
+            "nome": "Agente de Controle Interno",
+            "vagas": 1,
+            "cadastro_reserva": true,
+            "escolaridade": "superior",
+            "salario_reais": 6364.81,
+            "jornada": "34h"
+        },
+        {
+            "nome": "Arquiteto",
+            "vagas": 0,
+            "cadastro_reserva": true,
+            "escolaridade": "superior",
+            "salario_reais": 6364.81,
+            "jornada": "34h"
+        },
+        {
+            "nome": "Assistente Social",
+            "vagas": 0,
+            "cadastro_reserva": true,
+            "escolaridade": "superior",
+            "salario_reais": 6364.81,
+            "jornada": "40h"
+        },
+        {
+            "nome": "Contador",
+            "vagas": 0,
+            "cadastro_reserva": true,
+            "escolaridade": "superior",
+            "salario_reais": 6364.81,
+            "jornada": "34h"
+        },
+        {
+            "nome": "Engenheiro Civil",
+            "vagas": 0,
+            "cadastro_reserva": true,
+            "escolaridade": "superior",
+            "salario_reais": 6364.81,
+            "jornada": "34h"
+        },
+        {
+            "nome": "Engenheiro Eletricista",
+            "vagas": 1,
+            "cadastro_reserva": true,
+            "escolaridade": "superior",
+            "salario_reais": 6364.81,
+            "jornada": "34h"
+        },
+        {
+            "nome": "Fonoaudiólogo",
+            "vagas": 0,
+            "cadastro_reserva": true,
+            "escolaridade": "superior",
+            "salario_reais": 6364.81,
+            "jornada": "40h"
+        },
+        {
+            "nome": "Médico",
+            "vagas": 0,
+            "cadastro_reserva": true,
+            "escolaridade": "superior",
+            "salario_reais": 8251.66,
+            "jornada": "10h"
+        },
+        {
+            "nome": "Médico Pediatra",
+            "vagas": 0,
+            "cadastro_reserva": true,
+            "escolaridade": "superior",
+            "salario_reais": 9065.25,
+            "jornada": "10h"
+        },
+        {
+            "nome": "Médico Psiquiatra",
+            "vagas": 1,
+            "cadastro_reserva": true,
+            "escolaridade": "superior",
+            "salario_reais": 9065.25,
+            "jornada": "10h"
+        },
+        {
+            "nome": "Psicólogo",
+            "vagas": 0,
+            "cadastro_reserva": true,
+            "escolaridade": "superior",
+            "salario_reais": 6364.81,
+            "jornada": "40h"
+        }
+    ]
+}
