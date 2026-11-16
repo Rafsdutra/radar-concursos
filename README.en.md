@@ -98,11 +98,15 @@ flowchart LR
 
 ## Quality
 
-- **388 tests** (Pest, 1,449 assertions), including architecture tests and parsers tested against real saved
-  notices and pages, with no network (`Http::preventStrayRequests()`).
+- **438 tests** (Pest, 1,543 assertions, **86.7% coverage**, 85% minimum enforced in CI), including
+  architecture tests and parsers tested against real saved notices and pages, with no network
+  (`Http::preventStrayRequests()`).
+- **Pure business rules** (data authority, position merging, deduplication) tested with case tables and
+  mutation testing (`composer mutation`).
 - **E2E** with Playwright (desktop and mobile).
-- **Static analysis:** Larastan level 6, PER-CS style (Pint) with mandatory `strict_types`, ESLint, Prettier and
-  `vue-tsc`.
+- **Static analysis per layer:** Larastan level 6 for the app, 8 for `Application` and 10 (the maximum) for
+  `Domain`; PER-CS style (Pint) with mandatory `strict_types`, ESLint, Prettier and `vue-tsc`.
+- **Dependency security:** `composer audit` and `npm audit` in CI, updates via Dependabot.
 - **CI** on GitHub Actions runs everything on every push.
 
 ## Running locally
@@ -126,8 +130,8 @@ App at http://localhost:8000 · e-mails in Mailpit (http://localhost:8025). More
 
 | | |
 |---|---|
-| [Architecture](docs/arquitetura.md) | layers, ports, test-enforced rules, PSRs |
-| [ADR 0001](docs/adr/0001-arquitetura-em-camadas-pragmatica.md#english) | why a pragmatic layered architecture (PT/EN) |
+| [Architecture](docs/arquitetura.md) | C4 diagrams, layers, ports, test-enforced rules, PSRs |
+| [ADRs](docs/adr/) (PT/EN) | [0001](docs/adr/0001-arquitetura-em-camadas-pragmatica.md#english) pragmatic layers · [0002](docs/adr/0002-autoridade-dos-dados.md#english) data authority · [0003](docs/adr/0003-eventos-como-outbox.md#english) events as an outbox · [0004](docs/adr/0004-deduplicacao-entre-fontes.md#english) deduplication · [0005](docs/adr/0005-leitura-de-editais-regras-e-ia.md#english) notices: rules + AI |
 | [Scraping, notices and AI](docs/coleta.md) | sources, pipeline, PDF reading, AI and how to write an adapter |
 | [Features](docs/funcionalidades.md) | dashboard, filters, calendar, review and alerts |
 | [Development](docs/desenvolvimento.md) | environment, tests, E2E, performance |

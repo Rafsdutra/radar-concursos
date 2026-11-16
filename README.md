@@ -94,11 +94,14 @@ flowchart LR
 
 ## Qualidade
 
-- **388 testes** (Pest, 1.449 asserções), incluindo testes de arquitetura e parsers testados com editais e
-  páginas reais salvas, sem rede (`Http::preventStrayRequests()`).
+- **438 testes** (Pest, 1.543 asserções, **86,7% de cobertura**, mínimo de 85% no CI), incluindo testes de
+  arquitetura e parsers testados com editais e páginas reais salvas, sem rede (`Http::preventStrayRequests()`).
+- **Regras de negócio puras** (autoridade dos dados, fusão de cargos, deduplicação) testadas com tabelas de
+  casos e teste de mutação (`composer mutation`).
 - **E2E** com Playwright (computador e celular).
-- **Análise estática:** Larastan nível 6, estilo PER-CS (Pint) com `strict_types` obrigatório, ESLint, Prettier
-  e `vue-tsc`.
+- **Análise estática por camada:** Larastan nível 6 no app, 8 na `Application` e 10 (o máximo) no `Domain`;
+  estilo PER-CS (Pint) com `strict_types` obrigatório, ESLint, Prettier e `vue-tsc`.
+- **Segurança das dependências:** `composer audit` e `npm audit` no CI, atualizações pelo Dependabot.
 - **CI** no GitHub Actions roda tudo a cada push.
 
 ## Rodando localmente
@@ -122,8 +125,8 @@ App em http://localhost:8000 · e-mails no Mailpit (http://localhost:8025). Deta
 
 | | |
 |---|---|
-| [Arquitetura](docs/arquitetura.md) | camadas, portas, regras verificadas por teste, PSRs |
-| [ADR 0001](docs/adr/0001-arquitetura-em-camadas-pragmatica.md) | por que uma arquitetura em camadas pragmática (PT/EN) |
+| [Arquitetura](docs/arquitetura.md) | diagramas C4, camadas, portas, regras verificadas por teste, PSRs |
+| [ADRs](docs/adr/) (PT/EN) | [0001](docs/adr/0001-arquitetura-em-camadas-pragmatica.md) camadas pragmáticas · [0002](docs/adr/0002-autoridade-dos-dados.md) autoridade dos dados · [0003](docs/adr/0003-eventos-como-outbox.md) eventos como outbox · [0004](docs/adr/0004-deduplicacao-entre-fontes.md) deduplicação · [0005](docs/adr/0005-leitura-de-editais-regras-e-ia.md) editais: regras + IA |
 | [Coleta, editais e IA](docs/coleta.md) | fontes, pipeline, leitura de PDF, IA e como criar um adapter |
 | [Funcionalidades](docs/funcionalidades.md) | dashboard, filtros, calendário, revisão e alertas |
 | [Desenvolvimento](docs/desenvolvimento.md) | ambiente, testes, E2E, performance |

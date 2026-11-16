@@ -41,7 +41,7 @@ jobs:
         with:
           php-version: '8.4'
           extensions: pdo_pgsql, pgsql, redis, intl, gd, zip, pcntl, bcmath
-          coverage: none
+          coverage: pcov
           tools: composer:v2
 
       # pdftotext (leitura de editais em PDF), como na imagem Docker do app.
@@ -56,6 +56,9 @@ jobs:
 
       - run: composer install --no-interaction --no-progress --prefer-dist
 
+      - name: Auditoria de segurança (Composer)
+        run: composer audit --no-dev --abandoned=report
+
       - name: Preparar .env
         run: |
           cp .env.example .env
@@ -67,8 +70,8 @@ jobs:
       - name: Larastan (app nível 6, Application 8, Domain 10)
         run: composer analyse
 
-      - name: Pest
-        run: vendor/bin/pest --parallel
+      - name: Pest (cobertura mínima de 85%)
+        run: vendor/bin/pest --parallel --coverage --min=85 --compact
 
   frontend:
     name: Frontend (ESLint, Prettier, vue-tsc, build)
@@ -82,6 +85,11 @@ jobs:
           cache: npm
 
       - run: npm ci
+
+      # Bloqueia por vulnerabilidade alta no que vai para o navegador; as de desenvolvimento
+      # chegam como PR do Dependabot.
+      - name: Auditoria de segurança (npm)
+        run: npm audit --omit=dev --audit-level=high
 
       # O build importa o Ziggy via diretiva @routes no Blade; não precisa do vendor aqui.
       - run: npm run lint
