@@ -1,6 +1,6 @@
 # Radar de Concursos
 
-Especificação completa: `prompt-radar-concursos.md` (entrega em fases; Fases 1 a 6 concluídas).
+Especificação completa: `docs/especificacao.md` (entrega em fases; Fases 1 a 6 concluídas).
 
 ## Coleta (regras não negociáveis)
 - Nunca contornar captcha/desafio anti-bot nem robots.txt: a fonte é desativada com o motivo.
