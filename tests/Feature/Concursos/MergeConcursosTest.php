@@ -71,6 +71,15 @@ it('troca o cargo genérico pelos cargos de verdade do duplicado', function () {
     expect($merged->cargos()->pluck('nome')->all())->toBe(['Enfermeiro']);
 });
 
+it('com cargo genérico dos dois lados, fica um cargo genérico', function () {
+    Cargo::factory()->create(['concurso_id' => $this->keep->id, 'nome' => 'Vários cargos']);
+    Cargo::factory()->create(['concurso_id' => $this->absorb->id, 'nome' => 'Vários cargos']);
+
+    $merged = app(MergeConcursos::class)($this->keep->id, $this->absorb->id);
+
+    expect($merged->cargos()->pluck('nome')->all())->toBe(['Vários cargos']);
+});
+
 it('a lista de cargos lida do edital prevalece sobre a do agregador', function () {
     $edital = ['vagas' => DataAuthority::Edital->value, 'salario' => DataAuthority::Edital->value];
     // Agregador: mesmo cargo escrito de outro jeito, e um cargo com o mesmo nome mas sem dados.

@@ -35,8 +35,10 @@ final class CargoMerger
         $ours = $this->byName($ours);
         $theirs = $this->byName($theirs);
 
-        // Cargo genérico só sobrevive se for o único cargo dos dois lados.
-        if ($ours->count() + $theirs->count() > 1) {
+        // Cargo genérico sai quando algum dos lados traz cargos de verdade; senão, fica um só
+        // (os dois genéricos têm o mesmo nome e caem na regra de "mesmo nome" abaixo).
+        $hasReal = $ours->keys()->merge($theirs->keys())->contains(fn(string $k) => $k !== $placeholder);
+        if ($hasReal) {
             foreach ([$ours, $theirs] as $side) {
                 $generic = $side->pull($placeholder);
                 if ($generic?->exists) {
