@@ -19,6 +19,8 @@ it('gera chave canônica de órgão para deduplicação', function (string $nome
     ['Prefeitura do Rio Grande', 'prefeitura de rio grande'],
     ['Município de Novo Xingu', 'prefeitura de novo xingu'],
     ['Município do Rio Grande/RS', 'prefeitura de rio grande'],
+    ['Prefeitura do Município de Curitibanos - SC', 'prefeitura de curitibanos'],
+    ['Prefeitura Municipal do Município de Curitibanos', 'prefeitura de curitibanos'],
 ]);
 
 it('classifica esfera e poder', function (string $nome, ?Esfera $esfera, Poder $poder) {

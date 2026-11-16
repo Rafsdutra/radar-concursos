@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use App\Application\Collection\CheckSourceHealth;
+use App\Application\Concursos\MergeConcursos;
 use App\Application\Concursos\ReclassifyConcursos;
 use App\Application\Concursos\StatusRefresher;
 use App\Application\Documents\CollectLlmBatches;
@@ -105,6 +106,34 @@ Artisan::command('concursos:refresh-status', function (StatusRefresher $refreshe
 Artisan::command('concursos:reclassify', function (ReclassifyConcursos $reclassify) {
     $this->info($reclassify() . ' concurso(s) reclassificado(s).');
 })->purpose('Reaplica os critérios de interesse a todos os cargos (após mudar os critérios)');
+
+Artisan::command('concursos:merge {keep : id do concurso que fica} {absorb : id do duplicado, que é apagado} {--force : não pede confirmação}', function (MergeConcursos $merge) {
+    $show = function (string $label, int $id): void {
+        $c = Concurso::query()->with('orgao')->withCount(['cargos', 'sources', 'documents'])->findOrFail($id);
+        $this->line(sprintf(
+            '%s #%d %s | %s | edital %s | fim %s | %d cargo(s), %d fonte(s), %d documento(s)',
+            $label,
+            $c->id,
+            $c->orgao?->nome,
+            $c->tipo,
+            $c->numero_edital ?? '-',
+            $c->inscricao_fim?->toDateString() ?? '-',
+            $c->cargos_count,
+            $c->sources_count,
+            $c->documents_count,
+        ));
+    };
+    $keep = (int) $this->argument('keep');
+    $absorb = (int) $this->argument('absorb');
+    $show('Fica:   ', $keep);
+    $show('Absorve:', $absorb);
+    if (! $this->option('force') && ! $this->confirm("Juntar #{$absorb} em #{$keep}? O #{$absorb} é apagado.")) {
+        return;
+    }
+    $merged = $merge($keep, $absorb);
+    $this->info("#{$absorb} juntado em #{$merged->id}.");
+    $show('Ficou:  ', $merged->id);
+})->purpose('Junta um concurso duplicado em outro (fontes, documentos, cargos, eventos e acompanhamento)');
 
 Artisan::command('concursos:prune-versions {--days=180}', function () {
     $cutoff = now()->subDays((int) $this->option('days'));

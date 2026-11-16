@@ -49,6 +49,8 @@ final class OrgaoClassifier
         $t = (string) preg_replace('/^prefeitura (do|da) /', 'prefeitura de ', $t);
         // "Município de Novo Xingu" (como as bancas chamam) é a prefeitura.
         $t = (string) preg_replace('/^municipio (de|do|da) /', 'prefeitura de ', $t);
+        // "Prefeitura do Município de Curitibanos"
+        $t = (string) preg_replace('/^prefeitura de municipio (de|do|da) /', 'prefeitura de ', $t);
         $t = (string) preg_replace('/^camara (do|da) /', 'camara de ', $t);
 
         return trim($t);
