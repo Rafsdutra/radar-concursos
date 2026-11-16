@@ -37,7 +37,7 @@ RUN install-php-extensions pcov
 USER www-data
 
 # Front-end (Vite) compilado numa etapa só com Node; as variáveis VITE_* entram no bundle.
-FROM node:22-alpine AS assets
+FROM node:26-alpine AS assets
 WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci --no-audit --no-fund
