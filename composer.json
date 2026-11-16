@@ -1,9 +1,9 @@
 {
     "$schema": "https://getcomposer.org/schema.json",
-    "name": "laravel/laravel",
+    "name": "rafsdutra/radar-concursos",
     "type": "project",
-    "description": "The skeleton application for the Laravel framework.",
-    "keywords": ["laravel", "framework"],
+    "description": "Monitora concursos públicos, lê editais em PDF (regras + IA) e alerta por cargo.",
+    "keywords": ["laravel", "vue", "inertiajs", "postgresql", "web-scraping", "pdf-parsing", "anthropic", "pwa"],
     "license": "MIT",
     "require": {
         "php": "^8.3",
