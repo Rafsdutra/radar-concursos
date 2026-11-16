@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace App\Application\Documents;
 
+use App\Application\Contracts\LlmQueue;
 use App\Application\Contracts\StructuredExtractor;
 use App\Models\Document;
-use App\Models\ExtractionSuggestion;
 use Carbon\CarbonImmutable;
 use Psr\Clock\ClockInterface;
 use Psr\Log\LoggerInterface;
@@ -21,6 +21,7 @@ final readonly class ExtractWithLlm
 {
     public function __construct(
         private StructuredExtractor $extractor,
+        private LlmQueue $queue,
         private BuildLlmRequest $build,
         private RecordLlmExtraction $record,
         private ClockInterface $clock,
@@ -35,7 +36,7 @@ final readonly class ExtractWithLlm
         if (! $this->enabled) {
             return 'disabled';
         }
-        if (ExtractionSuggestion::query()->where('document_id', $doc->id)->whereIn('status', ['pending', 'applied'])->exists()) {
+        if ($this->queue->hasActiveSuggestion($doc->id)) {
             return 'skipped';
         }
         $request = ($this->build)($doc);
@@ -43,7 +44,7 @@ final readonly class ExtractWithLlm
             return 'skipped';
         }
         $now = CarbonImmutable::instance($this->clock->now());
-        if (Document::query()->where('llm_submitted_at', '>=', $now->startOfDay())->count() >= $this->dailyLimit) {
+        if ($this->queue->submittedSince($now->startOfDay()) >= $this->dailyLimit) {
             $this->logger->warning('llm.daily_limit', ['document_id' => $doc->id, 'limit' => $this->dailyLimit]);
 
             return 'limit';

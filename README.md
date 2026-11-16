@@ -176,7 +176,11 @@ Observações:
 
 ## Arquitetura
 
-Clean Architecture com Eloquent como mecanismo de persistência:
+Arquitetura em camadas pragmática, inspirada na Clean Architecture: domínio puro, casos de uso na
+`Application` e portas para tudo que sai do processo (HTTP, PDF, IA, filas, push, relógio). O Eloquent é o
+modelo de persistência dos casos de uso; consultas complexas ou específicas do Postgres ficam em objetos de
+consulta na infraestrutura, atrás de uma porta. O porquê e o custo dessa escolha estão no
+[ADR 0001](docs/adr/0001-arquitetura-em-camadas-pragmatica.md) (PT/EN).
 
 ```
 app/
@@ -188,7 +192,9 @@ app/
 │   └── Normalization/ parsers de salário, datas, escolaridade, órgão, TI, formação
 ├── Application/       casos de uso + portas
 │   ├── Contracts/     portas: ConcursoSearch, InterestCriteriaRepository, TransactionRunner, Mutex,
-│   │                  JobScheduler, Geography, BancaCatalog, DuplicateCandidateFinder
+│   │                  JobScheduler, Geography, BancaCatalog, DuplicateCandidateFinder, DocumentFetcher,
+│   │                  StructuredExtractor/BatchStructuredExtractor (IA), LlmSwitch; leituras:
+│   │                  ReviewQueueQuery, CalendarSource, LlmQueue
 │   ├── Collection/    RunSource, ProcessCollectedConcurso (+ Pipeline/ com uma etapa por classe),
 │   │                  ManageSources, SourceQueries, SourceHealthEvaluator; Contracts/ (SourceAdapter, AdapterResolver) e DTO/
 │   ├── Concursos/     ConcursoClassifier, ChangeRecorder, StatusRefresher, ReclassifyConcursos;
@@ -200,7 +206,9 @@ app/
 │   ├── Tracking/      UpdateTracking, TrackingLookup
 │   └── Users/         ProvisionUserDefaults
 ├── Infrastructure/    implementações das portas
-│   ├── Persistence/   ConcursoListingQuery (SQL), repositórios Eloquent, transações (advisory lock)
+│   ├── Persistence/   objetos de consulta (ConcursoListingQuery, EloquentReviewQueueQuery,
+│   │                  EloquentCalendarSource, EloquentLlmQueue), repositórios, transações (advisory lock)
+│   ├── Documents/     leitura de PDF, parsers de edital, Anthropic (prompt, chamada e lote)
 │   ├── Sources/       adapters (PCI, Concursos no Brasil, Querido Diário), PoliteHttpClient, extração
 │   ├── Queue/         QueueJobScheduler
 │   └── Support/       SystemClock (PSR-20), CacheMutex

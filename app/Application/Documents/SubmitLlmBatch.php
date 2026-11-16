@@ -5,8 +5,7 @@ declare(strict_types=1);
 namespace App\Application\Documents;
 
 use App\Application\Contracts\BatchStructuredExtractor;
-use App\Models\Document;
-use App\Models\ExtractionSuggestion;
+use App\Application\Contracts\LlmQueue;
 use Carbon\CarbonImmutable;
 use Psr\Clock\ClockInterface;
 use Psr\Log\LoggerInterface;
@@ -24,6 +23,7 @@ final readonly class SubmitLlmBatch
 
     public function __construct(
         private BatchStructuredExtractor $batches,
+        private LlmQueue $queue,
         private BuildLlmRequest $build,
         private ClockInterface $clock,
         private LoggerInterface $logger,
@@ -39,7 +39,7 @@ final readonly class SubmitLlmBatch
             return ['status' => 'disabled', 'submitted' => 0, 'batch' => null];
         }
         $now = CarbonImmutable::instance($this->clock->now());
-        $remaining = $this->dailyLimit - Document::query()->where('llm_submitted_at', '>=', $now->startOfDay())->count();
+        $remaining = $this->dailyLimit - $this->queue->submittedSince($now->startOfDay());
         if ($remaining <= 0) {
             return ['status' => 'limit', 'submitted' => 0, 'batch' => null];
         }
@@ -47,10 +47,8 @@ final readonly class SubmitLlmBatch
         $requests = [];
         $docs = [];
         $pdfBytes = 0;
-        $queued = QueueLlmBackfill::byPriority(Document::query())->where('documents.llm_status', 'queued')
-            ->limit(min($remaining, $this->batchSize))->get();
-        foreach ($queued as $doc) {
-            if (ExtractionSuggestion::query()->where('document_id', $doc->id)->whereIn('status', ['pending', 'applied'])->exists()) {
+        foreach ($this->queue->nextToSubmit(min($remaining, $this->batchSize)) as $doc) {
+            if ($this->queue->hasActiveSuggestion($doc->id)) {
                 $doc->update(['llm_status' => 'done']);
 
                 continue;

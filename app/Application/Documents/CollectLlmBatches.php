@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Application\Documents;
 
 use App\Application\Contracts\BatchStructuredExtractor;
+use App\Application\Contracts\LlmQueue;
 use App\Models\Document;
 use Psr\Log\LoggerInterface;
 use Throwable;
@@ -17,6 +18,7 @@ final readonly class CollectLlmBatches
 {
     public function __construct(
         private BatchStructuredExtractor $batches,
+        private LlmQueue $queue,
         private RecordLlmExtraction $record,
         private BuildLlmRequest $build,
         private LoggerInterface $logger,
@@ -26,11 +28,7 @@ final readonly class CollectLlmBatches
     public function __invoke(): array
     {
         $counts = ['batches' => 0, 'pending' => 0, 'done' => 0, 'failed' => 0];
-        /** @var list<string> $batchIds */
-        $batchIds = Document::query()->where('llm_status', 'submitted')->whereNotNull('llm_batch_id')
-            ->distinct()->pluck('llm_batch_id')->all();
-
-        foreach ($batchIds as $batchId) {
+        foreach ($this->queue->pendingBatchIds() as $batchId) {
             $counts['batches']++;
             try {
                 $items = $this->batches->collect($batchId);
@@ -46,9 +44,10 @@ final readonly class CollectLlmBatches
                 continue;
             }
 
-            $docs = Document::query()->where('llm_batch_id', $batchId)->where('llm_status', 'submitted')->get()->keyBy('id');
+            $docs = $this->queue->awaitingInBatch($batchId);
             foreach ($items as $item) {
-                $doc = $docs->pull($item->documentId);
+                $doc = $docs[$item->documentId] ?? null;
+                unset($docs[$item->documentId]);
                 if ($doc instanceof Document) {
                     $counts[$this->finish($doc, $item)]++;
                 }

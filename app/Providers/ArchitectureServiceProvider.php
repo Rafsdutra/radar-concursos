@@ -10,6 +10,7 @@ use App\Application\Collection\SourceHealthEvaluator;
 use App\Application\Contracts\AlertSender;
 use App\Application\Contracts\BancaCatalog;
 use App\Application\Contracts\BatchStructuredExtractor;
+use App\Application\Contracts\CalendarSource;
 use App\Application\Contracts\ConcursoSearch;
 use App\Application\Contracts\CountCache;
 use App\Application\Contracts\DocumentFetcher;
@@ -19,8 +20,10 @@ use App\Application\Contracts\EditalParser;
 use App\Application\Contracts\Geography;
 use App\Application\Contracts\InterestCriteriaRepository;
 use App\Application\Contracts\JobScheduler;
+use App\Application\Contracts\LlmQueue;
 use App\Application\Contracts\LlmSwitch;
 use App\Application\Contracts\Mutex;
+use App\Application\Contracts\ReviewQueueQuery;
 use App\Application\Contracts\StructuredExtractor;
 use App\Application\Contracts\TransactionRunner;
 use App\Application\Documents\BuildLlmRequest;
@@ -40,8 +43,11 @@ use App\Infrastructure\Notifications\LaravelAlertSender;
 use App\Infrastructure\Persistence\ConcursoListingQuery;
 use App\Infrastructure\Persistence\DatabaseTransactionRunner;
 use App\Infrastructure\Persistence\EloquentBancaCatalog;
+use App\Infrastructure\Persistence\EloquentCalendarSource;
 use App\Infrastructure\Persistence\EloquentDuplicateCandidateFinder;
 use App\Infrastructure\Persistence\EloquentGeography;
+use App\Infrastructure\Persistence\EloquentLlmQueue;
+use App\Infrastructure\Persistence\EloquentReviewQueueQuery;
 use App\Infrastructure\Persistence\SettingsInterestCriteriaRepository;
 use App\Infrastructure\Persistence\SettingsLlmSwitch;
 use App\Infrastructure\Queue\QueueJobScheduler;
@@ -76,6 +82,9 @@ final class ArchitectureServiceProvider extends ServiceProvider
         Geography::class => EloquentGeography::class,
         InterestCriteriaRepository::class => SettingsInterestCriteriaRepository::class,
         JobScheduler::class => QueueJobScheduler::class,
+        LlmQueue::class => EloquentLlmQueue::class,
+        ReviewQueueQuery::class => EloquentReviewQueueQuery::class,
+        CalendarSource::class => EloquentCalendarSource::class,
         DocumentFetcher::class => PoliteDocumentFetcher::class,
         DocumentTextExtractor::class => DocumentTextReader::class,
         EditalParser::class => EditalTextParser::class,
@@ -139,11 +148,13 @@ final class ArchitectureServiceProvider extends ServiceProvider
         ));
         $this->app->bind(LlmControl::class, fn(Application $app) => new LlmControl(
             switch: $app->make(LlmSwitch::class),
+            queue: $app->make(LlmQueue::class),
             clock: $app->make(ClockInterface::class),
             dailyLimit: (int) $llm($app, 'daily_limit', 50),
         ));
         $this->app->bind(ExtractWithLlm::class, fn(Application $app) => new ExtractWithLlm(
             extractor: $app->make(StructuredExtractor::class),
+            queue: $app->make(LlmQueue::class),
             build: $app->make(BuildLlmRequest::class),
             record: $app->make(RecordLlmExtraction::class),
             clock: $app->make(ClockInterface::class),
@@ -153,6 +164,7 @@ final class ArchitectureServiceProvider extends ServiceProvider
         ));
         $this->app->bind(SubmitLlmBatch::class, fn(Application $app) => new SubmitLlmBatch(
             batches: $app->make(BatchStructuredExtractor::class),
+            queue: $app->make(LlmQueue::class),
             build: $app->make(BuildLlmRequest::class),
             clock: $app->make(ClockInterface::class),
             logger: $app->make(LoggerInterface::class),

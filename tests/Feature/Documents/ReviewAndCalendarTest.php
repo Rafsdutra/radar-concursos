@@ -132,6 +132,7 @@ it('LLM na hora: só roda habilitado, respeita o limite diário e vira sugestão
     };
     $make = fn(bool $enabled, int $limit = 5) => new ExtractWithLlm(
         $fake,
+        app(App\Application\Contracts\LlmQueue::class),
         new BuildLlmRequest(maxInputChars: 100),
         app(RecordLlmExtraction::class),
         app(Psr\Clock\ClockInterface::class),
