@@ -89,6 +89,14 @@ final class NewsTextExtractor
             }
 
             // parágrafo
+            // Rótulo de grupo entre as listas ("Secretaria de Estado da Educação (SEDUC)", "Nível
+            // superior"): concursos unificados agrupam os cargos por órgão. Não encerra a seção.
+            if ($listContext && self::isGroupLabel($block['text'])) {
+                $contextEscolaridade = $this->escolaridadeDoContexto($block['text']) ?? $contextEscolaridade;
+
+                continue;
+            }
+
             $listContext = (bool) preg_match(self::CARGO_CONTEXT, $block['text']);
             $contextEscolaridade = $this->escolaridadeDoContexto($block['text']);
             $contextFormacao = $this->formacaoDoTexto($block['text']);
@@ -103,6 +111,16 @@ final class NewsTextExtractor
         }
 
         return array_values($cargos);
+    }
+
+    /** Parágrafo curto que nomeia um grupo, não uma frase: sem pontuação final nem valores. */
+    private static function isGroupLabel(string $text): bool
+    {
+        $text = trim($text);
+
+        return $text !== '' && mb_strlen($text) <= 100
+            && ! preg_match('/[.!?;]$/u', $text)
+            && ! str_contains($text, 'R$');
     }
 
     /** "graduação em qualquer área", "qualquer curso superior", "nível superior em qualquer formação" */

@@ -87,6 +87,27 @@ it('soma vagas de ampla concorrência e cotas e marca retificação', function (
         ->and($raw->cargos)->toHaveCount(10);
 });
 
+it('lê os cargos de concurso unificado, com as listas agrupadas por órgão', function () {
+    // Concurso Unificado do MA (18/11/2026): "os cargos de:" e depois um rótulo por secretaria
+    // ("Secretaria de Estado da Educação (SEDUC)") antes de cada lista.
+    $item = new RawItem(
+        url: 'https://www.pciconcursos.com.br/noticias/sead-ma-abre-concurso-publico-com-salarios-de-ate-14950',
+        title: 'SEAD - MA abre concurso público com salários de até R$ 14.950,78',
+        uf: 'MA',
+        meta: ['orgao' => 'SEAD - MA', 'cargos_texto' => 'Vários Cargos'],
+    );
+
+    $raw = $this->adapter->parseDetail(fixtureCrawler('html/pci_detail_sead_ma.html'), $item, CarbonImmutable::parse('2026-11-18'));
+    $cargos = collect($raw->cargos)->keyBy('nome');
+
+    expect($raw->cargos)->toHaveCount(41)
+        ->and($cargos->sum('vagas'))->toBe(2317)
+        ->and($cargos['Professor de Língua Portuguesa']->vagas)->toBe(291)
+        ->and($cargos)->toHaveKeys(['Pesquisador em Biologia', 'Auditor, Tecnologia da Informação', 'Assistente Técnico, Técnico em Contabilidade'])
+        // Os rótulos dos grupos não viram cargos.
+        ->and($cargos->keys()->filter(fn(string $n) => str_starts_with($n, 'Secretaria') || str_starts_with($n, 'Instituto')))->toBeEmpty();
+});
+
 it('coleta via HTTP respeitando robots.txt, sem rede real', function () {
     Http::preventStrayRequests();
     Http::fake([
