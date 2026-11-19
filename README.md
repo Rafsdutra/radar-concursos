@@ -42,7 +42,7 @@ dezenas de PDFs por semana.
 
 ## Stack
 
-**Back-end:** PHP 8.4, Laravel 13, PostgreSQL 16 (busca textual `pt_unaccent` + `pg_trgm`), Redis, Horizon
+**Back-end:** PHP 8.5, Laravel 13, PostgreSQL 16 (busca textual `pt_unaccent` + `pg_trgm`), Redis, Horizon
 (filas), Reverb (WebSockets), Anthropic API (Message Batches) · **Front-end:** Inertia, Vue 3, TypeScript,
 PrimeVue 4, Tailwind 4, PWA · **Infra:** Docker Compose, Caddy (HTTPS automático), GitHub Actions; em produção
 numa VM ARM da Oracle Cloud.

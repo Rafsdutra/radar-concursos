@@ -46,7 +46,7 @@ for a job in a specific field ends up opening dozens of PDFs a week.
 
 ## Stack
 
-**Back end:** PHP 8.4, Laravel 13, PostgreSQL 16 (full-text search with `pt_unaccent` + `pg_trgm`), Redis,
+**Back end:** PHP 8.5, Laravel 13, PostgreSQL 16 (full-text search with `pt_unaccent` + `pg_trgm`), Redis,
 Horizon (queues), Reverb (WebSockets), Anthropic API (Message Batches) · **Front end:** Inertia, Vue 3,
 TypeScript, PrimeVue 4, Tailwind 4, PWA · **Infra:** Docker Compose, Caddy (automatic HTTPS), GitHub Actions;
 running in production on an Oracle Cloud ARM VM.

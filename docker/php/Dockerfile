@@ -64,6 +64,6 @@ RUN composer install --no-dev --optimize-autoloader --no-interaction --no-progre
 USER www-data
 
 # Nginx de produção com os arquivos públicos (assets, sw.js, ícones) embutidos.
-FROM nginx:1.27-alpine AS web
+FROM nginx:1.30-alpine AS web
 COPY docker/nginx/default.conf /etc/nginx/conf.d/default.conf
 COPY --from=prod /var/www/html/public /var/www/html/public

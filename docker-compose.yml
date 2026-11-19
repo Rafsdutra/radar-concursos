@@ -25,7 +25,7 @@ services:
     <<: *app
 
   nginx:
-    image: nginx:1.27-alpine
+    image: nginx:1.30-alpine
     ports: ["${APP_PORT:-8000}:80"]
     volumes:
       - ./:/var/www/html:ro
@@ -79,7 +79,7 @@ services:
     profiles: ["dev"]
 
   vite:
-    image: node:22-alpine
+    image: node:26-alpine
     working_dir: /var/www/html
     command: sh -c "npm install && npm run dev -- --host 0.0.0.0"
     ports: ["5173:5173"]

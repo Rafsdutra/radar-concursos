@@ -39,7 +39,7 @@ jobs:
 
       - uses: shivammathur/setup-php@v2
         with:
-          php-version: '8.4'
+          php-version: '8.5'
           extensions: pdo_pgsql, pgsql, redis, intl, gd, zip, pcntl, bcmath
           coverage: pcov
           tools: composer:v2
@@ -81,7 +81,7 @@ jobs:
 
       - uses: actions/setup-node@v7
         with:
-          node-version: 22
+          node-version: 26
           cache: npm
 
       - run: npm ci
@@ -143,14 +143,14 @@ jobs:
 
       - uses: shivammathur/setup-php@v2
         with:
-          php-version: '8.4'
+          php-version: '8.5'
           extensions: pdo_pgsql, pgsql, redis, intl, gd, zip, pcntl, bcmath
           coverage: none
           tools: composer:v2
 
       - uses: actions/setup-node@v7
         with:
-          node-version: 22
+          node-version: 26
           cache: npm
 
       - run: composer install --no-interaction --no-progress --prefer-dist
