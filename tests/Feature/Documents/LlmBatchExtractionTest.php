@@ -288,6 +288,21 @@ it('nome quebrado pelas regras casa com o da IA e adota o nome do edital', funct
         ->and($this->concurso->cargos()->count())->toBe(1);
 });
 
+it('salário: compara base com base e total com total; o total que faltava é preenchido', function () {
+    // Médicos do Esteio: as regras leram o vencimento (R$ 4.500); a IA, vencimento e total com gratificação.
+    $s = recordLlm(llmPayload(['salario_base_reais' => 4500.0, 'remuneracao_total_reais' => 7573.13]));
+    $fiscal = $this->fiscal->fresh();
+
+    expect(collect($s->conflicts)->where('campo', 'Salário'))->toBeEmpty()
+        ->and($fiscal->salario_base)->toBe(450000)
+        ->and($fiscal->remuneracao_total)->toBe(757313);
+
+    // Vencimentos diferentes continuam sendo divergência, mesmo com total dos dois lados.
+    $this->fiscal->update(['remuneracao_total' => 757313]);
+    $s = recordLlm(llmPayload(['salario_base_reais' => 4800.0, 'remuneracao_total_reais' => 7573.13]));
+    expect(collect($s->conflicts)->firstWhere('campo', 'Salário'))->toMatchArray(['atual' => 'R$ 4.500,00', 'sugerido' => 'R$ 4.800,00']);
+});
+
 it('cargo que só a IA leu entra quando o nome aparece no texto do edital', function () {
     $this->doc->update(['texto' => "Fiscal de Tributos  02  R$ 4.500,00\n14 Nutricionista   C.R.   Superior   20h   R$ 2.878,92"]);
 

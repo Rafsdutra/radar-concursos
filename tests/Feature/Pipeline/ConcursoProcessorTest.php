@@ -232,6 +232,32 @@ it('junta o mesmo concurso estadual com o órgão por extenso e pela sigla', fun
         ->and($outro->created)->toBeTrue();
 });
 
+it('notícia antiga não desfaz a nova: duas notícias da mesma fonte param de alternar', function () {
+    // Ministério da Saúde: a notícia de agosto diz 759 vagas; a de novembro, 300. A reverificação
+    // diária reprocessava as duas e o número alternava todo dia (com alerta para quem favoritou).
+    $nova = fn() => $this->processor->process(rawConcurso([
+        'url' => 'https://cnb.test/nov', 'vagasTotal' => 300, 'dataProva' => null, 'publishedAt' => CarbonImmutable::parse('2026-11-12'),
+    ]), $this->cnb, null, $this->today);
+    $antiga = fn() => $this->processor->process(rawConcurso([
+        'url' => 'https://cnb.test/ago', 'vagasTotal' => 759, 'dataProva' => CarbonImmutable::parse('2027-01-17'),
+        'publishedAt' => CarbonImmutable::parse('2026-08-05'),
+    ]), $this->cnb, null, $this->today);
+
+    $c = $nova()->concurso;
+    $antiga();
+    foreach (range(1, 2) as $_) { // duas reverificações diárias
+        $nova();
+        $antiga();
+    }
+
+    $c->refresh();
+    expect($c->vagas_total)->toBe(300)
+        // O que só a notícia antiga traz ainda entra.
+        ->and($c->data_prova?->toDateString())->toBe('2027-01-17')
+        ->and($c->latest_news_at?->toDateString())->toBe('2026-11-12')
+        ->and(ConcursoEvent::query()->where('concurso_id', $c->id)->where('type', ConcursoEventType::VagasAlteradas)->count())->toBe(0);
+});
+
 it('não junta duas páginas da mesma banca sem número de edital', function () {
     $laSalle = makeSource('App\\Infrastructure\\Sources\\Adapters\\Bancas\\LaSalleAdapter', ['slug' => 'la-salle', 'tipo' => 'banca']);
     $esteio = fn(string $url) => $this->processor->process(rawConcurso([

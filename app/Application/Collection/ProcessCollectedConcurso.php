@@ -15,6 +15,7 @@ use App\Application\Concursos\ConcursoClassifier;
 use App\Application\Contracts\BancaCatalog;
 use App\Application\Contracts\CountCache;
 use App\Application\Contracts\TransactionRunner;
+use App\Domain\Concursos\Authority\NewsOrder;
 use App\Domain\Concursos\Bancas\BancaMatcher;
 use App\Domain\Concursos\Changes\DetectedChange;
 use App\Domain\Enums\ConcursoEventType;
@@ -80,10 +81,17 @@ final readonly class ProcessCollectedConcurso
                 $raw->links,
                 $this->bancas->active(),
             );
-            $this->merger->merge($concurso, $raw, $normalized, $banca?->id, $now, $authority);
+            // Notícia mais antiga que a mais recente já incorporada: só preenche o que está vazio
+            // (senão duas notícias da mesma fonte se desfazem a cada reverificação).
+            $latestNews = $concurso->latest_news_at === null ? null : CarbonImmutable::instance($concurso->latest_news_at);
+            $stale = NewsOrder::isStale($authority, $raw->publishedAt, $latestNews);
+            $this->merger->merge($concurso, $raw, $normalized, $banca?->id, $now, $authority, $stale);
+            $concurso->latest_news_at = NewsOrder::latest($authority, $raw->publishedAt, $latestNews);
             $concurso->save();
 
-            $this->cargos->sync($concurso, $raw, $authority);
+            if (! $stale) {
+                $this->cargos->sync($concurso, $raw, $authority);
+            }
             $concurso->unsetRelation('cargos');
             $this->classifier->classify($concurso);
             $concurso->save();

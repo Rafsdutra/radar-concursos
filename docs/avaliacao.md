@@ -38,11 +38,13 @@ Mudou um parser ou a conciliação? Rode de novo e compare.
 | Data da prova | 30% (3/10) | 80% (8/10) | 100% (10/10) | 100% (10/10) |
 | Taxa mínima | 90% (9/10) | 100% (10/10) | 100% (10/10) | 100% (10/10) |
 | Taxa máxima | 90% (9/10) | 100% (10/10) | 100% (10/10) | 100% (10/10) |
-| Divergências para revisão | | | 24 | 10 |
+| Divergências para revisão | | | 24 | 3 |
 
-"Conciliado (antes)" é a conciliação antes da correção descrita abaixo. O que sobra no conciliado são
-divergências entre regras e IA mandadas para a revisão humana (o salário e a escolaridade de Teutônia, o fim
-das inscrições do IFMA), como deveria ser.
+"Conciliado (antes)" é a conciliação antes das correções descritas abaixo. O que sobra no conciliado são as
+divergências reais entre regras e IA, mandadas para a revisão humana (o salário e a escolaridade de Teutônia,
+o fim das inscrições do IFMA), como deveria ser. Das 24 divergências, 7 eram falsas: a conciliação comparava
+o vencimento lido pelas regras com a remuneração total (com gratificação) lida pela IA; agora compara base
+com base e total com total.
 
 | Edital | Regras: cargos / salário | IA: cargos / salário | Conciliado: cargos / salário |
 |---|---|---|---|

@@ -18,7 +18,7 @@ dezenas de PDFs por semana.
 
 ## O que o sistema faz
 
-- **Coleta** de 6 fontes (agregadores, bancas e o Querido Diário), com deduplicação entre elas e histórico de
+- **Coleta** de 7 fontes (agregadores, bancas e o Querido Diário), com deduplicação entre elas e histórico de
   cada mudança.
 - **Lê os editais** em PDF: quadro de cargos (vagas, escolaridade, salário, jornada), cronograma, taxas e número
   do edital. Quando a leitura por regras deixa lacunas, uma **IA (Claude, em lote)** completa, e o sistema

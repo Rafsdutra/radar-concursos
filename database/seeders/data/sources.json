@@ -36,6 +36,24 @@
     }
   },
   {
+    "slug": "gran-cursos",
+    "nome": "Gran Cursos (blog)",
+    "tipo": "agregador",
+    "adapter_class": "App\\Infrastructure\\Sources\\Adapters\\Aggregators\\GranCursosAdapter",
+    "base_url": "https://blog.grancursosonline.com.br",
+    "prioridade": 25,
+    "ativa": true,
+    "verificacao": "2026-11-19: robots.txt proíbe PDFs, busca e parâmetros de rastreamento; feed RSS e matérias permitidos, sem desafio anti-bot.",
+    "config": {
+      "ufs": [
+        "PR",
+        "SC",
+        "RS",
+        "MA"
+      ]
+    }
+  },
+  {
     "slug": "jc-concursos",
     "nome": "JC Concursos",
     "tipo": "agregador",

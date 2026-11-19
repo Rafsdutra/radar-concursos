@@ -247,9 +247,23 @@ final class ReconcileExtraction
         $formacao = $this->decide($stamps, 'formacao', 'Formação', $nome, $cargo->formacao_declarada?->value, $rc->formacao?->value);
         $jornada = $this->decide($stamps, 'jornada', 'Jornada', $nome, self::hours($cargo->jornada), self::hours($rc->jornada), $cargo->jornada, $rc->jornada);
 
-        $ownSalary = ! $cargo->salario_estimado && ! $cargo->salario_desconhecido ? ($cargo->remuneracao_total ?? $cargo->salario_base) : null;
-        $suggestedSalary = $rc->salario === null ? null : ($rc->salario->total ?? $rc->salario->base);
-        $salario = $this->decide($stamps, 'salario', 'Salário', $nome, self::money($ownSalary), self::money($suggestedSalary));
+        // Compara base com base e total com total: as regras costumam ler só o vencimento, e a IA
+        // também a remuneração com gratificação — R$ 4.923,15 × R$ 7.573,13 não é divergência.
+        $own = ! $cargo->salario_estimado && ! $cargo->salario_desconhecido;
+        [$ownBase, $ownTotal] = $own ? [$cargo->salario_base, $cargo->remuneracao_total] : [null, null];
+        [$sugBase, $sugTotal] = [$rc->salario?->base, $rc->salario?->total];
+        [$current, $suggested] = match (true) {
+            $ownBase !== null && $sugBase !== null => [$ownBase, $sugBase],
+            $ownTotal !== null && $sugTotal !== null => [$ownTotal, $sugTotal],
+            default => [$ownTotal ?? $ownBase, $sugTotal ?? $sugBase],
+        };
+        $salario = $this->decide($stamps, 'salario', 'Salário', $nome, self::money($current), self::money($suggested));
+        // Mesmo vencimento, e só a IA trouxe o total: a lacuna é preenchida.
+        if (! $salario && $current !== null && $current === $suggested && $ownTotal === null && $sugTotal !== null
+            && ($stamps['salario'] ?? 0) < DataAuthority::Manual->value) {
+            $salario = true;
+            $this->filled++;
+        }
 
         if (! $vagas && ! $escolaridade && ! $formacao && ! $jornada && ! $salario) {
             return null;

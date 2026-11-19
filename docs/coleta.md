@@ -8,6 +8,7 @@
 |---|---|---|
 | PCI Concursos | agregador | listagem regional + texto da notícia; links de edital ficam atrás de captcha e não são coletados |
 | Concursos no Brasil | agregador | inclui previstos e federais com vagas na UF |
+| Gran Cursos (blog) | agregador | feed RSS filtrado pela categoria de estado e pela etiqueta de situação; cargos, vagas e salários das tabelas da matéria (as do concurso anterior ficam de fora) |
 | Querido Diário | diário oficial | API v1 (`api.queridodiario.org.br`); cobertura parcial registrada por coleta; registros com baixa confiança |
 | JC Concursos | — | desativada: páginas atrás de desafio anti-bot (Cloudflare) |
 | Objetiva Concursos | banca (RS) | listagem de inscrições abertas/em andamento; editais em PDF (anexos-r2.selecao.net.br) |

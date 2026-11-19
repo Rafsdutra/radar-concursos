@@ -44,10 +44,11 @@ final class ConcursoMerger
         ]);
     }
 
-    public function merge(Concurso $concurso, RawConcurso $raw, NormalizedConcurso $n, ?int $bancaId, CarbonImmutable $now, DataAuthority $authority = DataAuthority::Fonte): void
+    /** @param  bool  $stale  notícia mais antiga que a mais recente já incorporada: só preenche campos vazios */
+    public function merge(Concurso $concurso, RawConcurso $raw, NormalizedConcurso $n, ?int $bancaId, CarbonImmutable $now, DataAuthority $authority = DataAuthority::Fonte, bool $stale = false): void
     {
         $created = ! $concurso->exists;
-        $this->mergeFields($concurso, $raw, $bancaId, $n->municipioId, $authority);
+        $this->mergeFields($concurso, $raw, $bancaId, $n->municipioId, $authority, $stale);
 
         if (! $created && $raw->confianca > (float) $concurso->confianca) {
             $concurso->confianca = (string) $raw->confianca;
@@ -72,7 +73,7 @@ final class ConcursoMerger
         $concurso->last_checked_at = $now;
     }
 
-    private function mergeFields(Concurso $concurso, RawConcurso $raw, ?int $bancaId, ?int $municipioId, DataAuthority $authority): void
+    private function mergeFields(Concurso $concurso, RawConcurso $raw, ?int $bancaId, ?int $municipioId, DataAuthority $authority, bool $stale): void
     {
         $incoming = [
             'banca_id' => $bancaId,
@@ -95,8 +96,12 @@ final class ConcursoMerger
             $incoming['salario_faixa_max'] = $raw->salarioFaixa->max ?? $raw->salarioFaixa->total ?? $raw->salarioFaixa->base;
         }
 
+        if ($stale) {
+            $incoming = array_filter($incoming, static fn(string $field) => $concurso->getAttribute($field) === null, ARRAY_FILTER_USE_KEY);
+        }
+
         // Novo período de inscrição sem data de início: não mantém um início antigo incoerente.
-        if ($raw->inscricaoFim !== null && $raw->inscricaoInicio === null
+        if (! $stale && $raw->inscricaoFim !== null && $raw->inscricaoInicio === null
             && $authority->overrides(AuthorityStamps::fromArray((array) ($concurso->field_authority ?? []))->of('inscricao_inicio'))
             && $concurso->inscricao_inicio !== null && $concurso->inscricao_inicio->gt($raw->inscricaoFim)) {
             $concurso->inscricao_inicio = null;

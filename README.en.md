@@ -22,7 +22,7 @@ for a job in a specific field ends up opening dozens of PDFs a week.
 
 ## What it does
 
-- **Collects** from 6 sources (aggregators, exam boards and the Querido Diário official-gazette API), with
+- **Collects** from 7 sources (aggregators, exam boards and the Querido Diário official-gazette API), with
   cross-source deduplication and a history of every change.
 - **Reads the notices** (PDF): the positions table (openings, education, salary, working hours), the schedule,
   fees and notice number. When the rule-based reading leaves gaps, an **AI (Claude, in batches)** fills them and
