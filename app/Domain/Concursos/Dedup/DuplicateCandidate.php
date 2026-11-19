@@ -12,6 +12,7 @@ final readonly class DuplicateCandidate
     /**
      * @param  list<string>  $cargoKeys  nomes normalizados dos cargos
      * @param  list<int>  $sourceIds  fontes que já trouxeram este concurso
+     * @param  int|null  $salarioFaixaMax  teto salarial do concurso, em centavos (assinatura)
      */
     public function __construct(
         public int $concursoId,
@@ -22,5 +23,7 @@ final readonly class DuplicateCandidate
         public array $cargoKeys = [],
         public string $orgaoKey = '',
         public array $sourceIds = [],
+        public ?CarbonImmutable $dataProva = null,
+        public ?int $salarioFaixaMax = null,
     ) {}
 }

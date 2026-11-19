@@ -41,3 +41,13 @@ it('roteia eventos para o tipo de notificação conforme perfil e favorito', fun
     [E::Retificacao, false, true, N::AlteracaoFavorito],
     [E::NovaFonte, true, true, null],
 ]);
+
+it('"a confirmar" avisa descoberta, edital e inscrições, mas não mudança de dados', function (E $event, ?N $expected) {
+    expect(EventRouting::typeFor($event, false, false, aConfirmar: true))->toBe($expected);
+})->with([
+    [E::Descoberto, N::NovoConcurso],
+    [E::EditalPublicado, N::EditalPublicado],
+    [E::InscricoesAbertas, N::InscricoesAbertas],
+    [E::DatasInscricaoAlteradas, null],
+    [E::Retificacao, null],
+]);

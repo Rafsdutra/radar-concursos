@@ -58,6 +58,33 @@ it('não junta duas páginas da mesma banca, mas junta a banca com outra fonte',
         ->and($this->policy->best($incoming, [$daMesmaBanca, $deAgregador])?->concursoId)->toBe(2);
 });
 
+it('órgão escrito de outro jeito casa pela assinatura: mesma prova e mesmo teto salarial', function () {
+    $prova = CarbonImmutable::parse('2027-04-04');
+    $incoming = new IncomingConcurso('concurso_publico', '01/2026', orgaoKey: 'sead', dataProva: $prova, salarioFaixaMax: 1495078);
+    $mesmo = new DuplicateCandidate(1, 0.1, 'concurso_publico', orgaoKey: 'secretaria de estado da administracao', dataProva: $prova, salarioFaixaMax: 1495078);
+
+    expect($this->policy->best($incoming, [$mesmo])?->concursoId)->toBe(1);
+});
+
+it('sem a assinatura completa, órgão pouco parecido não casa; e os vetos continuam valendo', function () {
+    $prova = CarbonImmutable::parse('2027-04-04');
+    $incoming = new IncomingConcurso('concurso_publico', '01/2026', orgaoKey: 'sead', dataProva: $prova, salarioFaixaMax: 1495078);
+    $candidato = fn(array $o) => new DuplicateCandidate(...[
+        'concursoId' => 1, 'orgaoSimilarity' => 0.1, 'tipo' => 'concurso_publico', 'orgaoKey' => 'secretaria de estado da administracao',
+        'dataProva' => $prova, 'salarioFaixaMax' => 1495078, ...$o,
+    ]);
+
+    expect($this->policy->best($incoming, [$candidato(['dataProva' => $prova->addDay()])]))->toBeNull()
+        ->and($this->policy->best($incoming, [$candidato(['salarioFaixaMax' => 1495000])]))->toBeNull()
+        ->and($this->policy->best($incoming, [$candidato(['dataProva' => null])]))->toBeNull()
+        ->and($this->policy->best($incoming, [$candidato(['numeroEdital' => '02/2026'])]))->toBeNull()
+        ->and($this->policy->best($incoming, [$candidato(['tipo' => 'processo_seletivo'])]))->toBeNull()
+        ->and($this->policy->best(
+            new IncomingConcurso('concurso_publico', orgaoKey: 'sead', dataProva: $prova, salarioFaixaMax: 1495078, exclusiveSourceId: 7),
+            [$candidato(['sourceIds' => [7]])],
+        ))->toBeNull();
+});
+
 it('escolhe o candidato com maior pontuação', function () {
     $incoming = new IncomingConcurso('concurso_publico', '05/2026', $this->fim, ['contador']);
     $fraco = new DuplicateCandidate(1, 0.6, 'concurso_publico', null, null, ['medico']);

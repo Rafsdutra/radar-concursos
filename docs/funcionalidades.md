@@ -27,7 +27,10 @@ O filtro por cargo existe em PHP (`CargoFilter`, usado na classificação) e em 
 
 - **Eventos → alertas** (`DispatchConcursoEvents`, a cada 5 min e logo após cada coleta com novidades):
   - *Novo concurso compatível* com algum perfil com alerta ligado (TI e Técnico em Enfermagem com destaque).
-  - *Edital publicado* e *Inscrições abertas* (compatíveis ou favoritos).
+  - *Novo concurso (a confirmar)*: nada reprova, mas o salário ou a formação dos cargos ainda não foram
+    identificados — típico da notícia de um concurso grande, que sai antes do edital. Só para perfis com
+    "incluir a confirmar" ligado, e só se o teto da faixa salarial alcança o mínimo do perfil.
+  - *Edital publicado* e *Inscrições abertas* (compatíveis, a confirmar ou favoritos).
   - *Alteração em favorito* (datas, prova, salário, vagas, retificação, status).
   - Um alerta por concurso e usuário por lote; eventos com mais de 48 h (`ALERTS_MAX_EVENT_AGE_HOURS`) são só marcados.
 - **Lembretes** (08:00): prazo de inscrição para favoritos/interessados e prova para inscritos, nos dias escolhidos (padrão 7, 3, 1).

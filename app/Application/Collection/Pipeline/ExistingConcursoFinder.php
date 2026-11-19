@@ -36,6 +36,7 @@ final readonly class ExistingConcursoFinder
         }
 
         if ($id === null) {
+            $faixaMax = self::faixaMax($raw);
             $best = $this->policy->best(
                 new IncomingConcurso(
                     tipo: $n->tipo,
@@ -44,12 +45,25 @@ final readonly class ExistingConcursoFinder
                     cargoKeys: $n->cargoKeys,
                     orgaoKey: $n->orgaoKey,
                     exclusiveSourceId: $source->tipo === SourceType::Banca ? $source->id : null,
+                    dataProva: $raw->dataProva,
+                    salarioFaixaMax: $faixaMax,
                 ),
-                $this->finder->similar($n->orgaoKey, $n->uf, $now->subMonths(self::LOOKBACK_MONTHS)),
+                $this->finder->similar($n->orgaoKey, $n->uf, $now->subMonths(self::LOOKBACK_MONTHS), $raw->dataProva, $faixaMax),
             );
             $id = $best?->concursoId;
         }
 
         return $id === null ? null : Concurso::query()->find($id);
+    }
+
+    /** O teto como o ConcursoMerger grava em `salario_faixa_max`. */
+    private static function faixaMax(RawConcurso $raw): ?int
+    {
+        $faixa = $raw->salarioFaixa;
+        if ($faixa === null || $faixa->isUnknown()) {
+            return null;
+        }
+
+        return $faixa->max ?? $faixa->total ?? $faixa->base;
     }
 }

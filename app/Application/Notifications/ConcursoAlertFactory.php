@@ -17,17 +17,21 @@ final class ConcursoAlertFactory
 {
     private const int MAX_CARGOS = 3;
 
-    /** @param  list<Cargo>  $cargosCompativeis */
-    public function forEvent(ConcursoEvent $event, Concurso $concurso, NotificationType $type, array $cargosCompativeis = []): AlertMessage
+    /**
+     * @param  list<Cargo>  $cargosCompativeis
+     * @param  bool  $aConfirmar  nenhum cargo passa ainda: falta salário ou formação (perfil com "incluir a confirmar")
+     */
+    public function forEvent(ConcursoEvent $event, Concurso $concurso, NotificationType $type, array $cargosCompativeis = [], bool $aConfirmar = false): AlertMessage
     {
         $orgao = $concurso->orgao->nome;
-        $prioritario = $this->prioritario($cargosCompativeis);
+        $prioritario = $aConfirmar ? null : $this->prioritario($cargosCompativeis);
 
         [$title, $body] = match ($type) {
             NotificationType::NovoConcurso => [
-                ($prioritario !== null ? "Novo concurso ({$prioritario}): " : 'Novo concurso: ') . $orgao,
+                ($aConfirmar ? 'Novo concurso (a confirmar): ' : ($prioritario !== null ? "Novo concurso ({$prioritario}): " : 'Novo concurso: ')) . $orgao,
                 $this->join([
-                    $this->cargosText($cargosCompativeis),
+                    $aConfirmar ? $concurso->titulo : $this->cargosText($cargosCompativeis),
+                    $aConfirmar ? 'salário e formação dos cargos ainda não confirmados' : null,
                     $this->salario($cargosCompativeis),
                     $this->prazo($concurso->inscricao_fim),
                     $this->local($concurso),

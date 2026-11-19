@@ -16,10 +16,11 @@ interface DuplicateCandidateFinder
     public function byFingerprint(string $fingerprint): ?int;
 
     /**
-     * Concursos do mesmo órgão (por similaridade do nome normalizado), mesma UF, ainda
-     * não homologados/cancelados e descobertos a partir de $since.
+     * Concursos da mesma UF, ainda não homologados/cancelados e descobertos a partir de $since, do
+     * mesmo órgão (por similaridade do nome normalizado) ou com a mesma assinatura (data da prova e
+     * teto salarial iguais, quando informados).
      *
      * @return list<DuplicateCandidate>
      */
-    public function similar(string $orgaoKey, ?string $uf, CarbonImmutable $since): array;
+    public function similar(string $orgaoKey, ?string $uf, CarbonImmutable $since, ?CarbonImmutable $dataProva = null, ?int $salarioFaixaMax = null): array;
 }

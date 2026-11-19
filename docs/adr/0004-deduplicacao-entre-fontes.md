@@ -25,7 +25,8 @@ A busca do concurso existente segue três passos, do mais forte para o mais frac
 2. **Fingerprint** (órgão normalizado + UF + ano + nº do edital + tipo), só quando há número de edital.
 3. **Candidatos parecidos**, escolhidos por uma política pura no domínio (`DuplicatePolicy`):
    - candidatos: órgão parecido (`pg_trgm` ≥ 0,55), mesma UF, ainda não homologado ou cancelado, visto nos
-     últimos 18 meses;
+     últimos 18 meses; ou, com o órgão escrito de outro jeito, a mesma **assinatura**: data da prova e teto
+     salarial iguais ("SEAD MA" × "Secretaria de Estado da Administração", no Concurso Unificado do MA);
    - **vetos**, que reprovam antes de pontuar: tipo diferente (concurso × processo seletivo); prefeitura ou
      câmara de outro lugar (o nome do lugar precisa ser igual: "Novo Xingu" e "Novo Cabrais" passam no
      trigrama); outra página da mesma banca (uma banca não publica o mesmo concurso duas vezes); números de
@@ -78,7 +79,8 @@ Finding the existing contest follows three steps, from strongest to weakest (`Ex
 2. **Fingerprint** (normalised body + state + year + notice number + type), only when there is a notice number.
 3. **Similar candidates**, chosen by a pure domain policy (`DuplicatePolicy`):
    - candidates: similar body (`pg_trgm` ≥ 0.55), same state, not yet finalised or cancelled, seen in the last
-     18 months;
+     18 months; or, with the body written differently, the same **signature**: same exam date and same salary
+     ceiling ("SEAD MA" × "Secretaria de Estado da Administração", in Maranhão's unified contest);
    - **vetoes**, applied before scoring: different type (contest × temporary hiring); a city hall or council
      of another place (the place name must match: "Novo Xingu" and "Novo Cabrais" pass the trigram test);
      another page of the same exam board (a board does not publish the same contest twice); different notice

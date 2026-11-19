@@ -215,6 +215,23 @@ it('não junta municípios de nome parecido, mas junta "Município de" com "Pref
         ->and(Concurso::query()->count())->toBe(2);
 });
 
+it('junta o mesmo concurso estadual com o órgão por extenso e pela sigla', function () {
+    // Concurso Unificado do MA: o PCI escreveu o órgão por extenso, o Concursos no Brasil pela sigla.
+    $estadual = fn(string $orgao, string $url, $source, array $extra = []) => $this->processor->process(rawConcurso([
+        'url' => $url, 'titulo' => "{$orgao} abre concurso", 'orgaoNome' => $orgao, 'uf' => 'MA', 'municipioNome' => null,
+        'esfera' => Esfera::Estadual, 'inscricaoInicio' => null, 'inscricaoFim' => null, 'cargos' => [],
+        'dataProva' => CarbonImmutable::parse('2027-04-04'), 'salarioFaixa' => new SalaryInfo(min: 163176, max: 1495078), ...$extra,
+    ]), $source, null, $this->today);
+
+    $pci = $estadual('Secretaria de Estado da Administração', 'https://pci.test/sead-ma', $this->pci, ['inscricaoFim' => CarbonImmutable::parse('2026-12-14')]);
+    $cnb = $estadual('SEAD MA', 'https://cnb.test/unificado-ma', $this->cnb, ['numeroEdital' => '01/2026']);
+    $outro = $estadual('SEAD MA', 'https://cnb.test/outro', $this->cnb, ['dataProva' => CarbonImmutable::parse('2027-05-09')]);
+
+    expect($cnb->created)->toBeFalse()
+        ->and($cnb->concurso->id)->toBe($pci->concurso->id)
+        ->and($outro->created)->toBeTrue();
+});
+
 it('não junta duas páginas da mesma banca sem número de edital', function () {
     $laSalle = makeSource('App\\Infrastructure\\Sources\\Adapters\\Bancas\\LaSalleAdapter', ['slug' => 'la-salle', 'tipo' => 'banca']);
     $esteio = fn(string $url) => $this->processor->process(rawConcurso([

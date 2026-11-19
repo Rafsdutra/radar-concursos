@@ -81,19 +81,19 @@ final readonly class DispatchConcursoEvents
     {
         $alerts = 0;
         foreach ($this->audience->for($concurso, $users) as $who) {
-            if (! $who['matches'] && ! $who['favorito']) {
+            if (! $who['matches'] && ! $who['aConfirmar'] && ! $who['favorito']) {
                 continue;
             }
             // Um alerta por concurso e usuário neste lote: o tipo mais específico vence.
             $best = null;
             foreach ($events as $event) {
-                $type = EventRouting::typeFor($event->type, $who['matches'], $who['favorito']);
+                $type = EventRouting::typeFor($event->type, $who['matches'], $who['favorito'], $who['aConfirmar']);
                 if ($type !== null && ($best === null || $type->precedence() < $best[1]->precedence())) {
                     $best = [$event, $type];
                 }
             }
             if ($best !== null) {
-                ($this->deliver)($who['user'], $this->messages->forEvent($best[0], $concurso, $best[1], $who['cargos']));
+                ($this->deliver)($who['user'], $this->messages->forEvent($best[0], $concurso, $best[1], $who['cargos'], $who['aConfirmar']));
                 $alerts++;
             }
         }

@@ -13,7 +13,8 @@ use App\Domain\Normalization\OrgaoClassifier;
  *
  * Reprovam na hora: tipos diferentes (concurso × processo seletivo), prefeituras/câmaras de
  * lugares diferentes, outra página da mesma banca, números de edital diferentes ou fim de
- * inscrição a mais de 60 dias. Entre os demais, pontua similaridade
+ * inscrição a mais de 60 dias. Órgão pouco parecido só passa com a mesma assinatura (data da prova e
+ * teto salarial iguais). Entre os demais, pontua similaridade
  * do órgão, sobreposição de cargos (Jaccard), mesma data de fim e mesmo edital.
  */
 final class DuplicatePolicy
@@ -40,7 +41,11 @@ final class DuplicatePolicy
 
     public function score(IncomingConcurso $in, DuplicateCandidate $c): ?float
     {
-        if ($c->tipo !== $in->tipo || $c->orgaoSimilarity < self::MIN_ORGAO_SIMILARITY) {
+        // Mesma data de prova e mesmo teto salarial (na mesma UF, que a busca já garante): é o mesmo
+        // concurso mesmo com o órgão escrito de outro jeito ("SEAD MA" × "Secretaria de Estado da
+        // Administração"). Os vetos abaixo continuam valendo.
+        $signature = self::sameSignature($in, $c);
+        if ($c->tipo !== $in->tipo || ($c->orgaoSimilarity < self::MIN_ORGAO_SIMILARITY && ! $signature)) {
             return null;
         }
 
@@ -67,7 +72,10 @@ final class DuplicatePolicy
             return null;
         }
 
-        $score = $c->orgaoSimilarity * 0.6;
+        $score = max($c->orgaoSimilarity, $signature ? self::MIN_ORGAO_SIMILARITY : 0.0) * 0.6;
+        if ($signature) {
+            $score += 0.3;
+        }
 
         // Sobreposição de cargos (Jaccard). Sem cargos de um dos lados: neutro.
         $existing = array_values(array_filter($c->cargoKeys, static fn(string $k) => $k !== GenericCargo::KEY));
@@ -88,5 +96,11 @@ final class DuplicatePolicy
         }
 
         return $score;
+    }
+
+    public static function sameSignature(IncomingConcurso $in, DuplicateCandidate $c): bool
+    {
+        return $in->dataProva !== null && $c->dataProva !== null && $in->dataProva->isSameDay($c->dataProva)
+            && $in->salarioFaixaMax !== null && $in->salarioFaixaMax === $c->salarioFaixaMax;
     }
 }

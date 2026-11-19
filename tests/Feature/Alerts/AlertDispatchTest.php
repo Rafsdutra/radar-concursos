@@ -119,6 +119,41 @@ it('não alerta quem não tem perfil compatível, quem desligou o alerta do perf
     expect($this->sender->sent)->toBe([]);
 });
 
+it('avisa concurso "a confirmar" para quem inclui a confirmar no perfil, dizendo o que falta', function () {
+    // Concurso Unificado do MA: a notícia chega antes do edital, só com o teto da faixa salarial.
+    $c = alertConcurso(
+        ['nome' => 'Vários cargos', 'salario_base' => null, 'remuneracao_total' => null, 'salario_min' => 163176,
+            'salario_max' => 1495078, 'salario_estimado' => true, 'salario_desconhecido' => false],
+        ['titulo' => 'Concurso Unificado abre mais de 2,3 mil vagas', 'salario_faixa_min' => 163176, 'salario_faixa_max' => 1495078],
+    );
+    expect($c->has_a_confirmar)->toBeTrue()->and($c->matches_filter)->toBeFalse();
+    alertEvent($c, ConcursoEventType::Descoberto);
+
+    dispatchAlerts();
+
+    $msg = $this->sender->sent[0]['message'];
+    expect($this->sender->sentTo($this->user))->toBe(['novo_concurso@database'])
+        ->and($msg->title)->toBe('Novo concurso (a confirmar): Prefeitura de Curitiba')
+        ->and($msg->body)->toContain('Concurso Unificado')->toContain('ainda não confirmados')->toContain('R$ 14.950,78')
+        ->and($msg->prioritario)->toBeFalse();
+});
+
+it('não avisa "a confirmar" para quem desligou a opção, nem quando o teto fica abaixo do mínimo', function () {
+    $semSalario = ['nome' => 'Vários cargos', 'salario_base' => null, 'remuneracao_total' => null, 'salario_estimado' => true,
+        'salario_desconhecido' => false, 'salario_min' => 150000];
+
+    $profile = $this->user->filterProfiles()->firstOrFail();
+    $profile->update(['criteria' => [...$profile->filter_criteria->toArray(), 'incluir_a_confirmar' => false]]);
+    alertEvent(alertConcurso([...$semSalario, 'salario_max' => 1495078]), ConcursoEventType::Descoberto);
+    dispatchAlerts();
+    expect($this->sender->sent)->toBe([]);
+
+    $profile->update(['criteria' => [...$profile->filter_criteria->toArray(), 'incluir_a_confirmar' => true]]);
+    alertEvent(alertConcurso([...$semSalario, 'salario_max' => 250000]), ConcursoEventType::Descoberto); // teto abaixo do mínimo
+    dispatchAlerts();
+    expect($this->sender->sent)->toBe([]);
+});
+
 it('avisa alteração relevante só em concurso favoritado', function () {
     $c = alertConcurso();
     alertEvent($c, ConcursoEventType::DatasInscricaoAlteradas, ['de' => ['fim' => '2026-11-20'], 'para' => ['fim' => '2026-11-30']]);
