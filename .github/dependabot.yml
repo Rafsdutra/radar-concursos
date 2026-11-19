@@ -23,6 +23,10 @@ updates:
         update-types: [version-update:semver-major]
       - dependency-name: "@primeuix/themes"
         update-types: [version-update:semver-major]
+      # TypeScript 7 ainda não é aceito pelo typescript-eslint (peer typescript < 7): npm ERESOLVE
+      # no PR #9. Reavaliar quando o typescript-eslint suportar o 7.
+      - dependency-name: typescript
+        update-types: [version-update:semver-major]
     groups:
       dev:
         dependency-type: development
