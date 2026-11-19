@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1.7
 # Imagem única usada por app (php-fpm), horizon, scheduler e reverb.
-FROM php:8.4-fpm-bookworm AS base
+FROM php:8.5-fpm-bookworm AS base
 
 ARG UID=1000
 ARG GID=1000
