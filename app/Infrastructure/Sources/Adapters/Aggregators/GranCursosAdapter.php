@@ -54,6 +54,12 @@ class GranCursosAdapter extends AbstractHtmlAdapter
         'sao paulo' => 'SP', 'sergipe' => 'SE', 'tocantins' => 'TO',
     ];
 
+    /**
+     * Manchetes de produto ou evento do próprio blog que vêm com etiqueta de situação ("Concurso CFS 2:
+     * participe da Revisão de Véspera") e programas que não são concurso público (residência com bolsa).
+     */
+    private const string NOT_A_CONTEST = '/revisao de vespera|aulao|simulado|maratona|webinar|\blive\b|gabarito comentado|participe d|curso gratuito|desconto|black friday|residencia|bolsa de/';
+
     /** Seções da matéria que falam de outro concurso. */
     private const string PREVIOUS = '/ultimo concurso|concurso anterior|edital anterior|ultimo edital/';
 
@@ -87,8 +93,9 @@ class GranCursosAdapter extends AbstractHtmlAdapter
         $feed->filterXPath('//channel/item')->each(function (Crawler $node) use (&$items, $ufs): void {
             $categories = $node->filterXPath('descendant::category')->each(static fn(Crawler $c) => TextNormalizer::normalize($c->text()));
             $status = array_values(array_intersect($categories, array_keys(self::STATUS)));
-            if ($status === []) {
-                return; // dica, matéria de carreira: não é um concurso
+            $title = trim($node->filterXPath('descendant::title')->text(''));
+            if ($status === [] || preg_match(self::NOT_A_CONTEST, TextNormalizer::normalize($title))) {
+                return; // dica, matéria de carreira, curso ou evento: não é um concurso
             }
             $estados = array_values(array_filter(array_map(static fn(string $c) => self::UFS[$c] ?? null, $categories)));
             $nacional = in_array('nacional', $categories, true);
@@ -100,7 +107,7 @@ class GranCursosAdapter extends AbstractHtmlAdapter
             $url = trim($node->filterXPath('descendant::link')->text(''));
             $items[] = new RawItem(
                 url: $url,
-                title: trim($node->filterXPath('descendant::title')->text('')),
+                title: $title,
                 externalId: trim((string) parse_url($url, PHP_URL_PATH), '/'),
                 uf: $uf,
                 meta: ['situacao' => $status[0], 'publicado' => trim($node->filterXPath('descendant::pubDate')->text(''))],

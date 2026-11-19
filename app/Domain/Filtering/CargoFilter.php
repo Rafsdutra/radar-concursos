@@ -82,6 +82,18 @@ final class CargoFilter
     }
 
     /**
+     * Cargo "a confirmar" que vale um alerta: há algum salário conhecido (base, total ou o teto da faixa
+     * do concurso — o filtro já reprova quando ele fica abaixo do mínimo), ou o perfil não pede salário
+     * mínimo para ele. Sem nenhum salário, a notícia é vaga demais para avisar (fica só na listagem).
+     */
+    public static function alertaAConfirmar(CargoFacts $cargo, FilterCriteria $criteria): bool
+    {
+        return ! self::aplicaSalarioMinimo($cargo, $criteria)
+            || $cargo->salarioBase !== null || $cargo->remuneracaoTotal !== null
+            || $cargo->salarioMin !== null || $cargo->salarioMax !== null;
+    }
+
+    /**
      * Valor que o filtro compara com o mínimo, conforme o campo e o modo de faixa escolhidos.
      * Null quando o salário do cargo não é conhecido (valores estimados pela faixa do concurso não contam).
      */

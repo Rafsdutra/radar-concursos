@@ -38,12 +38,12 @@ final class EloquentDuplicateCandidateFinder implements DuplicateCandidateFinder
             ->select('concursos.*', 'orgaos.nome_normalizado as orgao_key', DB::raw('similarity(orgaos.nome_normalizado, ?) as orgao_sim'))
             ->addBinding($orgaoKey, 'select')
             ->join('orgaos', 'orgaos.id', '=', 'concursos.orgao_id')
-            ->where(function ($q) use ($orgaoKey, $dataProva, $salarioFaixaMax): void {
+            ->where(function ($q) use ($orgaoKey, $dataProva): void {
                 $q->whereRaw('similarity(orgaos.nome_normalizado, ?) >= ?', [$orgaoKey, DuplicatePolicy::MIN_ORGAO_SIMILARITY]);
-                if ($dataProva !== null && $salarioFaixaMax !== null) {
-                    // Assinatura: mesma prova e mesmo teto, com o órgão escrito de outro jeito.
-                    $q->orWhere(fn($s) => $s->whereDate('concursos.data_prova', $dataProva->toDateString())
-                        ->where('concursos.salario_faixa_max', $salarioFaixaMax));
+                if ($dataProva !== null) {
+                    // Assinatura (com o órgão escrito de outro jeito): mesma prova na mesma UF; teto ou
+                    // número do edital iguais são conferidos pela DuplicatePolicy.
+                    $q->orWhereDate('concursos.data_prova', $dataProva->toDateString());
                 }
             })
             ->when($uf !== null, fn($q) => $q->where('concursos.uf', $uf), fn($q) => $q->whereNull('concursos.uf'))

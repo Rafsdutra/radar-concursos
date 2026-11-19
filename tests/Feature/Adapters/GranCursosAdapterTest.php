@@ -20,11 +20,14 @@ it('lê o feed: só notícias de concurso (com etiqueta de situação), do estad
     $items = $this->adapter->parseListing(fixtureContents('html/gran_feed.xml'), ['PR', 'SC', 'RS', 'MA']);
     $titulos = array_map(fn(RawItem $i) => $i->title, $items);
 
-    expect($items)->toHaveCount(8)
+    expect($items)->toHaveCount(6)
         ->and($titulos)->toContain('Concurso Seduc MA oferta 2.170 vagas + CR; R$ 3,8 mil!')
         ->and($titulos)->toContain('Concurso Unificado Maranhão: 2.263 vagas; até R$ 14,9 mil!')
         // Matéria de carreira, sem etiqueta de situação, e concurso de outro estado ficam de fora.
         ->and($titulos)->not->toContain('Concursos MS: projeto prevê mudanças nas carreiras!')
+        // Produto do blog e programa que não é concurso público, mesmo com etiqueta de situação.
+        ->and($titulos)->not->toContain('Concurso CFS 2: participe da Revisão de Véspera em 21/11')
+        ->and($titulos)->not->toContain('Residência Hospital de Amor de Barretos 2027: bolsa de R$ 4 mil')
         ->and(collect($items)->firstWhere('title', 'Concurso Metrô DF: AUTORIZADO. 224 vagas + 672 CR; iniciais de até R$ 30 mil'))->toBeNull()
         ->and(collect($items)->pluck('uf')->unique()->sort()->values()->all())->toBe([null, 'MA', 'PR', 'SC']);
 });

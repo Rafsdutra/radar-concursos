@@ -41,9 +41,9 @@ final class DuplicatePolicy
 
     public function score(IncomingConcurso $in, DuplicateCandidate $c): ?float
     {
-        // Mesma data de prova e mesmo teto salarial (na mesma UF, que a busca já garante): é o mesmo
-        // concurso mesmo com o órgão escrito de outro jeito ("SEAD MA" × "Secretaria de Estado da
-        // Administração"). Os vetos abaixo continuam valendo.
+        // Mesma data de prova e mesmo teto salarial ou edital (na mesma UF, que a busca já garante): é
+        // o mesmo concurso mesmo com o órgão escrito de outro jeito ("SEAD MA" × "Secretaria de Estado
+        // da Administração" × "Unificado Maranhão"). Os vetos abaixo continuam valendo.
         $signature = self::sameSignature($in, $c);
         if ($c->tipo !== $in->tipo || ($c->orgaoSimilarity < self::MIN_ORGAO_SIMILARITY && ! $signature)) {
             return null;
@@ -98,9 +98,18 @@ final class DuplicatePolicy
         return $score;
     }
 
+    /**
+     * Mesma data de prova e, além dela, o mesmo teto salarial ou o mesmo número de edital (o teto
+     * nem sempre bate: uma fonte escreve "até R$ 14,9 mil", outra R$ 14.950,78).
+     */
     public static function sameSignature(IncomingConcurso $in, DuplicateCandidate $c): bool
     {
-        return $in->dataProva !== null && $c->dataProva !== null && $in->dataProva->isSameDay($c->dataProva)
-            && $in->salarioFaixaMax !== null && $in->salarioFaixaMax === $c->salarioFaixaMax;
+        if ($in->dataProva === null || $c->dataProva === null || ! $in->dataProva->isSameDay($c->dataProva)) {
+            return false;
+        }
+        $edital = Fingerprint::normalizeEdital($in->numeroEdital);
+
+        return ($in->salarioFaixaMax !== null && $in->salarioFaixaMax === $c->salarioFaixaMax)
+            || ($edital !== null && $edital === Fingerprint::normalizeEdital($c->numeroEdital));
     }
 }

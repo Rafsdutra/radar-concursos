@@ -154,6 +154,18 @@ it('não avisa "a confirmar" para quem desligou a opção, nem quando o teto fic
     expect($this->sender->sent)->toBe([]);
 });
 
+it('não avisa "a confirmar" sem nenhum salário conhecido: notícia vaga fica só na listagem', function () {
+    // Concurso Bacen: "banca definida; edital até 30 de dezembro" — nenhum valor de salário.
+    $c = alertConcurso(['nome' => 'Analista', 'salario_base' => null, 'remuneracao_total' => null, 'salario_min' => null,
+        'salario_max' => null, 'salario_estimado' => false, 'salario_desconhecido' => true]);
+    expect($c->has_a_confirmar)->toBeTrue();
+    alertEvent($c, ConcursoEventType::Descoberto);
+
+    dispatchAlerts();
+
+    expect($this->sender->sent)->toBe([]);
+});
+
 it('avisa alteração relevante só em concurso favoritado', function () {
     $c = alertConcurso();
     alertEvent($c, ConcursoEventType::DatasInscricaoAlteradas, ['de' => ['fim' => '2026-11-20'], 'para' => ['fim' => '2026-11-30']]);

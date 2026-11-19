@@ -52,10 +52,11 @@ final readonly class AlertAudience
                 }
                 $criteria = $profile->filter_criteria;
                 foreach ($concurso->cargos as $cargo) {
-                    $result = $this->filter->evaluate(FilterFacts::cargo($cargo), $concursoFacts, $criteria);
+                    $facts = FilterFacts::cargo($cargo);
+                    $result = $this->filter->evaluate($facts, $concursoFacts, $criteria);
                     if ($result === FilterResult::Match) {
                         $cargos[$cargo->id] = $cargo;
-                    } elseif ($result === FilterResult::AConfirmar) {
+                    } elseif ($result === FilterResult::AConfirmar && CargoFilter::alertaAConfirmar($facts, $criteria)) {
                         $aConfirmar[$cargo->id] = $cargo;
                     }
                 }

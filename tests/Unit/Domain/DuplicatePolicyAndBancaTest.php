@@ -66,6 +66,17 @@ it('órgão escrito de outro jeito casa pela assinatura: mesma prova e mesmo tet
     expect($this->policy->best($incoming, [$mesmo])?->concursoId)->toBe(1);
 });
 
+it('a assinatura também vale com a mesma prova e o mesmo edital, quando o teto não bate', function () {
+    // Gran Cursos leu "até R$ 14,9 mil" como faixa; o PCI tinha R$ 14.950,78.
+    $prova = CarbonImmutable::parse('2027-04-04');
+    $incoming = new IncomingConcurso('concurso_publico', '01/2026', orgaoKey: 'unificado maranhao', dataProva: $prova, salarioFaixaMax: 163176);
+    $mesmo = new DuplicateCandidate(1, 0.1, 'concurso_publico', '1/2026', orgaoKey: 'secretaria de estado da administracao', dataProva: $prova, salarioFaixaMax: 1495078);
+    $semEdital = new DuplicateCandidate(2, 0.1, 'concurso_publico', null, orgaoKey: 'secretaria de estado da educacao', dataProva: $prova, salarioFaixaMax: 383625);
+
+    expect($this->policy->best($incoming, [$mesmo])?->concursoId)->toBe(1)
+        ->and($this->policy->best($incoming, [$semEdital]))->toBeNull();
+});
+
 it('sem a assinatura completa, órgão pouco parecido não casa; e os vetos continuam valendo', function () {
     $prova = CarbonImmutable::parse('2027-04-04');
     $incoming = new IncomingConcurso('concurso_publico', '01/2026', orgaoKey: 'sead', dataProva: $prova, salarioFaixaMax: 1495078);
