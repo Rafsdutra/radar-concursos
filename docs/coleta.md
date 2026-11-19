@@ -10,6 +10,11 @@
 | Concursos no Brasil | agregador | inclui previstos e federais com vagas na UF |
 | Gran Cursos (blog) | agregador | feed RSS filtrado pela categoria de estado e pela etiqueta de situação; cargos, vagas e salários das tabelas da matéria (as do concurso anterior ficam de fora) |
 | Querido Diário | diário oficial | API v1 (`api.queridodiario.org.br`); cobertura parcial registrada por coleta; registros com baixa confiança |
+| Diário Oficial da União | diário oficial | INLabs, o canal oficial de dados abertos do DOU (o site `in.gov.br` proíbe robôs): zips de XML das Seções 1 e 3 (e extras), um por dia, baixados uma vez com conta gratuita (`INLABS_EMAIL`/`INLABS_PASSWORD`). Entram editais de abertura e portarias de autorização de órgãos de PR/SC/RS/MA ou nacionais (`FederalUfLocator`); nasce desativada até a conta ser configurada |
+| Diário Oficial do RS | diário oficial | API pública do site (`doe-backend.pro.rs.gov.br`): busca por termo e período, texto completo e órgão de cada matéria |
+| Diário Oficial do MA | diário oficial | busca do site (trechos com edição e página) + PDF da edição, baixado uma vez por coleta; só as páginas com trecho são lidas |
+| Diário Oficial do PR (DIOE) | diário oficial | busca da plataforma nova (Elasticsearch) + PDF da página (o texto da busca mistura as colunas) |
+| Diário Oficial de SC | diário oficial | sem busca pública: lista de edições + PDF de cada edição (~6 MB), baixado uma vez e lido página a página |
 | JC Concursos | — | desativada: páginas atrás de desafio anti-bot (Cloudflare) |
 | Objetiva Concursos | banca (RS) | listagem de inscrições abertas/em andamento; editais em PDF (anexos-r2.selecao.net.br) |
 | Fundação La Salle | banca (RS) | listagem pela API REST do WordPress; só concursos modificados nos últimos 150 dias |

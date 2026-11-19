@@ -108,6 +108,70 @@ class PoliteHttpClient
         return new HttpResult($fullUrl, $response->status(), $body, $contentType, $hash, $path);
     }
 
+    /**
+     * POST de formulário (login em serviços que exigem conta, como o INLabs). Respeita robots.txt e o
+     * rate limit; não grava no RawStore. Devolve os cookies da resposta.
+     *
+     * @param  array<string, string>  $form
+     *
+     * @throws SourceException
+     */
+    public function postForm(string $url, array $form): HttpResult
+    {
+        $host = $this->assertAllowed($url);
+        $response = $this->throttled($host, fn() => $this->send($url, ['Accept-Language' => 'pt-BR,pt;q=0.9'], $form));
+
+        if ($this->isBotChallenge($response)) {
+            throw new BlockedByBotProtectionException("{$host} respondeu com desafio anti-bot (HTTP {$response->status()})");
+        }
+        if ($response->serverError() || $response->clientError()) {
+            throw new SourceException("HTTP {$response->status()} em {$url}");
+        }
+
+        $cookies = [];
+        foreach ($response->cookies()->toArray() as $cookie) {
+            $cookies[(string) $cookie['Name']] = (string) $cookie['Value'];
+        }
+
+        return new HttpResult($url, $response->status(), $response->body(), $response->header('Content-Type') ?: null, hash('sha256', $response->body()), null, cookies: $cookies);
+    }
+
+    /**
+     * Download de arquivo binário (zip, PDF) sem conversão de charset e sem gravar no RawStore
+     * (arquivos grandes, baixados uma vez). 404 = arquivo ainda não publicado → null.
+     *
+     * @param  array<string, string>  $headers
+     *
+     * @throws SourceException
+     */
+    public function download(string $url, array $headers = [], ?int $timeout = null): ?HttpResult
+    {
+        $host = $this->assertAllowed($url);
+        $response = $this->throttled($host, fn() => $this->send($url, $headers, timeout: $timeout));
+
+        if ($response->status() === 404) {
+            return null;
+        }
+        if ($this->isBotChallenge($response)) {
+            throw new BlockedByBotProtectionException("{$host} respondeu com desafio anti-bot (HTTP {$response->status()})");
+        }
+        if (! $response->successful()) {
+            throw new SourceException("HTTP {$response->status()} em {$url}");
+        }
+
+        return new HttpResult($url, $response->status(), $response->body(), $response->header('Content-Type') ?: null, hash('sha256', $response->body()), null);
+    }
+
+    /** @return string o host, se o robots.txt permitir a URL */
+    private function assertAllowed(string $url): string
+    {
+        if (! $this->robotsFor($url)->isAllowed($url)) {
+            throw new RobotsDisallowedException("robots.txt proíbe a coleta de {$url}");
+        }
+
+        return (string) parse_url($url, PHP_URL_HOST);
+    }
+
     public function robotsFor(string $url): RobotsTxt
     {
         $scheme = (string) (parse_url($url, PHP_URL_SCHEME) ?: 'https');
@@ -131,12 +195,15 @@ class PoliteHttpClient
         return $content === '' ? RobotsTxt::allowAll() : RobotsTxt::parse($content, $this->userAgent());
     }
 
-    /** @param  array<string, string>  $headers */
-    private function send(string $url, array $headers): Response
+    /**
+     * @param  array<string, string>  $headers
+     * @param  array<string, string>|null  $form  corpo application/x-www-form-urlencoded (POST)
+     */
+    private function send(string $url, array $headers, ?array $form = null, ?int $timeout = null): Response
     {
-        return Http::withUserAgent($this->userAgent())
+        $request = Http::withUserAgent($this->userAgent())
             ->withHeaders($headers)
-            ->timeout($this->settings->timeoutSeconds)
+            ->timeout($timeout ?? $this->settings->timeoutSeconds)
             ->connectTimeout(10)
             ->retry(
                 $this->settings->retries,
@@ -145,8 +212,9 @@ class PoliteHttpClient
                 fn(?Throwable $e) => $e instanceof ConnectionException
                     || ($e instanceof RequestException && ($e->response->status() === 429 || $e->response->serverError())),
                 throw: false,
-            )
-            ->get($url);
+            );
+
+        return $form === null ? $request->get($url) : $request->asForm()->post($url, $form);
     }
 
     /**

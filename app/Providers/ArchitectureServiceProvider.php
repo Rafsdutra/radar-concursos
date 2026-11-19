@@ -56,6 +56,7 @@ use App\Infrastructure\Persistence\SettingsInterestCriteriaRepository;
 use App\Infrastructure\Persistence\SettingsLlmSwitch;
 use App\Infrastructure\Queue\QueueJobScheduler;
 use App\Infrastructure\Sources\AdapterFactory;
+use App\Infrastructure\Sources\Http\InlabsSettings;
 use App\Infrastructure\Sources\Http\RawStore;
 use App\Infrastructure\Sources\Http\ScraperSettings;
 use App\Infrastructure\Support\CacheMutex;
@@ -188,6 +189,7 @@ final class ArchitectureServiceProvider extends ServiceProvider
             ->give(fn(Application $app) => (bool) $app->make(Config::class)->get('radar.llm.enabled', false));
 
         $this->app->bind(ScraperSettings::class, fn(Application $app) => ScraperSettings::fromArray((array) $app->make(Config::class)->get('radar.scraper', [])));
+        $this->app->bind(InlabsSettings::class, fn(Application $app) => InlabsSettings::fromArray((array) $app->make(Config::class)->get('radar.inlabs', [])));
 
         $this->app->bind(RawStore::class, fn(Application $app) => new RawStore((string) $app->make(Config::class)->get('radar.scraper.raw_disk', 'local')));
     }

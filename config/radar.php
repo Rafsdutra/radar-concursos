@@ -22,6 +22,12 @@ return [
         'raw_disk' => env('SCRAPER_RAW_DISK', 'local'),
     ],
 
+    // INLabs (Imprensa Nacional): download gratuito do DOU em XML, com conta própria.
+    'inlabs' => [
+        'email' => env('INLABS_EMAIL'),
+        'password' => env('INLABS_PASSWORD'),
+    ],
+
     'health' => [
         // Sem sucesso há mais de N horas → alerta ao admin
         'max_hours_without_success' => (int) env('SOURCE_MAX_HOURS_WITHOUT_SUCCESS', 24),

@@ -63,6 +63,25 @@ final readonly class DocumentTextReader implements DocumentTextExtractor
         }
     }
 
+    /**
+     * Texto de um intervalo de páginas, na ordem de leitura (sem -layout: as colunas do diário
+     * oficial saem uma depois da outra). Páginas separadas por "\f".
+     */
+    public function pdfPages(string $bytes, int $first, int $last): string
+    {
+        $tmp = sys_get_temp_dir() . '/diario-' . bin2hex(random_bytes(12)) . '.pdf';
+        file_put_contents($tmp, $bytes);
+        try {
+            $process = new Process(['pdftotext', '-enc', 'UTF-8', '-f', (string) $first, '-l', (string) $last, $tmp, '-']);
+            $process->setTimeout(120);
+            $process->run();
+
+            return $process->isSuccessful() ? $process->getOutput() : '';
+        } finally {
+            @unlink($tmp);
+        }
+    }
+
     private function html(string $html): string
     {
         $crawler = new Crawler($html);

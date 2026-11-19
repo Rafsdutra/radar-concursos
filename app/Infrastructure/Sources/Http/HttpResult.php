@@ -14,6 +14,8 @@ final readonly class HttpResult
         public string $hash,
         public ?string $path,
         public bool $notModified = false,
+        /** @var array<string, string> */
+        public array $cookies = [],
     ) {}
 
     /** @return array<mixed> */

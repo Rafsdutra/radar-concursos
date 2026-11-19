@@ -96,6 +96,102 @@
     }
   },
   {
+    "slug": "dou",
+    "nome": "Diário Oficial da União (INLabs)",
+    "tipo": "diario_oficial",
+    "adapter_class": "App\\Infrastructure\\Sources\\Adapters\\DiarioOficialUniaoAdapter",
+    "base_url": "https://inlabs.in.gov.br",
+    "prioridade": 30,
+    "ativa": false,
+    "disabled_reason": "Aguardando a conta do INLabs (INLABS_EMAIL/INLABS_PASSWORD no .env).",
+    "verificacao": "2026-11-19: www.in.gov.br proíbe robôs (robots.txt Disallow: /), por isso o site não é lido. O INLabs é o canal oficial de download automatizado do DOU (script oficial em github.com/Imprensa-Nacional/inlabs) e não tem robots.txt.",
+    "config": {
+      "ufs": [
+        "PR",
+        "SC",
+        "RS",
+        "MA"
+      ],
+      "secoes": [
+        "DO1",
+        "DO3",
+        "DO1E",
+        "DO3E"
+      ],
+      "dias_retroativos": 1
+    }
+  },
+  {
+    "slug": "doe-rs",
+    "nome": "Diário Oficial do RS",
+    "tipo": "diario_oficial",
+    "adapter_class": "App\\Infrastructure\\Sources\\Adapters\\DiariosEstaduais\\DiarioOficialRsAdapter",
+    "base_url": "https://www.diariooficial.rs.gov.br",
+    "prioridade": 30,
+    "ativa": true,
+    "verificacao": "2026-11-19: o site (SPA) e a API doe-backend.pro.rs.gov.br não têm robots.txt; API pública usada pelo próprio site.",
+    "config": {
+      "termos": [
+        "concurso",
+        "processo seletivo"
+      ],
+      "dias_retroativos": 2
+    }
+  },
+  {
+    "slug": "doe-ma",
+    "nome": "Diário Oficial do MA",
+    "tipo": "diario_oficial",
+    "adapter_class": "App\\Infrastructure\\Sources\\Adapters\\DiariosEstaduais\\DiarioOficialMaAdapter",
+    "base_url": "https://www.diariooficial.ma.gov.br",
+    "prioridade": 30,
+    "ativa": true,
+    "verificacao": "2026-11-19: robots.txt inexistente (404); busca (ajax.busca.php) e PDFs (download.php) públicos.",
+    "config": {
+      "termos": [
+        "abertura de inscrições",
+        "concurso público",
+        "processo seletivo simplificado"
+      ],
+      "cadernos": [
+        "EXECUTIVO"
+      ],
+      "dias_retroativos": 2
+    }
+  },
+  {
+    "slug": "doe-pr",
+    "nome": "Diário Oficial do PR (DIOE)",
+    "tipo": "diario_oficial",
+    "adapter_class": "App\\Infrastructure\\Sources\\Adapters\\DiariosEstaduais\\DiarioOficialPrAdapter",
+    "base_url": "https://www.dioe.pr.gov.br",
+    "prioridade": 30,
+    "ativa": true,
+    "verificacao": "2026-11-19: robots.txt inexistente (404); busca (busca/busca/buscar) e PDF por página públicos.",
+    "config": {
+      "termos": [
+        "concurso público",
+        "teste seletivo",
+        "processo seletivo",
+        "abertura de inscrições"
+      ],
+      "dias_retroativos": 2
+    }
+  },
+  {
+    "slug": "doe-sc",
+    "nome": "Diário Oficial de SC",
+    "tipo": "diario_oficial",
+    "adapter_class": "App\\Infrastructure\\Sources\\Adapters\\DiariosEstaduais\\DiarioOficialScAdapter",
+    "base_url": "https://portal.doe.sea.sc.gov.br",
+    "prioridade": 30,
+    "ativa": true,
+    "verificacao": "2026-11-19: /robots.txt redireciona para a página inicial (sem regras); lista de edições (apis/jornal) e PDFs (repositorio) públicos.",
+    "config": {
+      "dias_retroativos": 1
+    }
+  },
+  {
     "slug": "manual",
     "nome": "Cadastro manual",
     "tipo": "manual",
