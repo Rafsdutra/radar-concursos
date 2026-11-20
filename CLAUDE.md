@@ -45,7 +45,10 @@ Especificação completa: `docs/especificacao.md` (entrega em fases; Fases 1 a 6
 ## E2E e deploy
 - E2E: `npm run build && npm run test:e2e` (Playwright sobe o container `radar-e2e` na porta 8001 com o
   banco `radar_e2e`). Use `php -S` com o router do Laravel, não `artisan serve` (que não repassa DB_DATABASE).
-- Produção: `docker-compose.prod.yml` (Caddy + imagens `prod`/`web`); `scripts/deploy.sh` para atualizar.
+- Produção: `docker-compose.prod.yml` (Caddy + imagens `prod`/`web`). Deploy automático: push na `main` que
+  passa no CI roda o job `deploy` (envia para o `radar.git` da VM e roda `scripts/deploy.sh`). Não faça
+  `git push producao` + `deploy.sh` à mão junto com um push na `main`: os dois deploys correm ao mesmo tempo.
+  O portão da chave do CI (`scripts/ci-ssh-gate.sh`) fica instalado em `~/bin/radar-ci-gate` na VM; mudou, reinstale.
 - UI em PrimeVue 4 (MIT) com `@primeuix/themes` 2.x. Não atualizar para o PrimeVue 5: ele traz verificação de
   licença paga (`@primeui/license-manager`, aviso "Invalid PrimeUI License").
 

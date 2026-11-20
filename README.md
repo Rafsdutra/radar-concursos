@@ -106,7 +106,8 @@ flowchart LR
 - **Análise estática por camada:** Larastan nível 6 no app, 8 na `Application` e 10 (o máximo) no `Domain`;
   estilo PER-CS (Pint) com `strict_types` obrigatório, ESLint, Prettier e `vue-tsc`.
 - **Segurança das dependências:** `composer audit` e `npm audit` no CI, atualizações pelo Dependabot.
-- **CI** no GitHub Actions roda tudo a cada push.
+- **CI/CD** no GitHub Actions: roda tudo a cada push e, na `main`, faz o deploy em produção quando tudo passa
+  (a chave do CI só consegue enviar o código e rodar o deploy).
 
 ## Rodando localmente
 
@@ -135,7 +136,7 @@ App em http://localhost:8000 · e-mails no Mailpit (http://localhost:8025). Deta
 | [Avaliação da leitura](docs/avaliacao.md) | regras × IA × conciliado contra gabarito: método, resultado e limitações |
 | [Funcionalidades](docs/funcionalidades.md) | dashboard, filtros, calendário, revisão e alertas |
 | [Desenvolvimento](docs/desenvolvimento.md) | ambiente, testes, E2E, performance |
-| [Deploy e operação](docs/deploy.md) | produção com Docker, Oracle Cloud gratuita, backups, push |
+| [Deploy e operação](docs/deploy.md) | produção com Docker, Oracle Cloud gratuita, deploy automático pelo CI, backups, push |
 | [Especificação](docs/especificacao.md) | especificação original, entregue em 6 fases |
 
 ## Como foi feito

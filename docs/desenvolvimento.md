@@ -53,7 +53,8 @@ recriado e semeado pelo `E2eSeeder` a cada execução (usuário `e2e@radar.test`
 notificação, revisão (admin) e a navegação no celular (Pixel 7). Em um banco criado antes desta fase:
 `docker compose exec postgres createdb -U radar radar_e2e`.
 
-O CI (`.github/workflows/ci.yml`) roda tudo isso, o build do front e o E2E. Estilo: **PER-CS** (sucessor do
+O CI (`.github/workflows/ci.yml`) roda tudo isso, o build do front e o E2E; num push na `main` em que tudo
+passa, o job `deploy` publica em produção (ver [Deploy e operação](deploy.md)). Estilo: **PER-CS** (sucessor do
 PSR-12) via Pint, `declare(strict_types=1)` obrigatório; análise estática com Larastan nível 6.
 
 ## Performance
