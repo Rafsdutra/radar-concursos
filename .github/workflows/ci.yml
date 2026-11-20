@@ -7,7 +7,8 @@ on:
 
 concurrency:
   group: ci-${{ github.ref }}
-  cancel-in-progress: true
+  # Na main não cancela: um push novo não pode interromper um deploy no meio.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   backend:
@@ -171,3 +172,50 @@ jobs:
           name: playwright-report
           path: playwright-report/
           retention-days: 7
+
+  # Produção: só depois que tudo acima passou, em push na main. A chave do CI só pode enviar o
+  # código para o repositório do servidor e rodar o deploy (scripts/ci-ssh-gate.sh).
+  deploy:
+    name: Deploy (produção)
+    runs-on: ubuntu-latest
+    needs: [backend, frontend, e2e]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    environment:
+      name: production
+      url: https://radar-concursos.duckdns.org
+    concurrency:
+      group: deploy-production
+      cancel-in-progress: false
+    timeout-minutes: 30
+
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Chave SSH
+        env:
+          DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          DEPLOY_KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$DEPLOY_SSH_KEY" > ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/id_ed25519
+          printf '%s\n' "$DEPLOY_KNOWN_HOSTS" > ~/.ssh/known_hosts
+
+      - name: Enviar o código para o servidor
+        env:
+          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+        run: git push "ubuntu@${DEPLOY_HOST}:radar.git" "${GITHUB_SHA}:refs/heads/main"
+
+      - name: Deploy
+        env:
+          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+        run: ssh -o ServerAliveInterval=30 "ubuntu@${DEPLOY_HOST}" deploy
+
+      - name: Verificar o site
+        run: curl --fail --silent --show-error --retry 10 --retry-delay 6 --retry-all-errors -o /dev/null https://radar-concursos.duckdns.org/login
+
+      - name: Remover a chave
+        if: always()
+        run: rm -f ~/.ssh/id_ed25519

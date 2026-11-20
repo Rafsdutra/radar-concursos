@@ -86,8 +86,20 @@ O serviço `offsite` envia os dumps diários e mantém 30 dias no destino (qualq
 
 ### Atualizações e manutenção
 
-- Publicar: `git push producao main` no seu computador e `./scripts/deploy.sh` no servidor (pull, build,
-  migrate, sobe e reinicia os workers do Horizon).
+- Publicar: automático. Todo push na `main` que passa no CI (backend, frontend e E2E) roda o job
+  `deploy` (`.github/workflows/ci.yml`): envia o commit para o `radar.git` do servidor e roda o
+  `./scripts/deploy.sh` (pull, build, migrate, fontes novas do `sources.json`, sobe e reinicia os
+  workers do Horizon), depois confere se o site responde. Manual, se o CI estiver fora:
+  `git push producao main` no seu computador e `./scripts/deploy.sh` no servidor.
+- Deploy pelo CI, configuração (uma vez):
+  1. Gere uma chave só para o CI (`ssh-keygen -t ed25519 -N "" -C github-actions-deploy -f deploy_key`).
+  2. No servidor, instale o portão fora do repositório e autorize a chave só por ele:
+     `install -m 755 -D ~/radar/scripts/ci-ssh-gate.sh ~/bin/radar-ci-gate` e, em `~/.ssh/authorized_keys`,
+     `command="/home/ubuntu/bin/radar-ci-gate",restrict ssh-ed25519 AAAA... github-actions-deploy`.
+     Com isso a chave só consegue `git push` para `radar.git` e o comando `deploy`; sem shell nem túnel.
+  3. Segredos do repositório no GitHub: `DEPLOY_SSH_KEY` (a chave privada), `DEPLOY_HOST` (IP da VM) e
+     `DEPLOY_KNOWN_HOSTS` (`ssh-keyscan -t ed25519 IP_DA_VM`). Apague a chave privada local depois.
+  4. Mudou o `ci-ssh-gate.sh`? Reinstale no servidor (passo 2): o portão não se atualiza com o push.
 - Restaurar um backup: `pg_restore -h localhost -U radar -d radar --clean storage/backups/radar-AAAA-MM-DD.dump`
   (dentro do container `postgres`).
 - O DNS precisa apontar para a VM antes de subir o Caddy (ele emite o certificado na hora).
