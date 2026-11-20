@@ -53,3 +53,30 @@ it('pula a página que só cita o edital de abertura no meio de outro texto', fu
 
     $this->adapter->toConcurso($item, fixtureContents('text/doe_ma_20261118_p14.txt'));
 })->throws(SkipItemException::class);
+
+it('pula o resultado final que vem logo abaixo do título do seletivo', function () {
+    $item = collect(iterator_to_array($this->adapter->fetchListing(), false))->first();
+
+    // Página real: "PROCESSO SELETIVO SIMPLIFICADO / EDITAL 136/2026 / RESULTADO FINAL", ao lado de
+    // um texto do DETRAN que cita um "Edital de Abertura".
+    expect(fn() => $this->adapter->toConcurso($item, fixtureContents('text/doe_ma_20261117_p46.txt'), fixtureContents('text/doe_ma_20261117_p45.txt')))
+        ->toThrow(SkipItemException::class, 'RESULTADO FINAL');
+});
+
+it('junta o nome do órgão quebrado em duas linhas', function () {
+    $item = collect(iterator_to_array($this->adapter->fetchListing(), false))->first();
+    $text = implode("\n", [
+        'SECRETARIA DE ESTADO DE ADMINISTRAÇÃO',
+        'PENITENCIÁRIA',
+        'PROCESSO SELETIVO SIMPLIFICADO',
+        'EDITAL Nº 140/2026 DE ABERTURA DE INSCRIÇÕES',
+        'O Secretário de Estado da Administração Penitenciária torna pública a realização de processo seletivo simplificado.',
+        'As inscrições estarão abertas de 20/11/2026 a 30/11/2026.',
+    ]);
+
+    $raw = $this->adapter->toConcurso($item, $text);
+
+    expect($raw->orgaoNome)->toBe('Secretaria de Estado de Administração Penitenciária')
+        ->and($raw->titulo)->toBe('Processo seletivo — Secretaria de Estado de Administração Penitenciária')
+        ->and($raw->numeroEdital)->toBe('140/2026');
+});

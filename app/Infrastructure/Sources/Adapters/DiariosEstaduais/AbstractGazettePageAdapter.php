@@ -33,6 +33,9 @@ abstract class AbstractGazettePageAdapter implements SourceAdapter
 
     private const string ORGAO = '/^(SECRETARIA|POL[IÍ]CIA|CORPO DE BOMBEIROS|FUNDA[ÇC][ÃA]O|INSTITUTO|UNIVERSIDADE|AG[ÊE]NCIA|DEPARTAMENTO|COMPANHIA|EMPRESA|DEFENSORIA|PROCURADORIA|TRIBUNAL|ASSEMBLEIA|CONSELHO|HOSPITAL|CASA CIVIL|CASA MILITAR|ESCOLA|CENTRO|GABINETE|CONTROLADORIA|JUNTA|DETRAN|PARAN[ÁA]PREVID[ÊE]NCIA|SANEPAR|COPEL|AGERP|IMESC|UEMA|UEMASUL|UEL|UEM|UEPG|UNIOESTE|UNICENTRO|UENP|UNESPAR)\b[^a-z]{0,120}$/u';
 
+    /** Começo de outra publicação logo abaixo do órgão (não é continuação do nome). */
+    private const string OUTRA_PUBLICACAO = '/^(?:PORTARIA|EDITAL|AVISO|EXTRATO|RESOLU|DECRETO|TERMO|ATO\b|LEI\b|CONTRATO|PROCESSO|CONCURSO|RESULTADO|ANEXO|ERRATA|COMUNICADO|DESPACHO|INSTRU)/u';
+
     /** @param  array<string, mixed>  $config */
     public function __construct(
         protected readonly Source $source,
@@ -85,10 +88,21 @@ abstract class AbstractGazettePageAdapter implements SourceAdapter
                 }
             }
         }
+        // O que vem logo abaixo do título faz parte dele ("EDITAL 136/2026" / "RESULTADO FINAL").
+        $header = $titulo;
+        foreach (array_slice($lines, $start + 1, 3) as $next) {
+            if (preg_match('/\p{Ll}/u', $next) !== 1) {
+                $header .= ' ' . $next;
+            }
+        }
+        if (GazetteText::isNotAbertura($header)) {
+            throw new SkipItemException("Página do {$this->label()} com publicação que não é abertura: {$header}");
+        }
+
         $orgao = null;
         for ($i = $start - 1; $i >= max(0, $start - 25) && $orgao === null; $i--) {
             if (preg_match(self::ORGAO, $lines[$i]) === 1) {
-                $orgao = GazetteText::titleCase($lines[$i]);
+                $orgao = GazetteText::titleCase($this->orgaoComContinuacao($lines, $i, $start));
             }
         }
         $orgao ??= $this->defaultOrgao();
@@ -140,6 +154,28 @@ abstract class AbstractGazettePageAdapter implements SourceAdapter
         }
 
         return SourceHealth::ok(latencyMs: (int) ((microtime(true) - $start) * 1000));
+    }
+
+    /**
+     * Nome de órgão quebrado em linhas ("SECRETARIA DE ESTADO DE ADMINISTRAÇÃO" / "PENITENCIÁRIA"):
+     * junta as linhas seguintes em maiúsculas, sem números, que não começam outra publicação.
+     *
+     * @param  list<string>  $lines
+     */
+    private function orgaoComContinuacao(array $lines, int $i, int $limit): string
+    {
+        $orgao = $lines[$i];
+        for ($j = $i + 1; $j < min($limit, $i + 3); $j++) {
+            $next = $lines[$j];
+            if (mb_strlen($next) > 60 || preg_match('/[\p{Ll}\d]/u', $next) === 1
+                || preg_match(self::TITULO, $next) === 1 || preg_match(self::ORGAO, $next) === 1
+                || preg_match(self::OUTRA_PUBLICACAO, $next) === 1) {
+                break;
+            }
+            $orgao .= ' ' . $next;
+        }
+
+        return $orgao;
     }
 
     /** @return list<string> */
