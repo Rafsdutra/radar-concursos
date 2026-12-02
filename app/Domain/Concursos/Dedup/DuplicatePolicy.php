@@ -79,11 +79,7 @@ final class DuplicatePolicy
         }
 
         // Sobreposição de cargos (Jaccard). Sem cargos de um dos lados: neutro.
-        $identity = static fn(array $keys) => array_values(array_unique(array_map(
-            CargoName::identity(...),
-            array_filter($keys, static fn(string $k) => $k !== GenericCargo::KEY),
-        )));
-        [$existing, $incoming] = [$identity($c->cargoKeys), $identity($in->cargoKeys)];
+        [$existing, $incoming] = [self::cargoIdentities($c->cargoKeys), self::cargoIdentities($in->cargoKeys)];
         if ($existing === [] || $incoming === []) {
             $score += 0.15;
         } else {
@@ -106,6 +102,24 @@ final class DuplicatePolicy
      * Mesma data de prova e, além dela, o mesmo teto salarial ou o mesmo número de edital (o teto
      * nem sempre bate: uma fonte escreve "até R$ 14,9 mil", outra R$ 14.950,78).
      */
+    /**
+     * Cargos pela identidade (siglas por extenso), sem o genérico e sem repetidos.
+     *
+     * @param  list<string>  $keys
+     * @return list<string>
+     */
+    private static function cargoIdentities(array $keys): array
+    {
+        $out = [];
+        foreach ($keys as $key) {
+            if ($key !== GenericCargo::KEY) {
+                $out[CargoName::identity($key)] = true;
+            }
+        }
+
+        return array_map(strval(...), array_keys($out));
+    }
+
     public static function sameSignature(IncomingConcurso $in, DuplicateCandidate $c): bool
     {
         if ($in->dataProva === null || $c->dataProva === null || ! $in->dataProva->isSameDay($c->dataProva)) {

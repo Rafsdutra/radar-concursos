@@ -39,17 +39,24 @@ final readonly class MergeDuplicateCargos
         $found = [];
         foreach (array_filter($groups, static fn(array $ids) => count($ids) > 1) as $ids) {
             // O nome por extenso primeiro: é o que fica no empate.
+            /** @var list<Cargo> $cargos */
             $cargos = Cargo::query()->whereIn('id', $ids)->get()
-                ->sortByDesc(static fn(Cargo $c) => mb_strlen($c->nome))->values();
-            $found[] = ['concurso_id' => (int) $cargos[0]->concurso_id, 'nomes' => $cargos->pluck('nome')->all()];
+                ->sortByDesc(static fn(Cargo $c) => mb_strlen($c->nome))->values()->all();
+            $keep = array_shift($cargos);
+            if ($keep === null) {
+                continue;
+            }
+            $found[] = [
+                'concurso_id' => (int) $keep->concurso_id,
+                'nomes' => [$keep->nome, ...array_map(static fn(Cargo $c) => $c->nome, $cargos)],
+            ];
             if (! $apply) {
                 continue;
             }
 
-            $this->transactions->run(function () use ($cargos): void {
-                $concurso = Concurso::query()->findOrFail($cargos[0]->concurso_id);
-                $keep = $cargos[0];
-                foreach ($cargos->slice(1) as $other) {
+            $this->transactions->run(function () use ($keep, $cargos): void {
+                $concurso = Concurso::query()->findOrFail($keep->concurso_id);
+                foreach ($cargos as $other) {
                     $this->merger->merge($concurso, [$keep], [$other]);
                     // Se o outro venceu (autoridade maior), é ele que segue para a próxima fusão.
                     $keep = $keep->exists ? $keep : $other;
