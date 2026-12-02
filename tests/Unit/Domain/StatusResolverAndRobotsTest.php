@@ -20,6 +20,10 @@ it('deduz o status pelas datas', function (?S $hint, ?string $inicio, ?string $f
     'previsto sem datas' => [S::Previsto, null, null, null, S::Previsto],
     'suspenso vence datas' => [S::Suspenso, '2026-11-01', '2026-11-30', null, S::Suspenso],
     'sem nada' => [null, null, null, null, S::EditalPublicado],
+    // Notícia de resultado de concurso antigo: só a data da prova, que já passou.
+    'só prova, já passou' => [S::EditalPublicado, null, null, '2026-08-23', S::ProvasRealizadas],
+    'só prova, ainda vem' => [S::InscricoesEncerradas, null, null, '2026-12-06', S::InscricoesEncerradas],
+    'encerradas e notícia de resultado' => [S::ProvasRealizadas, '2026-09-01', '2026-10-01', null, S::ProvasRealizadas],
 ]);
 
 it('respeita robots.txt', function () {

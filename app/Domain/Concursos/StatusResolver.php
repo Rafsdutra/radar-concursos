@@ -28,7 +28,9 @@ final class StatusResolver
 
         if ($fim !== null) {
             if ($fim->lt($today)) {
-                return $prova !== null && $prova->lt($today) ? ConcursoStatus::ProvasRealizadas : ConcursoStatus::InscricoesEncerradas;
+                return ($prova !== null && $prova->lt($today)) || $hint === ConcursoStatus::ProvasRealizadas
+                    ? ConcursoStatus::ProvasRealizadas
+                    : ConcursoStatus::InscricoesEncerradas;
             }
 
             return $inicio !== null && $inicio->gt($today) ? ConcursoStatus::EditalPublicado : ConcursoStatus::InscricoesAbertas;
@@ -36,6 +38,11 @@ final class StatusResolver
 
         if ($inicio !== null) {
             return $inicio->gt($today) ? ConcursoStatus::EditalPublicado : ConcursoStatus::InscricoesAbertas;
+        }
+
+        // Sem datas de inscrição, mas a prova já passou (notícia de resultado de concurso antigo).
+        if ($prova !== null && $prova->lt($today)) {
+            return ConcursoStatus::ProvasRealizadas;
         }
 
         return $hint ?? ConcursoStatus::EditalPublicado;

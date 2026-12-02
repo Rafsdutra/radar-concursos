@@ -7,6 +7,7 @@ namespace App\Application\Collection\Pipeline;
 use App\Application\Collection\DTO\RawCargo;
 use App\Application\Collection\DTO\RawConcurso;
 use App\Application\Contracts\Geography;
+use App\Domain\Concursos\Cargos\NotACargo;
 use App\Domain\Concursos\Fingerprint;
 use App\Domain\Concursos\TitleSignals;
 use App\Domain\Enums\Esfera;
@@ -40,7 +41,10 @@ final readonly class ConcursoNormalizer
             poder: OrgaoClassifier::poder($orgaoNome),
             tipo: $tipo,
             fingerprint: self::fingerprint($orgaoKey, $uf, $tipo, $raw, $today),
-            cargoKeys: array_map(static fn(RawCargo $c) => TextNormalizer::normalize($c->nome), $raw->cargos),
+            cargoKeys: array_values(array_map(
+                static fn(RawCargo $c) => TextNormalizer::normalize($c->nome),
+                array_filter($raw->cargos, static fn(RawCargo $c) => ! NotACargo::matches($c->nome)),
+            )),
         );
     }
 

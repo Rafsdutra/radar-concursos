@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use App\Application\Collection\CheckSourceHealth;
 use App\Application\Concursos\MergeConcursos;
+use App\Application\Concursos\PruneInvalidCargos;
 use App\Application\Concursos\ReclassifyConcursos;
 use App\Application\Concursos\StatusRefresher;
 use App\Application\Documents\CollectLlmBatches;
@@ -145,6 +146,14 @@ Artisan::command('concursos:refresh-status', function (StatusRefresher $refreshe
 Artisan::command('concursos:reclassify', function (ReclassifyConcursos $reclassify) {
     $this->info($reclassify() . ' concurso(s) reclassificado(s).');
 })->purpose('Reaplica os critérios de interesse a todos os cargos (após mudar os critérios)');
+
+Artisan::command('cargos:prune-invalid {--apply : remove de fato (sem ela, só lista)}', function (PruneInvalidCargos $prune) {
+    $found = $prune((bool) $this->option('apply'));
+    foreach ($found as $f) {
+        $this->line("#{$f['concurso_id']}  {$f['nome']}");
+    }
+    $this->info(count($found) . ' cargo(s) inválido(s) ' . ($this->option('apply') ? 'removido(s).' : 'encontrado(s); rode com --apply para remover.'));
+})->purpose('Tira dos concursos os "cargos" que não são cargos (taxa, título de seção, frase da notícia)');
 
 Artisan::command('concursos:merge {keep : id do concurso que fica} {absorb : id do duplicado, que é apagado} {--force : não pede confirmação}', function (MergeConcursos $merge) {
     $show = function (string $label, int $id): void {

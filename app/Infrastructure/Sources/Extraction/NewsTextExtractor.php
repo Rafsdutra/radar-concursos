@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Infrastructure\Sources\Extraction;
 
 use App\Application\Collection\DTO\RawCargo;
+use App\Domain\Concursos\Cargos\NotACargo;
 use App\Domain\Enums\Escolaridade;
 use App\Domain\Enums\Formacao;
 use App\Domain\Normalization\EscolaridadeParser;
@@ -242,6 +243,9 @@ final class NewsTextExtractor
     /** Trechos que aparecem como "cargo" nas listas, mas não são (cotas, grupos, órgãos, editais...). */
     public static function isNoiseName(string $nome): bool
     {
+        if (NotACargo::matches($nome)) {
+            return true;
+        }
         $n = TextNormalizer::normalize($nome);
 
         return (bool) preg_match('/^(pcd|ppi|ac|cr|pr|sc|rs|ma|edital|anexo|lei|cadunico|enem|r)$/', $n)

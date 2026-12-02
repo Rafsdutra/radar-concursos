@@ -4,10 +4,12 @@ declare(strict_types=1);
 
 namespace App\Application\Collection\Pipeline;
 
+use App\Application\Collection\DTO\RawCargo;
 use App\Application\Collection\DTO\RawConcurso;
 use App\Application\Concursos\CargoMerger;
 use App\Domain\Concursos\Cargos\CargoListMerge;
 use App\Domain\Concursos\Cargos\GenericCargo;
+use App\Domain\Concursos\Cargos\NotACargo;
 use App\Domain\Enums\DataAuthority;
 use App\Domain\Enums\Escolaridade;
 use App\Domain\Normalization\EscolaridadeParser;
@@ -31,15 +33,17 @@ final class CargoSynchronizer
         $cargos = $concurso->cargos()->get()->keyBy('nome_normalizado');
         $placeholderKey = GenericCargo::KEY;
         $singleLevel = $this->singleLevel($raw->escolaridades);
+        // Taxas, títulos de seção e frases que as fontes listam como cargo ficam de fora.
+        $rawCargos = array_values(array_filter($raw->cargos, static fn(RawCargo $c) => ! NotACargo::matches($c->nome)));
 
-        if ($raw->cargos !== [] && $cargos->has($placeholderKey)) {
+        if ($rawCargos !== [] && $cargos->has($placeholderKey)) {
             $cargos->get($placeholderKey)?->delete();
             $cargos->forget($placeholderKey);
         }
 
         $acceptsNew = CargoListMerge::acceptsNew(CargoListMerge::listAuthority($cargos->map(CargoMerger::ref(...))), $authority);
 
-        foreach ($raw->cargos as $rc) {
+        foreach ($rawCargos as $rc) {
             $key = TextNormalizer::normalize($rc->nome);
             if (! $acceptsNew && ! $cargos->has($key)) {
                 continue;

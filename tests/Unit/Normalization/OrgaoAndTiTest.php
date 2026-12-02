@@ -81,4 +81,10 @@ it('lê sinais de status e tipo em manchetes', function (string $title, ?Concurs
     ['Ministério da Saúde define banca organizadora de próximo seletivo', ConcursoStatus::BancaDefinida, TitleSignals::TIPO_SELETIVO],
     ['Prefeitura de X suspende concurso', ConcursoStatus::Suspenso, TitleSignals::TIPO_CONCURSO],
     ['Prefeitura de Curitiba - PR retifica concursos públicos', ConcursoStatus::EditalPublicado, TitleSignals::TIPO_CONCURSO],
+    // Notícias de etapas depois da abertura: o concurso não é novo, só é novo para o radar.
+    ['Concurso Brusque SC: resultado final disponível!', ConcursoStatus::ProvasRealizadas, TitleSignals::TIPO_CONCURSO],
+    ['Concurso TJ PR Juiz: resultado final do certame é publicado!', ConcursoStatus::ProvasRealizadas, TitleSignals::TIPO_CONCURSO],
+    ['Prefeitura de X convoca aprovados do processo seletivo', ConcursoStatus::ProvasRealizadas, TitleSignals::TIPO_SELETIVO],
+    ['Concurso Curitiba PR: provas de nível superior domingo (6/12)!', ConcursoStatus::InscricoesEncerradas, TitleSignals::TIPO_CONCURSO],
+    ['Concurso PC MA: locais de prova divulgados', ConcursoStatus::InscricoesEncerradas, TitleSignals::TIPO_CONCURSO],
 ]);

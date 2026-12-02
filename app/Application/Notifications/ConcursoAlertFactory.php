@@ -28,9 +28,11 @@ final class ConcursoAlertFactory
 
         [$title, $body] = match ($type) {
             NotificationType::NovoConcurso => [
-                ($aConfirmar ? 'Novo concurso (a confirmar): ' : ($prioritario !== null ? "Novo concurso ({$prioritario}): " : 'Novo concurso: ')) . $orgao,
+                self::novoTitle($concurso->status, $aConfirmar ? 'a confirmar' : $prioritario) . ": {$orgao}",
                 $this->join([
-                    $aConfirmar ? $concurso->titulo : $this->cargosText($cargosCompativeis),
+                    // A manchete diz do que é a notícia (abertura, resultado, prova marcada...).
+                    self::manchete($event, $concurso),
+                    $aConfirmar ? null : $this->cargosText($cargosCompativeis),
                     $aConfirmar ? 'salário e formação dos cargos ainda não confirmados' : null,
                     $this->salario($cargosCompativeis),
                     $this->prazo($concurso->inscricao_fim),
@@ -97,6 +99,34 @@ final class ConcursoAlertFactory
             path: "/concursos/{$concurso->id}",
             concursoId: $concurso->id,
         );
+    }
+
+    /**
+     * Concurso que o radar acabou de descobrir: "novo" só se ainda dá para participar. Os que
+     * chegam por notícia de etapa posterior (resultado, prova marcada) dizem em que pé estão.
+     */
+    private static function novoTitle(?ConcursoStatus $status, ?string $tag): string
+    {
+        $base = match ($status) {
+            ConcursoStatus::Previsto => 'Concurso previsto',
+            ConcursoStatus::Autorizado => 'Concurso autorizado',
+            ConcursoStatus::BancaDefinida => 'Concurso com banca definida',
+            ConcursoStatus::InscricoesEncerradas => 'Concurso com inscrições encerradas',
+            ConcursoStatus::ProvasRealizadas, ConcursoStatus::Homologado => 'Concurso em andamento',
+            ConcursoStatus::Suspenso => 'Concurso suspenso',
+            ConcursoStatus::Cancelado => 'Concurso cancelado',
+            default => 'Novo concurso',
+        };
+
+        return $tag === null ? $base : "{$base} ({$tag})";
+    }
+
+    /** Manchete da notícia que trouxe o concurso (ou o título dele). */
+    private static function manchete(ConcursoEvent $event, Concurso $concurso): ?string
+    {
+        $titulo = trim((string) ($event->payload['titulo'] ?? '')) ?: $concurso->titulo;
+
+        return $titulo === '' ? null : $titulo;
     }
 
     /** @param  list<Cargo>  $cargos */

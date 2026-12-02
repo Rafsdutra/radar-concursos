@@ -88,6 +88,23 @@ it('alerta concurso novo compatível: sininho na hora, e-mail no resumo e push s
         ->and($e->fresh()->dispatched_at)->not->toBeNull();
 });
 
+it('diz em que pé está o concurso que o radar descobre por notícia de outra etapa', function (ConcursoStatus $status, string $title) {
+    // "Concurso Brusque SC: resultado final disponível!": o concurso é novo para o radar, não é uma abertura.
+    $c = alertConcurso([], ['status' => $status, 'titulo' => 'Concurso Brusque SC: resultado final disponível!']);
+    alertEvent($c, ConcursoEventType::Descoberto, ['titulo' => 'Concurso Brusque SC: resultado final disponível!']);
+
+    dispatchAlerts();
+
+    $msg = $this->sender->sent[0]['message'];
+    expect($msg->title)->toBe($title)
+        ->and($msg->body)->toStartWith('Concurso Brusque SC: resultado final disponível!');
+})->with([
+    'resultado' => [ConcursoStatus::ProvasRealizadas, 'Concurso em andamento (TI): Prefeitura de Curitiba'],
+    'prova marcada' => [ConcursoStatus::InscricoesEncerradas, 'Concurso com inscrições encerradas (TI): Prefeitura de Curitiba'],
+    'previsto' => [ConcursoStatus::Previsto, 'Concurso previsto (TI): Prefeitura de Curitiba'],
+    'aberto' => [ConcursoStatus::InscricoesAbertas, 'Novo concurso (TI): Prefeitura de Curitiba'],
+]);
+
 it('nunca entrega o mesmo evento duas vezes no mesmo canal', function () {
     $c = alertConcurso();
     $e = alertEvent($c, ConcursoEventType::Descoberto);

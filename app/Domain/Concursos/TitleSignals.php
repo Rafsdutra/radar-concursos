@@ -24,6 +24,10 @@ final class TitleSignals
             (bool) preg_match('/\bsuspen(de|so|sa|sao)\b|\bsuspens/', $t) => ConcursoStatus::Suspenso,
             (bool) preg_match('/\bcancel|\banula/', $t) => ConcursoStatus::Cancelado,
             (bool) preg_match('/\bhomolog/', $t) => ConcursoStatus::Homologado,
+            // Notícia de etapa posterior à prova: o concurso já existia, só é novo para o radar.
+            (bool) preg_match('/\bresultados?\b|\bgabaritos?\b|\baprovados\b|\bclassificad[oa]s\b|\bconvoca|\bnomea|\bposse\b/', $t) => ConcursoStatus::ProvasRealizadas,
+            // Prova marcada ("provas domingo", "local de prova"): inscrições já encerradas.
+            (bool) preg_match('/\bprovas?\b.{0,40}\b(domingo|sabado|amanha|hoje|nest[ea] (domingo|sabado|semana))\b|\blocais? (de|das) provas?\b|\bcartao (de )?confirmacao\b/', $t) => ConcursoStatus::InscricoesEncerradas,
             (bool) preg_match('/\b(define|escolhe|contrata|anuncia|confirma)\w* (a )?banca|banca (definida|escolhida|contratada|organizadora (e|foi) definida)/', $t) => ConcursoStatus::BancaDefinida,
             (bool) preg_match('/\bautoriza/', $t) => ConcursoStatus::Autorizado,
             (bool) preg_match('/\bcomissao|\bprevist|\bdever(a|ao)? (ter|abrir|lancar|publicar)|\bpode(ra|rao)? (ter|abrir)|\bsolicita|\bpedido|\bprepara|\bplaneja|\bem breve|\bproximo concurso|\bnovo concurso (deve|pode)/', $t) => ConcursoStatus::Previsto,

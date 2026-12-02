@@ -39,11 +39,13 @@ final readonly class StatusRefresher
 
         Concurso::query()
             ->whereIn('status', array_map(static fn(ConcursoStatus $s) => $s->value, self::TIME_DRIVEN))
-            ->where(fn($q) => $q->whereNotNull('inscricao_inicio')->orWhereNotNull('inscricao_fim'))
+            // Também os que só têm a data da prova (notícia de resultado): a prova passou, provas realizadas.
+            ->where(fn($q) => $q->whereNotNull('inscricao_inicio')->orWhereNotNull('inscricao_fim')->orWhereNotNull('data_prova'))
             ->chunkById(200, function ($concursos) use ($today, $now, &$count): void {
                 foreach ($concursos as $concurso) {
                     /** @var Concurso $concurso */
-                    $computed = StatusResolver::resolve(null, $concurso->inscricao_inicio, $concurso->inscricao_fim, $concurso->data_prova, $today);
+                    // O status atual é o palpite: sem datas de inscrição e com a prova por vir, ele fica.
+                    $computed = StatusResolver::resolve($concurso->status, $concurso->inscricao_inicio, $concurso->inscricao_fim, $concurso->data_prova, $today);
                     if ($computed === $concurso->status || ! $concurso->status->canTransitionTo($computed)) {
                         continue;
                     }

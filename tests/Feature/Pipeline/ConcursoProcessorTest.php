@@ -169,6 +169,26 @@ it('cria cargo genérico quando a fonte não lista os cargos', function () {
     expect($c->cargos()->pluck('nome')->all())->toBe(['Contador']);
 });
 
+it('não grava como cargo a taxa, o título de seção nem o nível sozinho', function () {
+    // CRO PR: a notícia listava as taxas junto com os cargos.
+    $raw = rawConcurso(['cargos' => [
+        new RawCargo('Fiscal', 1),
+        new RawCargo('R$ 100,00 para cargos de nível superior'),
+        new RawCargo('R$ 70,00 para cargos de nível médio'),
+        new RawCargo('Requisitos'),
+        new RawCargo('Nível Superior'),
+    ]]);
+    $c = $this->processor->process($raw, $this->pci, null, $this->today)->concurso->fresh('cargos');
+
+    expect($c->cargos->pluck('nome')->all())->toBe(['Fiscal']);
+
+    // Só lixo na lista: fica o cargo genérico.
+    $only = rawConcurso(['url' => 'https://fonte.test/outro', 'orgaoNome' => 'Prefeitura de Cascavel', 'municipioNome' => 'Cascavel',
+        'cargos' => [new RawCargo('Prova objetiva'), new RawCargo('R$ 3.952')]]);
+    $c2 = $this->processor->process($only, $this->pci, null, $this->today)->concurso->fresh('cargos');
+    expect($c2->cargos->pluck('nome')->all())->toBe(['Vários cargos']);
+});
+
 it('deduplica o mesmo concurso vindo de duas fontes', function () {
     $this->processor->process(rawConcurso(), $this->pci, null, $this->today);
     $second = $this->processor->process(rawConcurso([
