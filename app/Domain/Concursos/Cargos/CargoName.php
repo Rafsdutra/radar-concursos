@@ -22,6 +22,23 @@ final class CargoName
 
     private const array STOPWORDS = ['das', 'dos', 'com', 'para'];
 
+    /** Siglas que as fontes usam no lugar do nome por extenso ("Analista de Conteúdo e IA"). */
+    private const array SIGLAS = [
+        'ia' => 'inteligencia artificial',
+        'ti' => 'tecnologia da informacao',
+        'tic' => 'tecnologia da informacao e comunicacao',
+        'rh' => 'recursos humanos',
+    ];
+
+    /**
+     * Identidade do cargo para comparar nomes: o nome normalizado com as siglas por extenso.
+     * "analista de conteudo e ia" e "analista de conteudo e inteligencia artificial" são o mesmo cargo.
+     */
+    public static function identity(string $normalized): string
+    {
+        return implode(' ', array_map(static fn(string $w) => self::SIGLAS[$w] ?? $w, explode(' ', $normalized)));
+    }
+
     /** @return list<string> */
     public static function words(string $normalized): array
     {

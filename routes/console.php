@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use App\Application\Collection\CheckSourceHealth;
 use App\Application\Concursos\MergeConcursos;
+use App\Application\Concursos\MergeDuplicateCargos;
 use App\Application\Concursos\PruneInvalidCargos;
 use App\Application\Concursos\ReclassifyConcursos;
 use App\Application\Concursos\StatusRefresher;
@@ -154,6 +155,14 @@ Artisan::command('cargos:prune-invalid {--apply : remove de fato (sem ela, só l
     }
     $this->info(count($found) . ' cargo(s) inválido(s) ' . ($this->option('apply') ? 'removido(s).' : 'encontrado(s); rode com --apply para remover.'));
 })->purpose('Tira dos concursos os "cargos" que não são cargos (taxa, título de seção, frase da notícia)');
+
+Artisan::command('cargos:merge-duplicates {--apply : junta de fato (sem ela, só lista)}', function (MergeDuplicateCargos $merge) {
+    $found = $merge((bool) $this->option('apply'));
+    foreach ($found as $f) {
+        $this->line("#{$f['concurso_id']}  " . implode(' = ', $f['nomes']));
+    }
+    $this->info(count($found) . ' cargo(s) duplicado(s) ' . ($this->option('apply') ? 'juntado(s).' : 'encontrado(s); rode com --apply para juntar.'));
+})->purpose('Junta os cargos de um concurso escritos com e sem sigla (IA, TI, RH, TIC)');
 
 Artisan::command('concursos:merge {keep : id do concurso que fica} {absorb : id do duplicado, que é apagado} {--force : não pede confirmação}', function (MergeConcursos $merge) {
     $show = function (string $label, int $id): void {

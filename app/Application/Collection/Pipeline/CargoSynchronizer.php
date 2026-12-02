@@ -8,6 +8,7 @@ use App\Application\Collection\DTO\RawCargo;
 use App\Application\Collection\DTO\RawConcurso;
 use App\Application\Concursos\CargoMerger;
 use App\Domain\Concursos\Cargos\CargoListMerge;
+use App\Domain\Concursos\Cargos\CargoName;
 use App\Domain\Concursos\Cargos\GenericCargo;
 use App\Domain\Concursos\Cargos\NotACargo;
 use App\Domain\Enums\DataAuthority;
@@ -29,8 +30,9 @@ final class CargoSynchronizer
 {
     public function sync(Concurso $concurso, RawConcurso $raw, DataAuthority $authority = DataAuthority::Fonte): void
     {
+        // Pela identidade (siglas por extenso): "Analista de IA" e "Analista de Inteligência Artificial" são um só.
         /** @var Collection<string, Cargo> $cargos */
-        $cargos = $concurso->cargos()->get()->keyBy('nome_normalizado');
+        $cargos = $concurso->cargos()->get()->keyBy(static fn(Cargo $c) => CargoName::identity($c->nome_normalizado));
         $placeholderKey = GenericCargo::KEY;
         $singleLevel = $this->singleLevel($raw->escolaridades);
         // Taxas, títulos de seção e frases que as fontes listam como cargo ficam de fora.
@@ -44,7 +46,7 @@ final class CargoSynchronizer
         $acceptsNew = CargoListMerge::acceptsNew(CargoListMerge::listAuthority($cargos->map(CargoMerger::ref(...))), $authority);
 
         foreach ($rawCargos as $rc) {
-            $key = TextNormalizer::normalize($rc->nome);
+            $key = CargoName::identity(TextNormalizer::normalize($rc->nome));
             if (! $acceptsNew && ! $cargos->has($key)) {
                 continue;
             }

@@ -63,3 +63,16 @@ it('reconhece o nome contaminado pela linha vizinha', function () {
         ->and(CargoName::contaminated('agente de combate as endemias rural', 'agente de combate as endemias', $lista))->toBeFalse()
         ->and(CargoName::contaminated('tecnico de saude bucal', 'tecnico de saude bucal', $lista))->toBeFalse();
 });
+
+it('escreve as siglas por extenso na identidade do cargo', function (string $a, string $b) {
+    expect(CargoName::identity($a))->toBe(CargoName::identity($b));
+})->with([
+    ['analista de conteudo e ia', 'analista de conteudo e inteligencia artificial'],
+    ['analista de ti', 'analista de tecnologia da informacao'],
+    ['analista de rh', 'analista de recursos humanos'],
+]);
+
+it('não mexe em sigla que é pedaço de palavra', function () {
+    expect(CargoName::identity('tecnico em iluminacao'))->toBe('tecnico em iluminacao')
+        ->and(CargoName::identity('auxiliar de tia'))->toBe('auxiliar de tia');
+});

@@ -6,6 +6,7 @@ namespace App\Application\Concursos;
 
 use App\Domain\Concursos\Authority\AuthorityStamps;
 use App\Domain\Concursos\Cargos\CargoListMerge;
+use App\Domain\Concursos\Cargos\CargoName;
 use App\Domain\Concursos\Cargos\CargoRef;
 use App\Models\Cargo;
 use App\Models\Concurso;
@@ -25,8 +26,8 @@ final class CargoMerger
      */
     public function merge(Concurso $keep, iterable $ours, iterable $theirs): void
     {
-        $ours = collect($ours)->keyBy(fn(Cargo $c) => $c->nome_normalizado);
-        $theirs = collect($theirs)->keyBy(fn(Cargo $c) => $c->nome_normalizado);
+        $ours = collect($ours)->keyBy(fn(Cargo $c) => CargoName::identity($c->nome_normalizado));
+        $theirs = collect($theirs)->keyBy(fn(Cargo $c) => CargoName::identity($c->nome_normalizado));
 
         $plan = CargoListMerge::plan(
             array_values($ours->map(self::ref(...))->all()),
@@ -58,7 +59,7 @@ final class CargoMerger
     public static function ref(Cargo $cargo): CargoRef
     {
         return new CargoRef(
-            key: $cargo->nome_normalizado,
+            key: CargoName::identity($cargo->nome_normalizado),
             stamps: self::stamps($cargo),
             fillable: array_combine(self::FILLABLE, array_map(fn(string $f) => $cargo->getAttribute($f), self::FILLABLE)),
             cadastroReserva: (bool) $cargo->cadastro_reserva,

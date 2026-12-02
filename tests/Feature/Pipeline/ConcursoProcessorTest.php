@@ -189,6 +189,17 @@ it('não grava como cargo a taxa, o título de seção nem o nível sozinho', fu
     expect($c2->cargos->pluck('nome')->all())->toBe(['Vários cargos']);
 });
 
+it('não duplica o cargo escrito com sigla numa fonte e por extenso na outra', function () {
+    // CRO PR: "Analista de Conteúdo e IA" numa coleta, "... e Inteligência Artificial" na seguinte.
+    $raw = rawConcurso(['cargos' => [new RawCargo('Analista de Conteúdo e IA', 1)]]);
+    $this->processor->process($raw, $this->pci, null, $this->today);
+    $again = rawConcurso(['cargos' => [new RawCargo('Analista de Conteúdo e Inteligência Artificial', 2)]]);
+    $c = $this->processor->process($again, $this->pci, null, $this->today)->concurso->fresh('cargos');
+
+    expect($c->cargos)->toHaveCount(1)
+        ->and($c->cargos->first()->vagas)->toBe(2);
+});
+
 it('deduplica o mesmo concurso vindo de duas fontes', function () {
     $this->processor->process(rawConcurso(), $this->pci, null, $this->today);
     $second = $this->processor->process(rawConcurso([

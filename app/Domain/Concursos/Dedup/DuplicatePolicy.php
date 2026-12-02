@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Domain\Concursos\Dedup;
 
+use App\Domain\Concursos\Cargos\CargoName;
 use App\Domain\Concursos\Cargos\GenericCargo;
 use App\Domain\Concursos\Fingerprint;
 use App\Domain\Normalization\OrgaoClassifier;
@@ -78,8 +79,11 @@ final class DuplicatePolicy
         }
 
         // Sobreposição de cargos (Jaccard). Sem cargos de um dos lados: neutro.
-        $existing = array_values(array_filter($c->cargoKeys, static fn(string $k) => $k !== GenericCargo::KEY));
-        $incoming = array_values(array_filter($in->cargoKeys, static fn(string $k) => $k !== GenericCargo::KEY));
+        $identity = static fn(array $keys) => array_values(array_unique(array_map(
+            CargoName::identity(...),
+            array_filter($keys, static fn(string $k) => $k !== GenericCargo::KEY),
+        )));
+        [$existing, $incoming] = [$identity($c->cargoKeys), $identity($in->cargoKeys)];
         if ($existing === [] || $incoming === []) {
             $score += 0.15;
         } else {
