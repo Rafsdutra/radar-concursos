@@ -80,3 +80,43 @@ it('junta o nome do órgão quebrado em duas linhas', function () {
         ->and($raw->titulo)->toBe('Processo seletivo — Secretaria de Estado de Administração Penitenciária')
         ->and($raw->numeroEdital)->toBe('140/2026');
 });
+
+it('volta ao título do edital quando o trecho cai no meio dele', function () {
+    // Edital 118/2026 da UEMASUL: começa na p. 66; a busca acha a p. 70, onde o item 10.5.4 cita o
+    // "edital de abertura" (antes, essa frase virava o título e o órgão ficava o Governo do Estado).
+    $item = collect(iterator_to_array($this->adapter->fetchListing(), false))->first();
+    $raw = $this->adapter->toConcurso($item, fixtureContents('text/doe_ma_20261119_p70-72.txt'), fixtureContents('text/doe_ma_20261119_p66-69.txt'));
+
+    expect($raw->resumo)->toBe('EDITAL Nº 118/2026 – PROGESA/UEMASUL — PROCESSO SELETIVO PARA CONTRATAÇÃO DE PROFESSOR SUBSTITUTO')
+        ->and($raw->numeroEdital)->toBe('118/2026')
+        ->and($raw->orgaoNome)->toBe('Universidade Estadual da Região Tocantina do Maranhão – UEMASUL')
+        ->and($raw->titulo)->toBe('Processo seletivo — Universidade Estadual da Região Tocantina do Maranhão – UEMASUL')
+        // Quadro 1 lido coluna a coluna: "17 a 29/11/2026" numa linha, "Período de inscrição" na seguinte.
+        ->and($raw->inscricaoInicio?->toDateString())->toBe('2026-11-17')
+        ->and($raw->inscricaoFim?->toDateString())->toBe('2026-11-29');
+});
+
+it('lê o período de inscrição com as células do quadro intercaladas', function () {
+    // Edital 120/2026: "Período de inscrição, ... p o r" / "17 a" / "e-mail: ..." / "29/11/2026".
+    $item = collect(iterator_to_array($this->adapter->fetchListing(), false))->first();
+    $raw = $this->adapter->toConcurso($item, fixtureContents('text/doe_ma_20261119_p98-100.txt'), fixtureContents('text/doe_ma_20261119_p93-97.txt'));
+
+    expect($raw->numeroEdital)->toBe('120/2026')
+        ->and($raw->inscricaoInicio?->toDateString())->toBe('2026-11-17')
+        ->and($raw->inscricaoFim?->toDateString())->toBe('2026-11-29');
+});
+
+it('fica com o último título antes do trecho, não com os apêndices do edital anterior', function () {
+    // P. 79: apêndices do edital 118 e, no fim, o começo do 119; a busca acha a p. 84.
+    $item = collect(iterator_to_array($this->adapter->fetchListing(), false))->first();
+    $raw = $this->adapter->toConcurso($item, fixtureContents('text/doe_ma_20261119_p84-86.txt'), fixtureContents('text/doe_ma_20261119_p79-83.txt'));
+
+    expect($raw->numeroEdital)->toBe('119/2026')
+        ->and($raw->orgaoNome)->toBe('Universidade Estadual da Região Tocantina do Maranhão – UEMASUL');
+});
+
+it('não toma por título a frase do corpo que cita o edital de abertura', function () {
+    $item = collect(iterator_to_array($this->adapter->fetchListing(), false))->first();
+
+    $this->adapter->toConcurso($item, fixtureContents('text/doe_ma_20261119_p70-72.txt'));
+})->throws(SkipItemException::class);

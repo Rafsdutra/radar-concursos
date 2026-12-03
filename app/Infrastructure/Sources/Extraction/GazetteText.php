@@ -10,7 +10,7 @@ namespace App\Infrastructure\Sources\Extraction;
  */
 final class GazetteText
 {
-    private const string ABERTURA = '/edital\s+(?:n[º°o.]*\s*[\d\/.-]+\s*,?\s*)?(?:de\s+)?abertura|abertura\s+(?:das?\s+)?inscri|torna\s+p[úu]blic\w*\s+(?:a\s+|o\s+)?(?:realiza|abertura)|inscri[çc][õo]es\s+(?:estar[ãa]o\s+)?abertas|realiza[çc][ãa]o\s+(?:de\s+|do\s+)?(?:concurso\s+p[úu]blico|processo\s+seletivo)/iu';
+    private const string ABERTURA = '/edital\s+(?:n[º°o.]*\s*[\d\/.-]+\s*,?\s*)?(?:de\s+)?abertura|abertura\s+(?:d[ae]s?\s+)?inscri|torna\s+p[úu]blic\w*\s+(?:a\s+|o\s+)?(?:realiza|abertura)|inscri[çc][õo]es\s+(?:estar[ãa]o\s+)?abertas|realiza[çc][ãa]o\s+(?:de\s+|do\s+)?(?:concurso\s+p[úu]blico|processo\s+seletivo)/iu';
 
     private const string CONCURSO = '/concurso\s+p[úu]blico|processo\s+seletivo|sele[çc][ãa]o\s+p[úu]blica/iu';
 

@@ -94,10 +94,11 @@ class DiarioOficialMaAdapter extends AbstractGazettePageAdapter
         $edicao = (string) $item->meta['edicao'];
         $pagina = (int) $item->meta['pagina'];
         $this->pdfs[$edicao] ??= $this->downloadPdf($edicao);
-        // A página do trecho e as duas seguintes (o edital continua nelas); a anterior só para o órgão.
-        $first = max(1, $pagina - 1);
+        // A página do trecho e as duas seguintes (o edital continua nelas). As anteriores dão o órgão e,
+        // quando o trecho cai no meio de um edital longo (UEMASUL: começa 4 páginas antes), o título.
+        $first = max(1, $pagina - (int) ($this->config['paginas_anteriores'] ?? 8));
         $pages = explode("\f", $this->reader->pdfPages($this->pdfs[$edicao], $first, $pagina + 2));
-        $before = $first < $pagina ? (string) array_shift($pages) : '';
+        $before = implode("\f", array_splice($pages, 0, $pagina - $first));
 
         return $this->toConcurso($item, implode("\f", $pages), $before);
     }
