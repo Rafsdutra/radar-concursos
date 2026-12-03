@@ -75,6 +75,16 @@ it('envia e-mail e resumo pelos canais do Laravel', function () {
         && $n->toMail($this->user)->subject === 'EditalRadar: 2 novidades');
 });
 
+it('escreve o rodapé do e-mail em português', function () {
+    app()->setLocale('pt_BR');
+    $html = (string) (new DigestNotification([message()], 'https://radar.test'))->toMail($this->user)->render();
+
+    expect($html)->toContain('Abrir o Radar" não funcionar, copie e cole o endereço abaixo no seu navegador:')
+        ->and($html)->toContain('Atenciosamente,')
+        ->and($html)->toContain('Todos os direitos reservados.')
+        ->and($html)->not->toContain('having trouble');
+});
+
 it('salva as preferências por canal, silêncio, resumo e lembretes', function () {
     $prefs = [
         ['type' => 'novo_concurso', 'channel' => 'mail', 'enabled' => true, 'frequency' => 'imediato'],
