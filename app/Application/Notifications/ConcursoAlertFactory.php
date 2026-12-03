@@ -121,10 +121,13 @@ final class ConcursoAlertFactory
         return $tag === null ? $base : "{$base} ({$tag})";
     }
 
-    /** Manchete da notícia que trouxe o concurso (ou o título dele). */
+    /**
+     * Título do concurso (de início, a manchete da notícia que o trouxe; depois, o corrigido). O
+     * guardado no evento só vale se o concurso não tiver título.
+     */
     private static function manchete(ConcursoEvent $event, Concurso $concurso): ?string
     {
-        $titulo = trim((string) ($event->payload['titulo'] ?? '')) ?: $concurso->titulo;
+        $titulo = trim((string) $concurso->titulo) ?: trim((string) ($event->payload['titulo'] ?? ''));
 
         return $titulo === '' ? null : $titulo;
     }

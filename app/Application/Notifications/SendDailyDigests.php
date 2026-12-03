@@ -7,10 +7,12 @@ namespace App\Application\Notifications;
 use App\Application\Contracts\AlertSender;
 use App\Domain\Enums\DeliveryStatus;
 use App\Domain\Enums\NotificationChannel;
+use App\Models\ConcursoEvent;
 use App\Models\NotificationDelivery;
 use App\Models\User;
 use Carbon\CarbonImmutable;
 use DateTimeZone;
+use Illuminate\Support\Collection;
 use Psr\Clock\ClockInterface;
 use Psr\Log\LoggerInterface;
 use Throwable;
@@ -18,11 +20,16 @@ use Throwable;
 /**
  * Resumo diário por e-mail: roda a cada hora e atende os usuários cujo horário do resumo
  * (digest_time, padrão 07:00 no fuso do usuário) cai na hora atual.
+ *
+ * O texto de cada alerta de concurso é refeito com os dados de agora: entre o alerta e o resumo o
+ * concurso pode ter sido corrigido (título, órgão, prazo, etapa). Sem o concurso, vale o texto guardado.
  */
 final readonly class SendDailyDigests
 {
     public function __construct(
         private AlertSender $sender,
+        private AlertAudience $audience,
+        private ConcursoAlertFactory $factory,
         private ClockInterface $clock,
         private LoggerInterface $logger,
     ) {}
@@ -63,7 +70,8 @@ final readonly class SendDailyDigests
             return false;
         }
 
-        $messages = array_values($deliveries->map(fn(NotificationDelivery $d) => AlertMessage::fromArray((array) $d->payload))
+        $user->loadMissing('filterProfiles');
+        $messages = array_values($deliveries->map(fn(NotificationDelivery $d) => $this->current($user, $d))
             ->sortByDesc(fn(AlertMessage $m) => $m->prioritario)
             ->all());
 
@@ -79,5 +87,20 @@ final readonly class SendDailyDigests
 
             return false;
         }
+    }
+
+    /** O alerta com o texto refeito a partir do concurso como está agora. */
+    private function current(User $user, NotificationDelivery $delivery): AlertMessage
+    {
+        $stored = AlertMessage::fromArray((array) $delivery->payload);
+        $event = $delivery->concurso_event_id === null ? null
+            : ConcursoEvent::query()->with(['concurso.orgao', 'concurso.cargos'])->find($delivery->concurso_event_id);
+        $concurso = $event?->concurso;
+        if ($event === null || $concurso === null) {
+            return $stored;
+        }
+        $who = $this->audience->for($concurso, new Collection([$user]))[0] ?? null;
+
+        return $this->factory->forEvent($event, $concurso, $stored->type, $who['cargos'] ?? [], $who['aConfirmar'] ?? false);
     }
 }

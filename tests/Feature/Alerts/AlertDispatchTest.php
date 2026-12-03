@@ -270,6 +270,25 @@ it('envia o resumo diário no horário do usuário, com os prioritários primeir
     expect(app(SendDailyDigests::class)(force: true))->toBe(0);
 });
 
+it('monta o resumo com o concurso como está agora, não como estava no alerta', function () {
+    $c = alertConcurso([], ['titulo' => 'Processo seletivo — Governo do Estado do Maranhão', 'inscricao_fim' => null]);
+    alertEvent($c, ConcursoEventType::Descoberto, ['titulo' => 'Processo seletivo — Governo do Estado do Maranhão']);
+    dispatchAlerts();
+
+    // Corrigido depois do alerta e antes do resumo: órgão, título e prazo.
+    $c->orgao_id = Orgao::factory()->create(['nome' => 'Universidade Estadual da Região Tocantina do Maranhão', 'uf' => 'MA'])->id;
+    $c->titulo = 'Processo seletivo — Universidade Estadual da Região Tocantina do Maranhão';
+    $c->inscricao_fim = CarbonImmutable::parse('2026-12-20');
+    $c->save();
+
+    expect(app(SendDailyDigests::class)(force: true))->toBe(1);
+    $m = $this->sender->digests[0]['messages'][0];
+    expect($m->title)->toContain('Universidade Estadual da Região Tocantina do Maranhão')
+        ->and($m->body)->toContain('Processo seletivo — Universidade Estadual')
+        ->and($m->body)->toContain('inscrições até 20/12/2026')
+        ->and($m->body)->not->toContain('Governo do Estado');
+});
+
 it('lembra o prazo de favoritos e a prova de quem está inscrito, uma vez por dia', function () {
     $this->travelTo(CarbonImmutable::parse('2026-11-11 08:00', 'America/Sao_Paulo'));
     $prazo = alertConcurso(concurso: ['inscricao_fim' => '2026-11-14']);
