@@ -4,7 +4,7 @@
 
 **Português** · [English](README.en.md)
 
-Monitora concursos públicos no Sul do Brasil e no Maranhão, lê os editais em PDF, filtra **por cargo** o que
+Monitora concursos públicos, lê os editais em PDF, filtra **por cargo** o que
 interessa a cada pessoa e avisa sobre novidades no app, por push (PWA) e por e-mail.
 
 ![Listagem de concursos compatíveis](docs/img/concursos.png)
