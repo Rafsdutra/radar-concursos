@@ -223,8 +223,9 @@ Schedule::job(new SendDigestsJob())->hourlyAt(0)->name('alerts:digests');
 Schedule::job(new ProcessDocumentsJob())->everyFifteenMinutes()->name('documents:process');
 Schedule::command('documents:recheck')->weeklyOn(1, '04:00');
 
-// IA (se habilitada): editais com lacunas vão em lote a cada hora; os resultados são buscados a cada 10 min.
-Schedule::command('llm:submit')->hourlyAt(25)->withoutOverlapping();
+// IA (se habilitada): editais com lacunas vão em lote a cada 5 horas (00:25, 05:25, 10:25, 15:25 e
+// 20:25; o cron recomeça à meia-noite); os resultados são buscados a cada 10 min.
+Schedule::command('llm:submit')->cron('25 */5 * * *')->withoutOverlapping();
 Schedule::command('llm:collect')->everyTenMinutes()->withoutOverlapping();
 
 // Saúde das fontes: sem sucesso há mais de N horas → admin.
