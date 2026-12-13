@@ -134,15 +134,34 @@ it('falha com mensagem clara quando o login não devolve o cookie', function () 
     iterator_to_array(douAdapter()->fetchListing(), false);
 })->throws(SourceException::class, 'Login no INLabs falhou');
 
-it('falha quando o INLabs devolve HTML no lugar do zip', function () {
+it('trata o HTML no lugar do zip como edição que não saiu, depois de renovar o login uma vez', function () {
+    // Edição inexistente (sábado, extra que não saiu): o INLabs devolve a página inicial com 200, não 404.
     Http::fake([
         'inlabs.in.gov.br/robots.txt' => Http::response('', 404),
         'inlabs.in.gov.br/logar.php' => Http::response('ok', 200, ['Set-Cookie' => 'inlabs_session_cookie=abc123; path=/']),
-        'inlabs.in.gov.br/index.php*' => Http::response('<html>login</html>', 200, ['Content-Type' => 'text/html']),
+        'inlabs.in.gov.br/index.php*' => Http::response('<html>Seja bem vindo ao Portal INLABS</html>', 200, ['Content-Type' => 'text/html']),
     ]);
 
-    iterator_to_array(douAdapter()->fetchListing(), false);
-})->throws(SourceException::class, 'sessão inválida');
+    expect(iterator_to_array(douAdapter()->fetchListing(), false))->toBe([]);
+
+    $urls = collect(Http::recorded())->map(fn($pair) => $pair[0]->url());
+    expect($urls->filter(fn($u) => str_ends_with($u, 'logar.php'))->count())->toBe(2)
+        ->and($urls->filter(fn($u) => str_contains($u, '.zip'))->count())->toBe(3);
+});
+
+it('com a sessão comprovada por um zip, o HTML de outra edição não renova o login', function () {
+    Http::fake([
+        'inlabs.in.gov.br/robots.txt' => Http::response('', 404),
+        'inlabs.in.gov.br/logar.php' => Http::response('ok', 200, ['Set-Cookie' => 'inlabs_session_cookie=abc123; path=/']),
+        'inlabs.in.gov.br/index.php?p=2026-11-19&dl=2026-11-19-DO1.zip' => Http::response(douZip(['ufpr-abertura.xml']), 200, ['Content-Type' => 'application/zip']),
+        'inlabs.in.gov.br/index.php?p=2026-11-19&dl=2026-11-19-DO3.zip' => Http::response('<html>Seja bem vindo</html>', 200, ['Content-Type' => 'text/html']),
+    ]);
+
+    expect(iterator_to_array(douAdapter()->fetchListing(), false))->toHaveCount(1);
+
+    $urls = collect(Http::recorded())->map(fn($pair) => $pair[0]->url());
+    expect($urls->filter(fn($u) => str_ends_with($u, 'logar.php'))->count())->toBe(1);
+});
 
 it('sem credenciais não faz requisição e a saúde explica o motivo', function () {
     $adapter = douAdapter(settings: new InlabsSettings());

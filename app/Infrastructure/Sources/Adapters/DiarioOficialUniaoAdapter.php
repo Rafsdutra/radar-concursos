@@ -54,6 +54,9 @@ class DiarioOficialUniaoAdapter implements SourceAdapter
 
     private ?string $cookie = null;
 
+    /** A sessão já se mostrou válida nesta coleta (um zip baixado ou login renovado). */
+    private bool $sessionVerified = false;
+
     /** @param  array<string, mixed>  $config */
     public function __construct(
         protected readonly Source $source,
@@ -252,19 +255,31 @@ class DiarioOficialUniaoAdapter implements SourceAdapter
         );
     }
 
+    /**
+     * O zip da edição, ou null se ela não saiu. Edição inexistente (fim de semana, extra que não saiu)
+     * vem como 404 ou como a página inicial do INLabs (HTML), igual à de sessão expirada. Para separar
+     * os dois casos, o primeiro HTML da coleta renova o login e tenta de novo: com a sessão comprovada
+     * (um zip baixado ou um login recém-feito), HTML quer dizer que a edição não existe.
+     */
     private function downloadZip(string $date, string $secao): ?string
     {
         $url = $this->baseUrl() . "/index.php?p={$date}&dl={$date}-{$secao}.zip";
-        $result = $this->http->download($url, ['Cookie' => 'inlabs_session_cookie=' . $this->login(), 'origem' => self::ORIGEM], timeout: 300);
-        if ($result === null) {
+        $body = $this->fetchZip($url);
+        if ($body !== null && ! str_starts_with($body, 'PK') && ! $this->sessionVerified) {
+            $this->cookie = null;
+            $body = $this->fetchZip($url);
+        }
+        if ($body === null) {
             return null;
         }
-        if (! str_starts_with($result->body, 'PK')) {
-            // Sessão expirada: o INLabs devolve a página de login (HTML) em vez do arquivo.
-            throw new SourceException("INLabs não devolveu o zip de {$date}-{$secao} (sessão inválida?)");
-        }
+        $this->sessionVerified = true;
 
-        return $result->body;
+        return str_starts_with($body, 'PK') ? $body : null;
+    }
+
+    private function fetchZip(string $url): ?string
+    {
+        return $this->http->download($url, ['Cookie' => 'inlabs_session_cookie=' . $this->login(), 'origem' => self::ORIGEM], timeout: 300)?->body;
     }
 
     private function login(): string
