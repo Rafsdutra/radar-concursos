@@ -8,7 +8,7 @@ namespace App\Domain\Normalization;
  * Onde fica um concurso de órgão federal publicado no DOU.
  *
  * 1. O nome do órgão (hierarquia do DOU, "Ministério da Educação/Universidade Federal do Paraná/...")
- *    decide quando cita um estado ou uma instituição conhecida: UF dele, ou outro estado (fora).
+ *    decide quando cita um estado, uma capital ou uma instituição conhecida: UF dele, ou outro estado (fora).
  * 2. Sem estado no nome: órgão de atuação local (universidade, instituto federal, hospital, tribunal
  *    regional...) fica na UF monitorada mais citada no texto ("Curitiba/PR"), ou fora se não citar
  *    nenhuma; órgão de atuação nacional (Banco Central, INSS...) é nacional.
@@ -35,6 +35,18 @@ final class FederalUfLocator
         'fronteira sul' => 'SC', 'integracao latino-americana' => 'PR', 'tecnologica federal' => 'PR',
         'trabalho da 4a regiao' => 'RS', 'trabalho da 9a regiao' => 'PR', 'trabalho da 12a regiao' => 'SC',
         'trabalho da 16a regiao' => 'MA', 'federal da 4a regiao' => 'RS',
+    ];
+
+    /**
+     * Capitais no nome do órgão ("Empresa de Trens Urbanos de Porto Alegre S.A."). Só as de nome
+     * inconfundível: Natal, Vitória, Palmas, Salvador, Boa Vista e Campo Grande também são palavras ou
+     * nomes comuns e ficam de fora.
+     */
+    private const array CAPITAIS = [
+        'porto alegre' => 'RS', 'curitiba' => 'PR', 'florianopolis' => 'SC', 'sao luis' => 'MA',
+        'belo horizonte' => 'MG', 'recife' => 'PE', 'fortaleza' => 'CE', 'manaus' => 'AM', 'belem' => 'PA',
+        'goiania' => 'GO', 'cuiaba' => 'MT', 'teresina' => 'PI', 'maceio' => 'AL', 'aracaju' => 'SE',
+        'joao pessoa' => 'PB', 'porto velho' => 'RO', 'rio branco' => 'AC', 'macapa' => 'AP',
     ];
 
     private const string LOCAL = '/\b(universidade|instituto federal|centro federal|colegio|hospital|maternidade|campus'
@@ -77,7 +89,7 @@ final class FederalUfLocator
                 return $uf;
             }
         }
-        foreach (self::ESTADOS as $nome => $uf) {
+        foreach ([...self::ESTADOS, ...self::CAPITAIS] as $nome => $uf) {
             if (preg_match('/\b' . preg_quote($nome, '/') . '\b/', $org) === 1) {
                 return $uf;
             }

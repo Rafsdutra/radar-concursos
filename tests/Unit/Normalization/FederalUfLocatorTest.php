@@ -21,4 +21,11 @@ it('localiza o concurso federal', function (string $orgao, string $texto, ?array
     'local sem citação monitorada' => ['Ministério da Educação/Universidade Federal de Lavras', 'Lavras/MG', null],
     'nacional' => ['Banco Central do Brasil', 'vagas em Brasília/DF e Curitiba/PR', ['uf' => null, 'nacional' => true]],
     'Pará não é a preposição "para"' => ['Agência para o Desenvolvimento', '', ['uf' => null, 'nacional' => true]],
+    'capital no nome (Trensurb)' => ['Ministério das Cidades/Empresa de Trens Urbanos de Porto Alegre S/A', 'com sede em Porto Alegre, RS', ['uf' => 'RS', 'nacional' => false]],
+    'capital de outro estado' => ['Ministério das Cidades/Companhia Brasileira de Trens Urbanos/Superintendência de Belo Horizonte', '', null],
 ]);
+
+it('não corta o "S/A" do nome do órgão na hierarquia do DOU', function () {
+    expect(App\Infrastructure\Sources\Adapters\DiarioOficialUniaoAdapter::orgaoDaCategoria('Ministério das Cidades/Empresa de Trens Urbanos de Porto Alegre S/A'))
+        ->toBe('Empresa de Trens Urbanos de Porto Alegre S.A.');
+});

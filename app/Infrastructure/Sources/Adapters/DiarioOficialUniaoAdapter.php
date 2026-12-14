@@ -310,6 +310,8 @@ class DiarioOficialUniaoAdapter implements SourceAdapter
     /** "Ministério da Educação/Universidade Federal do Paraná/Pró-Reitoria..." → "Universidade Federal do Paraná". */
     public static function orgaoDaCategoria(string $categoria): ?string
     {
+        // "S/A" é parte do nome ("Empresa de Trens Urbanos de Porto Alegre S/A"), não um nível da hierarquia.
+        $categoria = (string) preg_replace('/\bS\s*\/\s*A\b/u', 'S.A.', $categoria);
         $parts = array_values(array_filter(array_map('trim', explode('/', $categoria)), static fn(string $p) => $p !== ''));
         foreach ($parts as $i => $part) {
             if ($i < count($parts) - 1 && preg_match(self::GENERICO, TextNormalizer::normalize($part)) === 1) {
