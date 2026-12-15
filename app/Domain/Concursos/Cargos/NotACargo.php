@@ -26,10 +26,37 @@ final class NotACargo
     /** Começo de frase, não de nome: "Total de 3.652 vagas", "Uma única taxa...", "Experiência comprovada...". */
     private const string FRASE = '/^(?:total de|uma unica|um total|confira|saiba|veja|aprovado|aprovada|experiencia|possuir|ter |ser |estar |democratizacao|mais de \d|ate \d|cursos? |curso$|estudo de caso|participacao em|cronograma|perfil da banca|por onde|dicas?\b|como (?:estudar|se preparar))/';
 
+    /**
+     * Etapa do concurso, nunca cargo: "Prova de Língua Portuguesa", "Avaliação psicológica", "Exame
+     * médico admissional", "Teste de aptidão física", "Investigação social", "Data da prova objetiva".
+     */
+    private const string ETAPA = '/^(?:provas?|avaliacao|avaliacoes|exames?|testes?|investigacao social|curso de formacao|data d[aeo]s?)\b/';
+
+    /**
+     * Disciplina da prova: "Língua Portuguesa", "Conhecimentos Específicos", "Noções de Direito
+     * Administrativo", "Raciocínio Lógico". Ambígua: "Matemática" também é área de Professor, por isso
+     * só é descartada sem vagas nem salário (ver rejects()).
+     */
+    private const string DISCIPLINA = '/^(?:lingua (?:portuguesa|inglesa|espanhola|estrangeira)|matematica|raciocinio[ -]logico|conhecimentos?\b|nocoes\b|legislacao\b|atualidades|informatica basica|etica\b)/';
+
+    /** Fórmula de nota do edital: "PT = nota da Prova de Títulos", "MF = média do RF". */
+    private const string FORMULA = '/^\S{1,5}\s*=\s/u';
+
+    /**
+     * O que entra como cargo e não é, sabendo se o item tem vaga ou salário: a disciplina da prova
+     * só é descartada sem eles ("Matemática" com 17 vagas é área de Professor).
+     */
+    public static function rejects(string $nome, bool $temVagaOuSalario): bool
+    {
+        return self::matches($nome)
+            || (! $temVagaOuSalario && preg_match(self::DISCIPLINA, TextNormalizer::normalize($nome)) === 1);
+    }
+
     public static function matches(string $nome): bool
     {
         $nome = trim($nome);
-        if ($nome === '' || str_contains($nome, 'R$') || str_contains($nome, '?') || preg_match('/^\p{Ll}/u', $nome) === 1) {
+        if ($nome === '' || str_contains($nome, 'R$') || str_contains($nome, '?') || preg_match('/^\p{Ll}/u', $nome) === 1
+            || preg_match(self::FORMULA, $nome) === 1) {
             return true;
         }
         $n = TextNormalizer::normalize($nome);
@@ -39,6 +66,7 @@ final class NotACargo
             || preg_match(self::SECAO, $n) === 1
             || preg_match(self::NIVEL, $n) === 1
             || preg_match(self::FRASE, $n) === 1
+            || preg_match(self::ETAPA, $n) === 1
             || preg_match('/\bconcursos?\b|\bvagas? em \d{4}\b|\bdedica/', $n) === 1;
     }
 }

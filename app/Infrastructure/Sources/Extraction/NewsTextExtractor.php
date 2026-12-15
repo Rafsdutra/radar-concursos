@@ -121,7 +121,21 @@ final class NewsTextExtractor
 
         return $text !== '' && mb_strlen($text) <= 100
             && ! preg_match('/[.!?;]$/u', $text)
-            && ! str_contains($text, 'R$');
+            && ! str_contains($text, 'R$')
+            && ! self::isListIntro($text);
+    }
+
+    /**
+     * Frase que apresenta a lista seguinte ("O edital prevê a análise de requisitos como:", "A avaliação
+     * será composta por:"): não é rótulo de grupo, ela mesma diz se a lista é de cargos. Sem isso, a lista
+     * de uma etapa (requisitos da avaliação psicológica, exames de saúde) logo depois de um parágrafo que
+     * cita "o cargo" virava cargos.
+     */
+    private static function isListIntro(string $text): bool
+    {
+        return str_ends_with($text, ':')
+            && preg_match('/^(o|a|os|as|um|uma|sao|serao|entre)\s/', TextNormalizer::normalize($text)) === 1
+            && str_word_count(TextNormalizer::normalize($text)) >= 4;
     }
 
     /** "graduação em qualquer área", "qualquer curso superior", "nível superior em qualquer formação" */

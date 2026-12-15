@@ -59,6 +59,9 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  * @property array<string, int> $field_authority
  * @property CarbonInterface|null $reviewed_at
  * @property int|null $reviewed_by
+ * @property list<string> $cargos_rejeitados  nomes (normalizados) que a IA recusou como cargo
+ * @property string|null $cargos_verificados_hash  assinatura da lista de cargos já verificada pela IA
+ * @property CarbonInterface|null $cargos_verificados_em
  */
 class Concurso extends Model
 {
@@ -73,7 +76,8 @@ class Concurso extends Model
         'salario_max_centavos', 'has_ti', 'has_tec_enfermagem', 'matches_filter', 'has_a_confirmar', 'fingerprint',
         'search_text', 'confianca', 'needs_review', 'review_reasons', 'first_seen_at', 'last_checked_at',
         'status_changed_at', 'tipo', 'salario_faixa_min', 'salario_faixa_max', 'field_authority',
-        'reviewed_at', 'reviewed_by', 'latest_news_at',
+        'reviewed_at', 'reviewed_by', 'latest_news_at', 'cargos_rejeitados', 'cargos_verificados_hash',
+        'cargos_verificados_em',
     ];
 
     /**
@@ -82,6 +86,19 @@ class Concurso extends Model
      * @var list<string>
      */
     protected $hidden = ['search', 'search_text'];
+
+    /**
+     * Nomes (normalizados) que a IA recusou como cargo. Concurso ainda não lido do banco (recém-montado
+     * pela coleta) não tem a coluna carregada: lista vazia.
+     *
+     * @return list<string>
+     */
+    public function rejectedCargoKeys(): array
+    {
+        return array_key_exists('cargos_rejeitados', $this->attributes)
+            ? array_values(array_map('strval', (array) $this->cargos_rejeitados))
+            : [];
+    }
 
     /** @return array<string, string> */
     protected function casts(): array
@@ -106,6 +123,8 @@ class Concurso extends Model
             'latest_news_at' => 'datetime',
             'field_authority' => 'array',
             'reviewed_at' => 'datetime',
+            'cargos_rejeitados' => 'array',
+            'cargos_verificados_em' => 'datetime',
         ];
     }
 

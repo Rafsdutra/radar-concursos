@@ -32,3 +32,13 @@ it('lista sem apagar e, com --apply, tira os cargos inválidos (menos os da revi
         // O concurso que ficou sem cargo ganha o genérico.
         ->and($lixo->cargos()->pluck('nome')->all())->toBe(['Vários cargos']);
 });
+
+it('tira disciplina da prova sem vaga nem salário, mas mantém a área de Professor com vagas', function () {
+    $c = Concurso::factory()->create();
+    Cargo::factory()->for($c)->create(['nome' => 'Matemática', 'vagas' => 17]);
+    Cargo::factory()->for($c)->create(['nome' => 'Língua Portuguesa', 'vagas' => null, 'salario_base' => null, 'remuneracao_total' => null]);
+
+    $this->artisan('cargos:prune-invalid --apply')->assertSuccessful();
+
+    expect($c->cargos()->pluck('nome')->all())->toBe(['Matemática']);
+});

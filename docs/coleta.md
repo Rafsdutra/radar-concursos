@@ -67,7 +67,7 @@ que lida com nomes em várias linhas, células centralizadas e sub-linhas de lot
 - **PDF escaneado / robots.txt:** o documento fica só com o link e o motivo (`documents.error`); com a IA
   ligada, o PDF escaneado vai para a leitura do PDF pela IA.
 - **IA (opcional):** com `LLM_EXTRACTION_ENABLED=true` e `ANTHROPIC_API_KEY`, editais em que a leitura por
-  regras deixou lacunas entram na fila da IA (`documents.llm_status`). O `llm:submit` (de hora em hora) envia a
+  regras deixou lacunas entram na fila da IA (`documents.llm_status`). O `llm:submit` (a cada 5 horas) envia a
   fila num lote da Message Batches API (metade do preço; `LLM_MODEL`, padrão `claude-opus-5-5`, saída JSON
   restrita por schema) e o `llm:collect` (a cada 10 min) busca os lotes terminados.
   - **Entrada:** o PDF original quando não há texto (escaneado) ou o quadro de cargos não foi lido e o arquivo
@@ -83,6 +83,16 @@ que lida com nomes em várias linhas, células centralizadas e sub-linhas de lot
   - **Interruptor:** em Admin → Revisão o admin liga/desliga a IA sem mexer no `.env` (tabela `settings`,
     chave `llm_enabled`, ligado por padrão). Desligado, nada é enviado à API; os editais com lacunas continuam
     entrando na fila e saem quando religar. Só aparece disponível com `LLM_EXTRACTION_ENABLED=true` e a chave.
+- **Nomes que não são cargo** (duas camadas):
+  1. **Regras** (`NotACargo`, sem custo): taxa, título de seção, frase da notícia, etapa ("Avaliação psicológica",
+     "Prova de…", "Exame médico…") e fórmula de nota ("PT = …") nunca entram; disciplina da prova ("Língua
+     Portuguesa", "Conhecimentos Específicos", "Noções de…") só fica de fora sem vaga nem salário ("Matemática"
+     com vagas é área de Professor). `cargos:prune-invalid [--apply]` aplica as regras ao que já está gravado.
+  2. **IA** (`cargos:review-names`, de hora em hora, com a IA ligada): o que as regras não confirmam
+     (`UnconfirmedCargo`: sem vaga nem salário e sem nome de ocupação) vai, com a lista inteira, numa chamada
+     curta (`LLM_CARGO_MODEL`, padrão o mesmo de `LLM_MODEL`; até `LLM_CARGO_DAILY_LIMIT` concursos por dia). Ela
+     só remove esses nomes em dúvida; revisão manual nunca sai. Os recusados ficam em `concursos.cargos_rejeitados`
+     (a coleta não os traz de volta) e a lista só volta para a IA quando muda (`cargos_verificados_hash`).
   - Limites: `LLM_DAILY_LIMIT` documentos/dia (lote + chamadas na hora), `LLM_BATCH_SIZE` por lote.
     `php artisan documents:llm {id}` lê um edital na hora (preço cheio), para testar.
   - `php artisan llm:backfill` põe na fila os editais já processados de concursos ativos que seguem "a confirmar".

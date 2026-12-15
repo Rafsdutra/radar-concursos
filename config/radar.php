@@ -51,6 +51,10 @@ return [
         // PDF original vai quando não há texto (escaneado) ou o quadro de cargos não foi lido; acima disso, vai o texto.
         'pdf_max_bytes' => (int) env('LLM_PDF_MAX_BYTES', 20 * 1024 * 1024),
         'timeout' => (int) env('LLM_TIMEOUT', 120),
+        // Verificação dos nomes de cargo que as regras não confirmam (cargos:review-names): chamada curta
+        // por concurso, só nomes. Mesmo modelo dos editais, a menos que LLM_CARGO_MODEL diga outro.
+        'cargo_model' => env('LLM_CARGO_MODEL', env('LLM_MODEL', 'claude-opus-5-5')),
+        'cargo_daily_limit' => (int) env('LLM_CARGO_DAILY_LIMIT', 100),
     ],
 
     'notifications' => [

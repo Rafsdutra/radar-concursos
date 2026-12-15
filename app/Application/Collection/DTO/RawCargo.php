@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Application\Collection\DTO;
 
+use App\Domain\Concursos\Cargos\NotACargo;
 use App\Domain\Enums\Escolaridade;
 use App\Domain\Enums\Formacao;
 use App\Domain\Normalization\SalaryInfo;
@@ -41,5 +42,17 @@ final readonly class RawCargo
             lotacao: $this->lotacao,
             formacao: $formacao ?? $this->formacao,
         );
+    }
+
+    /** Tem vaga, cadastro reserva ou salário: um dado que só um cargo de verdade tem. */
+    public function temVagaOuSalario(): bool
+    {
+        return $this->vagas !== null || $this->cadastroReserva || $this->salario !== null;
+    }
+
+    /** Fica de fora da lista de cargos (ver NotACargo::rejects). */
+    public function naoECargo(): bool
+    {
+        return NotACargo::rejects($this->nome, $this->temVagaOuSalario());
     }
 }

@@ -7,10 +7,13 @@ namespace App\Providers;
 use App\Application\Collection\CheckSourceHealth;
 use App\Application\Collection\Contracts\AdapterResolver;
 use App\Application\Collection\SourceHealthEvaluator;
+use App\Application\Concursos\ConcursoClassifier;
+use App\Application\Concursos\ReviewCargoNames;
 use App\Application\Contracts\AlertSender;
 use App\Application\Contracts\BancaCatalog;
 use App\Application\Contracts\BatchStructuredExtractor;
 use App\Application\Contracts\CalendarSource;
+use App\Application\Contracts\CargoNameJudge;
 use App\Application\Contracts\ConcursoSearch;
 use App\Application\Contracts\CountCache;
 use App\Application\Contracts\DocumentFetcher;
@@ -36,6 +39,7 @@ use App\Application\Documents\RecordLlmExtraction;
 use App\Application\Documents\SubmitLlmBatch;
 use App\Application\Notifications\DispatchConcursoEvents;
 use App\Infrastructure\Documents\AnthropicBatchExtractor;
+use App\Infrastructure\Documents\AnthropicCargoNameJudge;
 use App\Infrastructure\Documents\AnthropicEditalPrompt;
 use App\Infrastructure\Documents\AnthropicStructuredExtractor;
 use App\Infrastructure\Documents\DocumentTextReader;
@@ -152,6 +156,20 @@ final class ArchitectureServiceProvider extends ServiceProvider
         $this->app->bind(LlmSwitch::class, fn(Application $app) => new SettingsLlmSwitch(
             configured: (bool) $llm($app, 'enabled', false),
             apiKey: (string) $llm($app, 'api_key', ''),
+        ));
+        $this->app->bind(CargoNameJudge::class, fn(Application $app) => new AnthropicCargoNameJudge(
+            apiKey: (string) $llm($app, 'api_key', ''),
+            model: (string) ($llm($app, 'cargo_model') ?: $llm($app, 'model', 'claude-opus-5-5')),
+            timeoutSeconds: (float) $llm($app, 'timeout', 120),
+        ));
+        $this->app->bind(ReviewCargoNames::class, fn(Application $app) => new ReviewCargoNames(
+            judge: $app->make(CargoNameJudge::class),
+            switch: $app->make(LlmSwitch::class),
+            classifier: $app->make(ConcursoClassifier::class),
+            counts: $app->make(CountCache::class),
+            clock: $app->make(ClockInterface::class),
+            logger: $app->make(LoggerInterface::class),
+            dailyLimit: (int) $llm($app, 'cargo_daily_limit', 100),
         ));
         $this->app->bind(LlmControl::class, fn(Application $app) => new LlmControl(
             switch: $app->make(LlmSwitch::class),

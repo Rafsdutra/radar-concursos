@@ -12,8 +12,8 @@ use App\Models\Cargo;
 use App\Models\Concurso;
 
 /**
- * Caso de uso: tira dos concursos os "cargos" que não são cargos (taxa, título de seção, frase da
- * notícia: ver NotACargo), gravados antes do filtro existir. Cargo com campo da revisão manual fica.
+ * Caso de uso: tira dos concursos os "cargos" que não são cargos (taxa, título de seção, etapa,
+ * disciplina da prova, frase da notícia: ver NotACargo), gravados antes do filtro existir. Cargo com campo da revisão manual fica.
  * O concurso que ficar sem cargo ganha o cargo genérico e é reclassificado.
  */
 final readonly class PruneInvalidCargos
@@ -27,11 +27,11 @@ final readonly class PruneInvalidCargos
     public function __invoke(bool $apply): array
     {
         $found = [];
-        Cargo::query()->select(['id', 'concurso_id', 'nome', 'field_authority'])->chunkById(500, function ($cargos) use (&$found): void {
+        Cargo::query()->select(['id', 'concurso_id', 'nome', 'field_authority', ...Cargo::DADOS_DE_CARGO])->chunkById(500, function ($cargos) use (&$found): void {
             foreach ($cargos as $cargo) {
                 /** @var Cargo $cargo */
                 $manual = in_array(DataAuthority::Manual->value, (array) ($cargo->field_authority ?? []), true);
-                if (! $manual && $cargo->nome !== GenericCargo::NAME && NotACargo::matches($cargo->nome)) {
+                if (! $manual && $cargo->nome !== GenericCargo::NAME && NotACargo::rejects($cargo->nome, $cargo->temVagaOuSalario())) {
                     $found[] = ['concurso_id' => (int) $cargo->concurso_id, 'cargo_id' => (int) $cargo->id, 'nome' => $cargo->nome];
                 }
             }

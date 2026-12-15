@@ -33,6 +33,14 @@ it('reconhece o que não é cargo', function (string $nome) {
     'guia de estudo' => 'Por onde começar a estudar?',
     'perfil da banca' => 'Perfil da banca',
     'começa minúsculo' => 'semanal Básico Inicial horas',
+    'etapa: avaliação' => 'Avaliação psicológica',
+    'etapa: exame' => 'Exame médico admissional',
+    'etapa: prova de disciplina' => 'Prova de Língua Portuguesa',
+    'etapa: prova com autor' => 'Prova discursiva — Leonardo Murga',
+    'etapa: data' => 'Data da prova objetiva',
+    'etapa: teste' => 'Teste de aptidão física',
+    'fórmula da nota' => 'PT = nota da Prova de Títulos',
+    'fórmula da média' => 'MF = média do RF, aproximada a centésimos',
 ]);
 
 it('deixa passar cargos de verdade, mesmo com essas palavras no nome', function (string $nome) {
@@ -50,4 +58,18 @@ it('deixa passar cargos de verdade, mesmo com essas palavras no nome', function 
     'Controlador de Materiais',
     'Psicólogo, jornada de 40 horas',
     'Vários cargos',
+    'Agente de Controle Interno',
+    'Examinador de Trânsito',
+    'Avaliador Educacional',
 ]);
+
+it('disciplina da prova só deixa de ser cargo sem vaga nem salário', function (string $nome) {
+    expect(NotACargo::rejects($nome, false))->toBeTrue()
+        // "Matemática" com 17 vagas é área de Professor.
+        ->and(NotACargo::rejects($nome, true))->toBeFalse();
+})->with(['Língua Portuguesa', 'Matemática', 'Conhecimentos Específicos', 'Noções de Direito Administrativo', 'Raciocínio Lógico', 'Legislação', 'Matemática e Raciocínio Lógico']);
+
+it('rejects() também recusa o que matches() recusa, com ou sem dados', function () {
+    expect(NotACargo::rejects('Avaliação psicológica', true))->toBeTrue()
+        ->and(NotACargo::rejects('Analista de Sistemas', false))->toBeFalse();
+});

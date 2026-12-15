@@ -54,6 +54,21 @@ class Cargo extends Model
         'formacao', 'formacao_declarada', 'field_authority',
     ];
 
+    /** Colunas que temVagaOuSalario() lê (para selects parciais). */
+    public const array DADOS_DE_CARGO = ['vagas', 'cadastro_reserva', 'salario_base', 'remuneracao_total', 'salario_min', 'salario_max', 'salario_estimado'];
+
+    /**
+     * Tem vaga, cadastro reserva ou salário próprio: um dado que só um cargo de verdade tem. Salário
+     * estimado (o do concurso copiado para o cargo) não conta.
+     */
+    public function temVagaOuSalario(): bool
+    {
+        $salario = ! $this->salario_estimado
+            && ($this->salario_base !== null || $this->remuneracao_total !== null || $this->salario_min !== null || $this->salario_max !== null);
+
+        return $this->vagas !== null || $this->cadastro_reserva || $salario;
+    }
+
     /** @return array<string, string> */
     protected function casts(): array
     {

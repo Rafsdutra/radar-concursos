@@ -7,6 +7,7 @@ use App\Application\Concursos\MergeConcursos;
 use App\Application\Concursos\MergeDuplicateCargos;
 use App\Application\Concursos\PruneInvalidCargos;
 use App\Application\Concursos\ReclassifyConcursos;
+use App\Application\Concursos\ReviewCargoNames;
 use App\Application\Concursos\StatusRefresher;
 use App\Application\Documents\CollectLlmBatches;
 use App\Application\Documents\ExtractWithLlm;
@@ -156,6 +157,19 @@ Artisan::command('cargos:prune-invalid {--apply : remove de fato (sem ela, só l
     $this->info(count($found) . ' cargo(s) inválido(s) ' . ($this->option('apply') ? 'removido(s).' : 'encontrado(s); rode com --apply para remover.'));
 })->purpose('Tira dos concursos os "cargos" que não são cargos (taxa, título de seção, frase da notícia)');
 
+Artisan::command('cargos:review-names {--limit=50 : concursos verificados nesta rodada} {--dry-run : só pergunta e lista, sem remover}', function (ReviewCargoNames $review) {
+    $result = $review((int) $this->option('limit'), ! $this->option('dry-run'));
+    foreach ($result['removed'] as $r) {
+        $this->line("#{$r['concurso_id']}  {$r['nome']}");
+    }
+    $this->info(match ($result['status']) {
+        'disabled' => 'IA desligada (Admin → Revisão) ou não configurada: nada verificado.',
+        'limit' => 'Limite diário de verificações atingido.',
+        'failed' => "Falha na API depois de {$result['checked']} concurso(s); o resto fica para a próxima rodada.",
+        default => "{$result['checked']} concurso(s) verificado(s); " . count($result['removed']) . ' nome(s) ' . ($this->option('dry-run') ? 'seriam removidos (dry-run).' : 'removido(s).'),
+    });
+})->purpose('IA confere os nomes de cargo que as regras não confirmam e tira os que não são cargo');
+
 Artisan::command('cargos:merge-duplicates {--apply : junta de fato (sem ela, só lista)}', function (MergeDuplicateCargos $merge) {
     $found = $merge((bool) $this->option('apply'));
     foreach ($found as $f) {
@@ -227,6 +241,8 @@ Schedule::command('documents:recheck')->weeklyOn(1, '04:00');
 // 20:25; o cron recomeça à meia-noite); os resultados são buscados a cada 10 min.
 Schedule::command('llm:submit')->cron('25 */5 * * *')->withoutOverlapping();
 Schedule::command('llm:collect')->everyTenMinutes()->withoutOverlapping();
+// Nomes de cargo em dúvida (o que as regras não confirmam): a cada hora, só listas novas ou alteradas.
+Schedule::command('cargos:review-names')->hourlyAt(40)->withoutOverlapping();
 
 // Saúde das fontes: sem sucesso há mais de N horas → admin.
 Schedule::command('sources:health')->hourlyAt(20);

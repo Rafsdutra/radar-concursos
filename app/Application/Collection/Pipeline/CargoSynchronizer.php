@@ -10,7 +10,6 @@ use App\Application\Concursos\CargoMerger;
 use App\Domain\Concursos\Cargos\CargoListMerge;
 use App\Domain\Concursos\Cargos\CargoName;
 use App\Domain\Concursos\Cargos\GenericCargo;
-use App\Domain\Concursos\Cargos\NotACargo;
 use App\Domain\Enums\DataAuthority;
 use App\Domain\Enums\Escolaridade;
 use App\Domain\Normalization\EscolaridadeParser;
@@ -35,8 +34,13 @@ final class CargoSynchronizer
         $cargos = $concurso->cargos()->get()->keyBy(static fn(Cargo $c) => CargoName::identity($c->nome_normalizado));
         $placeholderKey = GenericCargo::KEY;
         $singleLevel = $this->singleLevel($raw->escolaridades);
-        // Taxas, títulos de seção e frases que as fontes listam como cargo ficam de fora.
-        $rawCargos = array_values(array_filter($raw->cargos, static fn(RawCargo $c) => ! NotACargo::matches($c->nome)));
+        // Taxas, títulos de seção, etapas, disciplinas da prova e frases que as fontes listam como cargo
+        // ficam de fora, assim como os nomes que a IA já recusou neste concurso (ReviewCargoNames).
+        $rejected = array_flip($concurso->rejectedCargoKeys());
+        $rawCargos = array_values(array_filter(
+            $raw->cargos,
+            static fn(RawCargo $c) => ! $c->naoECargo() && ! isset($rejected[TextNormalizer::normalize($c->nome)]),
+        ));
 
         if ($rawCargos !== [] && $cargos->has($placeholderKey)) {
             $cargos->get($placeholderKey)?->delete();

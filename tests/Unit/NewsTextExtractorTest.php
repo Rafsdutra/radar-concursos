@@ -32,6 +32,27 @@ it('uma frase comum encerra a seção: listas seguintes não viram cargos', func
     ]))->toBe(['Contador']);
 });
 
+it('frase que apresenta a lista de uma etapa não é rótulo: requisitos da avaliação não viram cargos', function () {
+    // Gran Cursos, GCM Balneário Camboriú: o parágrafo da avaliação psicológica cita "o cargo".
+    expect(extractCargos([
+        ['h', 'Cargos e vagas'],
+        ['li', 'Guarda Municipal (Vencimento-base de R$ 3.768,23)'],
+        ['h', 'Avaliação Psicológica'],
+        ['p', 'A etapa verificará a compatibilidade do candidato com as atribuições do cargo.'],
+        ['p', 'O edital prevê a análise de requisitos como:'],
+        ['li', 'Atenção e vigilância;'],
+        ['li', 'Autocontrole emocional e controle de impulsos;'],
+    ]))->toBe(['Guarda Municipal']);
+});
+
+it('frase que apresenta a lista e fala de cargos mantém a seção', function () {
+    expect(extractCargos([
+        ['p', 'O concurso oferece vagas para os cargos de nível superior.'],
+        ['p', 'Os cargos da secretaria têm as seguintes vagas:'],
+        ['li', 'Contador (2 vagas)'],
+    ]))->toBe(['Contador']);
+});
+
 it('rótulo sem uma seção de cargos antes não abre a seção', function () {
     expect(extractCargos([
         ['p', 'Secretaria de Estado da Educação (SEDUC)'],
