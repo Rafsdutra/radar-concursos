@@ -28,6 +28,13 @@ final class NewsTextExtractor
 
     private const string CARGO_CONTEXT = '/vaga|cargo|fun[cç][aã]o|fun[cç][oõ]es|cadastro|oportunidade|especialidade|profissionais|contrata/iu';
 
+    /**
+     * Parágrafo ou título sobre o conteúdo da prova ("Saiba quais disciplinas foram exigidas de acordo com o
+     * cargo:", "Conhecimentos específicos para o Cargo 1: Analista Técnico"): a lista seguinte é de
+     * disciplinas, mesmo que o texto cite o cargo. Testado no texto normalizado (sem acento).
+     */
+    private const string PROVA_CONTEXT = '/\b(?:disciplinas?|conteudo programatico|materias|questoes|conhecimentos (?:gerais|especificos|basicos|tecnicos))\b/';
+
     /** @param  list<array{type: string, text: string}>  $blocks  type: p | li | h */
     public function extract(array $blocks, ?CarbonImmutable $ref = null): ExtractedNews
     {
@@ -74,7 +81,7 @@ final class NewsTextExtractor
 
         foreach ($blocks as $block) {
             if ($block['type'] === 'h') {
-                $listContext = (bool) preg_match(self::CARGO_CONTEXT, $block['text']);
+                $listContext = (bool) preg_match(self::CARGO_CONTEXT, $block['text']) && ! self::isProvaContext($block['text']);
                 $contextEscolaridade = null;
                 $contextFormacao = null;
 
@@ -90,6 +97,11 @@ final class NewsTextExtractor
             }
 
             // parágrafo
+            if (self::isProvaContext($block['text'])) {
+                $listContext = false;
+
+                continue;
+            }
             // Rótulo de grupo entre as listas ("Secretaria de Estado da Educação (SEDUC)", "Nível
             // superior"): concursos unificados agrupam os cargos por órgão. Não encerra a seção.
             if ($listContext && self::isGroupLabel($block['text'])) {
@@ -112,6 +124,14 @@ final class NewsTextExtractor
         }
 
         return array_values($cargos);
+    }
+
+    /** Lista de disciplinas da prova. Disciplina de professor ("vagas nas seguintes disciplinas") é área do cargo. */
+    private static function isProvaContext(string $text): bool
+    {
+        $n = TextNormalizer::normalize($text);
+
+        return preg_match(self::PROVA_CONTEXT, $n) === 1 && preg_match('/\b(?:professor(?:es|a)?|docentes?|magisterio)\b/', $n) !== 1;
     }
 
     /** Parágrafo curto que nomeia um grupo, não uma frase: sem pontuação final nem valores. */

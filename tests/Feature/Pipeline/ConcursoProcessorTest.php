@@ -215,6 +215,18 @@ it('deduplica o mesmo concurso vindo de duas fontes', function () {
         ->and(collect($second->events)->pluck('type')->all())->toContain(ConcursoEventType::NovaFonte);
 });
 
+it('ignora a data de prova anterior ao fim das inscrições (erro de digitação da fonte)', function () {
+    $this->processor->process(rawConcurso(['dataProva' => CarbonImmutable::parse('2027-01-17')]), $this->pci, null, $this->today);
+    // A outra fonte escreve o ano errado: prova em janeiro de 2026, com inscrições até novembro de 2026.
+    $second = $this->processor->process(rawConcurso([
+        'url' => 'https://outra.test/concurso-quedas',
+        'dataProva' => CarbonImmutable::parse('2026-01-17'),
+    ]), $this->cnb, null, $this->today);
+
+    expect($second->concurso->fresh()->data_prova?->toDateString())->toBe('2027-01-17')
+        ->and($second->concurso->fresh()->status)->toBe(ConcursoStatus::InscricoesAbertas);
+});
+
 it('não junta concurso público com processo seletivo do mesmo órgão', function () {
     $this->processor->process(rawConcurso(), $this->pci, null, $this->today);
     $this->processor->process(rawConcurso(['url' => 'https://fonte.test/pss', 'tipo' => 'processo_seletivo', 'titulo' => 'PSS']), $this->pci, null, $this->today);

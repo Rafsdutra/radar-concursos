@@ -107,6 +107,13 @@ final class ConcursoMerger
             $concurso->inscricao_inicio = null;
         }
 
+        // Prova antes do fim das inscrições é erro de digitação da fonte ("28 de fevereiro de 2026" com
+        // inscrições até fevereiro de 2027): a data não entra e fica a que já havia.
+        $fimInscricoes = $incoming['inscricao_fim'] ?? $concurso->inscricao_fim?->toDateString();
+        if (isset($incoming['data_prova']) && $fimInscricoes !== null && $incoming['data_prova'] < $fimInscricoes) {
+            unset($incoming['data_prova']);
+        }
+
         $result = FieldMerge::incorporate(AuthorityStamps::fromArray((array) ($concurso->field_authority ?? [])), $incoming, $authority);
         foreach ($result->changes as $field => $value) {
             $concurso->setAttribute($field, $value);

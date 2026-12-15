@@ -88,3 +88,14 @@ it('lê sinais de status e tipo em manchetes', function (string $title, ?Concurs
     ['Concurso Curitiba PR: provas de nível superior domingo (6/12)!', ConcursoStatus::InscricoesEncerradas, TitleSignals::TIPO_CONCURSO],
     ['Concurso PC MA: locais de prova divulgados', ConcursoStatus::InscricoesEncerradas, TitleSignals::TIPO_CONCURSO],
 ]);
+
+it('a manchete decide o tipo antes do resumo', function () {
+    // PCI, Balneário Camboriú: o resumo citava a "seleção", a manchete diz concurso.
+    expect(TitleSignals::tipo('Prefeitura de Balneário Camboriú - SC abre concurso para Guarda Municipal', 'A seleção terá cinco etapas.'))
+        ->toBe(TitleSignals::TIPO_CONCURSO)
+        ->and(TitleSignals::tipo('Prefeitura de Canela abre processo seletivo', 'Concurso público anterior foi homologado.'))
+        ->toBe(TitleSignals::TIPO_SELETIVO)
+        // Manchete sem nenhum dos dois: o resumo desempata.
+        ->and(TitleSignals::tipo('Prefeitura de Canela abre 20 vagas', 'Processo seletivo simplificado para contratação temporária.'))
+        ->toBe(TitleSignals::TIPO_SELETIVO);
+});

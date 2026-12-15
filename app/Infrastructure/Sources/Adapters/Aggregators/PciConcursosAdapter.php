@@ -159,7 +159,7 @@ class PciConcursosAdapter extends AbstractHtmlAdapter
             municipioNome: $municipio,
             esfera: $esfera,
             statusHint: $statusHint,
-            tipo: TitleSignals::tipo($headline . ' ' . $resumo),
+            tipo: TitleSignals::tipo($headline, $resumo ?? ''),
             numeroEdital: $news->numeroEdital,
             ano: $publishedAt?->year,
             inscricaoInicio: $inicio,

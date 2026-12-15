@@ -53,6 +53,28 @@ it('frase que apresenta a lista e fala de cargos mantém a seção', function ()
     ]))->toBe(['Contador']);
 });
 
+it('as disciplinas da prova por cargo não viram cargos', function () {
+    // Gran Cursos, SUSEP: os parágrafos citam "o cargo", mas apresentam as disciplinas.
+    expect(extractCargos([
+        ['p', 'Foram solicitadas vagas para os cargos de:'],
+        ['li', 'Agente Executivo (70 vagas)'],
+        ['h', 'Disciplinas'],
+        ['p', 'Saiba quais disciplinas foram exigidas de acordo com o cargo:'],
+        ['p', 'Conhecimentos gerais (para todos os cargos)'],
+        ['li', 'Mercado de Seguros, Previdência Complementar Aberta, Capitalização e Resseguros: 20 questões.'],
+        ['p', 'Conhecimentos específicos para o Cargo 4: Analista Técnico (Tecnologia da Informação e Ciência de Dados)'],
+        ['li', 'Engenharia de Software: 20 questões;'],
+        ['li', 'Gestão de TI: 10 questões.'],
+    ]))->toBe(['Agente Executivo']);
+});
+
+it('disciplinas de professor continuam sendo áreas do cargo', function () {
+    expect(extractCargos([
+        ['p', 'Há vagas para professor nas seguintes disciplinas:'],
+        ['li', 'Matemática (3 vagas)'],
+    ]))->toBe(['Matemática']);
+});
+
 it('rótulo sem uma seção de cargos antes não abre a seção', function () {
     expect(extractCargos([
         ['p', 'Secretaria de Estado da Educação (SEDUC)'],

@@ -150,7 +150,7 @@ class GranCursosAdapter extends AbstractHtmlAdapter
             municipioNome: $municipio,
             esfera: $esfera,
             statusHint: $statusHint,
-            tipo: TitleSignals::tipo($headline . ' ' . $news->text),
+            tipo: TitleSignals::tipo($headline, $news->text),
             numeroEdital: $news->numeroEdital,
             ano: $publishedAt?->year,
             inscricaoInicio: $news->inscricaoInicio,

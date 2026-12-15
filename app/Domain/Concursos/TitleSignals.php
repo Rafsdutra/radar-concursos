@@ -36,16 +36,25 @@ final class TitleSignals
         };
     }
 
-    public static function tipo(string $text): string
+    /**
+     * Concurso público ou processo seletivo. Com $contexto (resumo ou texto da notícia), a manchete decide
+     * primeiro: "abre concurso para Guarda Municipal" é concurso mesmo que o resumo fale em "seleção"; o
+     * contexto só desempata quando a manchete não diz nem uma coisa nem outra.
+     */
+    public static function tipo(string $text, string $contexto = ''): string
     {
         $t = TextNormalizer::normalize($text);
         if (preg_match('/concursos? publicos?/', $t)) {
             return self::TIPO_CONCURSO;
         }
+        if (preg_match('/processo seletivo|\bseletivo|\bselecao|\bpss\b|contratacao temporaria|\btemporari|\bestagi/', $t)) {
+            return self::TIPO_SELETIVO;
+        }
+        if ($contexto === '' || preg_match('/\bconcursos?\b/', $t)) {
+            return self::TIPO_CONCURSO;
+        }
 
-        return preg_match('/processo seletivo|\bseletivo|\bselecao|\bpss\b|contratacao temporaria|\btemporari|\bestagi/', $t)
-            ? self::TIPO_SELETIVO
-            : self::TIPO_CONCURSO;
+        return self::tipo($contexto);
     }
 
     public static function isRetificacao(string $text): bool
