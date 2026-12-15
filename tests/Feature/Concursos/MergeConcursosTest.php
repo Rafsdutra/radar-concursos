@@ -133,6 +133,16 @@ it('recusa juntar concurso público com processo seletivo ou um concurso com ele
         ->and(Concurso::query()->count())->toBe(2);
 });
 
+it('com o tipo certo informado, junta mesmo quando as fontes discordaram do tipo', function () {
+    $this->absorb->update(['tipo' => 'processo_seletivo']);
+
+    $merged = app(MergeConcursos::class)($this->keep->id, $this->absorb->id, 'processo_seletivo');
+
+    expect($merged->tipo)->toBe('processo_seletivo')
+        ->and(Concurso::query()->find($this->absorb->id))->toBeNull()
+        ->and(fn() => app(MergeConcursos::class)($this->keep->id, $this->absorb->id, 'estagio'))->toThrow(BusinessRuleViolation::class);
+});
+
 it('o comando mostra os dois e junta com --force', function () {
     $this->artisan('concursos:merge', ['keep' => $this->keep->id, 'absorb' => $this->absorb->id, '--force' => true])
         ->expectsOutputToContain("#{$this->absorb->id} juntado em #{$this->keep->id}")

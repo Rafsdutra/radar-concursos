@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use App\Http\Controllers\Admin\DocumentController;
+use App\Http\Controllers\Admin\DuplicateController;
 use App\Http\Controllers\Admin\InterestCriteriaController;
 use App\Http\Controllers\Admin\ReviewController;
 use App\Http\Controllers\Admin\SourceController;
@@ -63,6 +64,10 @@ Route::middleware(['auth', 'throttle:web'])->group(function () {
         Route::post('/sugestoes/{suggestion}/aplicar', [ReviewController::class, 'applySuggestion'])->name('suggestions.apply');
         Route::post('/sugestoes/{suggestion}/descartar', [ReviewController::class, 'rejectSuggestion'])->name('suggestions.reject');
         Route::patch('/ia', [ReviewController::class, 'toggleLlm'])->name('llm.toggle');
+
+        Route::get('/duplicados', [DuplicateController::class, 'index'])->name('duplicates.index');
+        Route::post('/duplicados/juntar', [DuplicateController::class, 'merge'])->middleware('throttle:30,1')->name('duplicates.merge');
+        Route::post('/duplicados/descartar', [DuplicateController::class, 'dismiss'])->name('duplicates.dismiss');
         Route::post('/documentos/{document}/reprocessar', [DocumentController::class, 'reprocess'])->middleware('throttle:10,1')->name('documents.reprocess');
     });
 });

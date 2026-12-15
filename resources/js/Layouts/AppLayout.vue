@@ -71,6 +71,13 @@ const nav: NavItem[] = [
         match: 'admin.review.*',
         adminOnly: true,
     },
+    {
+        label: 'Duplicados',
+        icon: 'pi pi-clone',
+        route: 'admin.duplicates.index',
+        match: 'admin.duplicates.*',
+        adminOnly: true,
+    },
     { label: 'Conta', icon: 'pi pi-user', route: 'settings.security', match: 'settings.*', mobile: true },
 ];
 

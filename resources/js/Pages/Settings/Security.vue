@@ -134,6 +134,9 @@ if (props.twoFactorEnabled && !props.twoFactorConfirmed) void loadSetup();
                         <Link :href="route('admin.review.index')" class="text-primary hover:underline">
                             <i class="pi pi-check-square mr-2" />Revisão de extração
                         </Link>
+                        <Link :href="route('admin.duplicates.index')" class="text-primary hover:underline">
+                            <i class="pi pi-clone mr-2" />Concursos duplicados
+                        </Link>
                         <Link :href="route('admin.sources.index')" class="text-primary hover:underline">
                             <i class="pi pi-server mr-2" />Fontes de coleta
                         </Link>

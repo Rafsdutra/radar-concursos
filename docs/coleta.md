@@ -36,6 +36,12 @@ filtro por cargo → fontes/documentos → eventos (mudanças) → versão`.
   de onde parou. `--force` baixa tudo de novo.
 - **Salário:** quando a fonte só informa a faixa do concurso, ela vira um teto: cargo com teto abaixo
   do mínimo é descartado; acima, vai para "salário desconhecido" (e para a fila de revisão).
+- **Duplicados que escaparam:** Admin → Duplicados lista pares em andamento do mesmo órgão com o mesmo
+  edital, a mesma data de prova, o mesmo fim de inscrições ou metade dos cargos em comum (editais
+  diferentes nunca são par; `DuplicateSignals`). "Juntar" usa o `MergeConcursos` com o tipo escolhido
+  (a duplicata típica é a mesma notícia lida como concurso numa fonte e como seletivo em outra);
+  "Não são o mesmo" grava o par em `concurso_duplicate_dismissals` e ele não volta. Na linha de comando:
+  `concursos:merge {fica} {absorve}`.
 
 Comandos:
 

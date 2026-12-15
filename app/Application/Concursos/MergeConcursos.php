@@ -9,6 +9,7 @@ use App\Application\Contracts\TransactionRunner;
 use App\Application\Exceptions\BusinessRuleViolation;
 use App\Domain\Concursos\Authority\AuthorityStamps;
 use App\Domain\Concursos\Authority\FieldMerge;
+use App\Domain\Concursos\TitleSignals;
 use App\Models\Cargo;
 use App\Models\Concurso;
 use App\Models\ConcursoEvent;
@@ -45,15 +46,26 @@ final readonly class MergeConcursos
         private ClockInterface $clock,
     ) {}
 
-    public function __invoke(int $keepId, int $absorbId): Concurso
+    /**
+     * @param  string|null  $tipo  tipo certo quando os dois discordam (a mesma notícia lida como concurso numa
+     *                             fonte e como processo seletivo em outra); sem ele, tipos diferentes são recusados
+     */
+    public function __invoke(int $keepId, int $absorbId, ?string $tipo = null): Concurso
     {
         if ($keepId === $absorbId) {
             throw new BusinessRuleViolation('Um concurso não pode ser juntado com ele mesmo.');
         }
+        if ($tipo !== null && ! in_array($tipo, [TitleSignals::TIPO_CONCURSO, TitleSignals::TIPO_SELETIVO], true)) {
+            throw new BusinessRuleViolation("Tipo desconhecido: {$tipo}.");
+        }
 
-        $merged = $this->transactions->run(function () use ($keepId, $absorbId): Concurso {
+        $merged = $this->transactions->run(function () use ($keepId, $absorbId, $tipo): Concurso {
             $keep = Concurso::query()->lockForUpdate()->findOrFail($keepId);
             $absorb = Concurso::query()->lockForUpdate()->findOrFail($absorbId);
+            if ($tipo !== null) {
+                $keep->tipo = $tipo;
+                $absorb->tipo = $tipo;
+            }
             if ($keep->tipo !== $absorb->tipo) {
                 throw new BusinessRuleViolation("Tipos diferentes ({$keep->tipo} × {$absorb->tipo}): não são o mesmo concurso.");
             }
