@@ -67,7 +67,12 @@ it('disciplina da prova só deixa de ser cargo sem vaga nem salário', function 
     expect(NotACargo::rejects($nome, false))->toBeTrue()
         // "Matemática" com 17 vagas é área de Professor.
         ->and(NotACargo::rejects($nome, true))->toBeFalse();
-})->with(['Língua Portuguesa', 'Matemática', 'Conhecimentos Específicos', 'Noções de Direito Administrativo', 'Raciocínio Lógico', 'Legislação', 'Matemática e Raciocínio Lógico']);
+})->with(['Língua Portuguesa', 'Matemática', 'Conhecimentos Específicos', 'Noções de Direito Administrativo', 'Raciocínio Lógico', 'Legislação', 'Matemática e Raciocínio Lógico', 'Informática', 'Execução Penal']);
+
+it('"Informática" sozinha é disciplina, mas o cargo da área passa', function () {
+    expect(NotACargo::rejects('Técnico em Informática', false))->toBeFalse()
+        ->and(NotACargo::rejects('Informática Educativa — Professor', false))->toBeFalse();
+});
 
 it('rejects() também recusa o que matches() recusa, com ou sem dados', function () {
     expect(NotACargo::rejects('Avaliação psicológica', true))->toBeTrue()

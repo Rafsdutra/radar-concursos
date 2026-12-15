@@ -37,7 +37,7 @@ final class NotACargo
      * Administrativo", "Raciocínio Lógico". Ambígua: "Matemática" também é área de Professor, por isso
      * só é descartada sem vagas nem salário (ver rejects()).
      */
-    private const string DISCIPLINA = '/^(?:lingua (?:portuguesa|inglesa|espanhola|estrangeira)|matematica|raciocinio[ -]logico|conhecimentos?\b|nocoes\b|legislacao\b|atualidades|informatica basica|etica\b)/';
+    private const string DISCIPLINA = '/^(?:lingua (?:portuguesa|inglesa|espanhola|estrangeira)|matematica|raciocinio[ -]logico|conhecimentos?\b|nocoes\b|legislacao\b|atualidades|informatica(?: basica)?$|execucao penal$|etica\b)/';
 
     /** Fórmula de nota do edital: "PT = nota da Prova de Títulos", "MF = média do RF". */
     private const string FORMULA = '/^\S{1,5}\s*=\s/u';
