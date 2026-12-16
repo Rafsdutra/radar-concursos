@@ -115,9 +115,7 @@ function submit(): void {
                 coletas futuras.
             </p>
 
-            <div
-                class="flex flex-wrap items-center gap-x-4 gap-y-2 rounded-xl border border-surface-200 p-3 dark:border-surface-800"
-            >
+            <div class="card flex flex-wrap items-center gap-x-4 gap-y-2 p-3 sm:px-4">
                 <label class="flex items-center gap-2 text-sm font-medium">
                     <ToggleSwitch
                         :model-value="llm.on"
@@ -159,7 +157,7 @@ function submit(): void {
                 <li v-for="c in concursos.data" :key="c.id">
                     <Link
                         :href="route('admin.review.show', c.id)"
-                        class="flex flex-col gap-1 rounded-xl border border-surface-200 p-3 hover:bg-surface-50 dark:border-surface-800 dark:hover:bg-surface-800"
+                        class="card card-hover flex flex-col gap-1 p-3 sm:px-4"
                     >
                         <span class="flex items-center gap-2">
                             <span class="min-w-0 flex-1 truncate font-medium">{{ c.orgao }}</span>

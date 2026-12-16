@@ -71,6 +71,23 @@
     }
 }
 
+/*
+ * Campos "elevados" no escuro: o Aura pinta o fundo dos campos de surface-950 (quase preto), que some
+ * dentro de cartões e painéis. Dentro de .fields-raised eles ficam grafite, um tom acima do cartão,
+ * com borda visível. A troca é nas variáveis de cada componente: as de form-field são resolvidas no
+ * :root e não mudariam nada aqui.
+ */
+.dark .fields-raised {
+    --p-inputtext-background: color-mix(in srgb, var(--p-surface-800) 65%, var(--p-surface-900));
+    --p-inputtext-border-color: var(--p-surface-700);
+    --p-inputtext-disabled-background: var(--p-surface-800);
+    --p-select-background: color-mix(in srgb, var(--p-surface-800) 65%, var(--p-surface-900));
+    --p-select-border-color: var(--p-surface-700);
+    --p-select-disabled-background: var(--p-surface-800);
+    --p-checkbox-background: var(--p-surface-800);
+    --p-checkbox-border-color: var(--p-surface-600);
+}
+
 /* Áreas seguras de PWA instalada no iOS (notch / home indicator). */
 .safe-top {
     padding-top: env(safe-area-inset-top);

@@ -138,41 +138,67 @@ function cargoError(i: number, field: string): string | undefined {
 <template>
     <AppLayout title="Revisar concurso">
         <template #actions>
-            <Link :href="route('concursos.show', concurso.id)" class="text-sm text-primary hover:underline"
-                >Ver página</Link
+            <Link
+                :href="route('concursos.show', concurso.id)"
+                class="inline-flex items-center gap-1 text-sm text-primary hover:underline"
             >
+                Ver página <i class="pi pi-external-link text-xs" />
+            </Link>
         </template>
 
-        <div class="mx-auto flex max-w-5xl flex-col gap-4">
-            <header>
-                <h2 class="text-lg font-semibold">{{ concurso.orgao }}</h2>
-                <p class="text-sm text-surface-600 dark:text-surface-300">{{ concurso.titulo }}</p>
-                <p class="mt-1 flex flex-wrap items-center gap-1.5 text-xs text-surface-500">
-                    {{ concurso.municipio ? `${concurso.municipio} · ` : '' }}{{ concurso.uf ?? 'Nacional' }} ·
-                    {{ concurso.status_label }}<template v-if="concurso.banca"> · {{ concurso.banca }}</template>
+        <div class="fields-raised mx-auto flex max-w-5xl flex-col gap-4 pb-4">
+            <Link
+                :href="route('admin.review.index')"
+                class="inline-flex w-fit items-center gap-1 text-sm text-surface-500 hover:text-primary"
+            >
+                <i class="pi pi-arrow-left text-xs" /> Fila de revisão
+            </Link>
+
+            <header class="card p-4 sm:p-5">
+                <div class="flex flex-wrap items-start gap-3">
+                    <div class="min-w-0 flex-1">
+                        <p class="text-xs font-medium tracking-wide text-surface-500 uppercase">
+                            #{{ concurso.id }} · {{ concurso.status_label }}
+                        </p>
+                        <h2 class="mt-1 text-lg font-semibold">{{ concurso.orgao }}</h2>
+                        <p class="text-sm text-surface-600 dark:text-surface-300">{{ concurso.titulo }}</p>
+                    </div>
+                    <Tag v-if="concurso.reviewed_at" value="Revisado" icon="pi pi-check" severity="success" />
+                </div>
+                <div class="mt-3 flex flex-wrap items-center gap-2 text-xs">
+                    <span class="meta-chip">
+                        <i class="pi pi-map-marker" />
+                        {{ concurso.municipio ? `${concurso.municipio}/` : '' }}{{ concurso.uf ?? 'Nacional' }}
+                    </span>
+                    <span v-if="concurso.banca" class="meta-chip"
+                        ><i class="pi pi-building" />{{ concurso.banca }}</span
+                    >
                     <Tag
                         v-for="r in concurso.review_reasons"
                         :key="r"
                         :value="r"
-                        severity="secondary"
+                        icon="pi pi-flag"
+                        severity="warn"
                         class="!text-xs"
                     />
-                    <Tag v-if="concurso.reviewed_at" value="Revisado" severity="success" class="!text-xs" />
-                </p>
+                </div>
             </header>
 
             <!-- Sugestões (LLM) -->
             <section
                 v-for="s in concurso.suggestions"
                 :key="s.id"
-                class="rounded-xl border border-violet-300 bg-violet-50 p-3 dark:border-violet-800 dark:bg-violet-950/30"
+                class="card border-l-4 !border-l-violet-500 p-4 dark:!border-l-violet-400"
             >
                 <div class="flex flex-wrap items-center gap-2">
-                    <i class="pi pi-sparkles text-violet-600" />
-                    <span class="font-medium">Sugestão da extração automática</span>
-                    <span class="text-xs text-surface-500">{{ s.provider }} {{ s.model }}</span>
+                    <span class="section-icon bg-violet-100 text-violet-700 dark:bg-violet-500/15 dark:text-violet-300">
+                        <i class="pi pi-sparkles" />
+                    </span>
+                    <div class="min-w-0">
+                        <h3 class="font-semibold">Sugestão da extração automática</h3>
+                        <p class="text-xs text-surface-500">{{ s.provider }} {{ s.model }}</p>
+                    </div>
                     <div class="ml-auto flex gap-2">
-                        <Button label="Aplicar" icon="pi pi-check" size="small" @click="applySuggestion(s.id)" />
                         <Button
                             label="Descartar"
                             icon="pi pi-times"
@@ -181,99 +207,123 @@ function cargoError(i: number, field: string): string | undefined {
                             severity="secondary"
                             @click="rejectSuggestion(s.id)"
                         />
+                        <Button label="Aplicar" icon="pi pi-check" size="small" @click="applySuggestion(s.id)" />
                     </div>
                 </div>
-                <Message v-if="s.payload._meta?.truncated" severity="warn" size="small" class="mt-2">
+                <Message v-if="s.payload._meta?.truncated" severity="warn" size="small" class="mt-3">
                     O edital é longo e só o começo do texto foi enviado. Confira os cargos do fim do quadro.
                 </Message>
-                <p v-if="s.auto_applied" class="mt-2 text-xs text-surface-600 dark:text-surface-300">
-                    <i class="pi pi-check-circle mr-1 text-emerald-600" />O que não conflitava com a leitura do edital
+                <p v-if="s.auto_applied" class="mt-3 text-xs text-surface-600 dark:text-surface-300">
+                    <i class="pi pi-check-circle mr-1 text-emerald-500" />O que não conflitava com a leitura do edital
                     já foi aplicado{{ s.payload._meta?.input === 'pdf' ? ' (lido direto do PDF)' : '' }}. Falta decidir
                     só as divergências abaixo.
                 </p>
-                <div v-if="s.conflicts.length" class="mt-2 overflow-x-auto">
+                <div
+                    v-if="s.conflicts.length"
+                    class="mt-3 overflow-x-auto rounded-lg border border-surface-200 dark:border-surface-700"
+                >
                     <table class="w-full text-left text-xs">
-                        <thead class="text-surface-500">
+                        <thead class="bg-surface-50 text-surface-500 dark:bg-surface-800/60 dark:text-surface-400">
                             <tr>
-                                <th class="py-1 pr-3 font-medium">Divergência</th>
-                                <th class="py-1 pr-3 font-medium">Leitura do edital</th>
-                                <th class="py-1 font-medium">Sugestão da IA</th>
+                                <th class="px-3 py-2 font-medium">Divergência</th>
+                                <th class="px-3 py-2 font-medium">Leitura do edital</th>
+                                <th class="px-3 py-2 font-medium">Sugestão da IA</th>
                             </tr>
                         </thead>
                         <tbody>
                             <tr
                                 v-for="(c, i) in s.conflicts"
                                 :key="i"
-                                class="border-t border-violet-200 dark:border-violet-900"
+                                class="border-t border-surface-200 dark:border-surface-700"
                             >
-                                <td class="py-1 pr-3">
+                                <td class="px-3 py-2">
                                     {{ c.campo }}<span v-if="c.cargo" class="text-surface-500"> · {{ c.cargo }}</span>
                                 </td>
-                                <td class="py-1 pr-3">{{ c.atual ?? '—' }}</td>
-                                <td class="py-1 font-medium">{{ c.sugerido ?? '—' }}</td>
+                                <td class="px-3 py-2 text-surface-600 dark:text-surface-300">{{ c.atual ?? '—' }}</td>
+                                <td class="px-3 py-2 font-medium text-violet-700 dark:text-violet-300">
+                                    {{ c.sugerido ?? '—' }}
+                                </td>
                             </tr>
                         </tbody>
                     </table>
-                    <p class="mt-1 text-xs text-surface-500">
-                        "Aplicar" usa a sugestão da IA em todas as divergências; "Descartar" mantém a leitura do edital.
-                    </p>
                 </div>
-                <p class="mt-2 text-xs text-surface-600 dark:text-surface-300">
-                    Inscrições: {{ s.payload.inscricao_inicio ?? '?' }} a {{ s.payload.inscricao_fim ?? '?' }} · Prova:
-                    {{ s.payload.data_prova ?? '?' }}
+                <p v-if="s.conflicts.length" class="mt-1.5 text-xs text-surface-500">
+                    "Aplicar" usa a sugestão da IA em todas as divergências; "Descartar" mantém a leitura do edital.
                 </p>
-                <ul class="mt-1 text-sm">
-                    <li v-for="(c, i) in s.payload.cargos ?? []" :key="i">
-                        {{ c.nome }} — {{ c.escolaridade ?? '?' }} ·
-                        {{
-                            (c.remuneracao_total_reais ?? c.salario_base_reais)
-                                ? money(Math.round((c.remuneracao_total_reais ?? c.salario_base_reais ?? 0) * 100))
-                                : 'salário ?'
-                        }}
-                        <span v-if="c.vagas !== null" class="text-surface-500"> · {{ c.vagas }} vaga(s)</span>
+                <div class="mt-3 flex flex-wrap gap-2 text-xs">
+                    <span class="meta-chip">
+                        <i class="pi pi-calendar" />Inscrições {{ s.payload.inscricao_inicio ?? '?' }} a
+                        {{ s.payload.inscricao_fim ?? '?' }}
+                    </span>
+                    <span class="meta-chip"><i class="pi pi-pencil" />Prova {{ s.payload.data_prova ?? '?' }}</span>
+                </div>
+                <ul v-if="s.payload.cargos?.length" class="mt-3 grid gap-1.5 text-sm sm:grid-cols-2">
+                    <li v-for="(c, i) in s.payload.cargos" :key="i" class="inner-panel px-3 py-2">
+                        <span class="font-medium">{{ c.nome }}</span>
+                        <span class="block text-xs text-surface-500">
+                            {{ c.escolaridade ?? 'escolaridade ?' }} ·
+                            {{
+                                (c.remuneracao_total_reais ?? c.salario_base_reais)
+                                    ? money(Math.round((c.remuneracao_total_reais ?? c.salario_base_reais ?? 0) * 100))
+                                    : 'salário ?'
+                            }}<template v-if="c.vagas !== null"> · {{ c.vagas }} vaga(s)</template>
+                        </span>
                     </li>
                 </ul>
-                <p v-if="s.payload.observacoes" class="mt-1 text-xs text-surface-500 italic">
+                <p v-if="s.payload.observacoes" class="mt-2 text-xs text-surface-500 italic">
                     {{ s.payload.observacoes }}
                 </p>
             </section>
 
             <form class="flex flex-col gap-4" @submit.prevent="save">
-                <section
-                    class="grid gap-3 rounded-xl border border-surface-200 p-4 sm:grid-cols-3 dark:border-surface-800"
-                >
-                    <div>
-                        <label class="mb-1 block text-sm font-medium" for="ini">Início das inscrições</label>
-                        <InputText id="ini" v-model="form.inscricao_inicio" type="date" fluid />
-                        <FieldError :message="form.errors.inscricao_inicio" />
+                <section class="card p-4 sm:p-5">
+                    <div class="mb-4 flex items-center gap-3">
+                        <span class="section-icon"><i class="pi pi-calendar" /></span>
+                        <div>
+                            <h3 class="font-semibold">Datas e edital</h3>
+                            <p class="text-xs text-surface-500">Valem sobre o que as fontes informarem.</p>
+                        </div>
                     </div>
-                    <div>
-                        <label class="mb-1 block text-sm font-medium" for="fim">Fim das inscrições</label>
-                        <InputText id="fim" v-model="form.inscricao_fim" type="date" fluid />
-                        <FieldError :message="form.errors.inscricao_fim" />
-                    </div>
-                    <div>
-                        <label class="mb-1 block text-sm font-medium" for="prova">Data da prova</label>
-                        <InputText id="prova" v-model="form.data_prova" type="date" fluid />
-                    </div>
-                    <div>
-                        <label class="mb-1 block text-sm font-medium" for="edital">Nº do edital</label>
-                        <InputText id="edital" v-model="form.numero_edital" fluid />
-                    </div>
-                    <div>
-                        <label class="mb-1 block text-sm font-medium" for="vagas">Vagas (total)</label>
-                        <InputNumber v-model="form.vagas_total" input-id="vagas" :min="0" fluid />
+                    <div class="grid gap-4 sm:grid-cols-3">
+                        <div>
+                            <label class="field-label" for="ini">Início das inscrições</label>
+                            <InputText id="ini" v-model="form.inscricao_inicio" type="date" fluid />
+                            <FieldError :message="form.errors.inscricao_inicio" />
+                        </div>
+                        <div>
+                            <label class="field-label" for="fim">Fim das inscrições</label>
+                            <InputText id="fim" v-model="form.inscricao_fim" type="date" fluid />
+                            <FieldError :message="form.errors.inscricao_fim" />
+                        </div>
+                        <div>
+                            <label class="field-label" for="prova">Data da prova</label>
+                            <InputText id="prova" v-model="form.data_prova" type="date" fluid />
+                        </div>
+                        <div>
+                            <label class="field-label" for="edital">Nº do edital</label>
+                            <InputText id="edital" v-model="form.numero_edital" placeholder="01/2026" fluid />
+                        </div>
+                        <div>
+                            <label class="field-label" for="vagas">Vagas (total)</label>
+                            <InputNumber v-model="form.vagas_total" input-id="vagas" :min="0" fluid />
+                        </div>
                     </div>
                 </section>
 
-                <section class="rounded-xl border border-surface-200 p-4 dark:border-surface-800">
-                    <div class="mb-3 flex items-center">
-                        <h3 class="font-medium">Cargos</h3>
+                <section class="card p-4 sm:p-5">
+                    <div class="mb-4 flex items-center gap-3">
+                        <span class="section-icon"><i class="pi pi-briefcase" /></span>
+                        <div>
+                            <h3 class="font-semibold">Cargos</h3>
+                            <p class="text-xs text-surface-500">
+                                {{ form.cargos.filter((c) => !c.remove).length }} de {{ form.cargos.length }} ficam
+                            </p>
+                        </div>
                         <Button
                             label="Adicionar cargo"
                             icon="pi pi-plus"
                             size="small"
-                            text
+                            outlined
                             class="ml-auto"
                             type="button"
                             @click="addCargo"
@@ -284,87 +334,130 @@ function cargoError(i: number, field: string): string | undefined {
                         <div
                             v-for="(c, i) in form.cargos"
                             :key="i"
-                            class="grid gap-2 rounded-lg border border-surface-200 p-3 sm:grid-cols-6 dark:border-surface-700"
-                            :class="{ 'opacity-50': c.remove }"
+                            class="inner-panel grid gap-3 p-3 sm:grid-cols-6"
+                            :class="{
+                                '!border-red-300 !bg-red-50/70 dark:!border-red-500/40 dark:!bg-red-500/10': c.remove,
+                            }"
                         >
-                            <div class="sm:col-span-3">
-                                <InputText
-                                    v-model="c.nome"
-                                    fluid
-                                    placeholder="Nome do cargo"
-                                    :aria-label="`Nome do cargo ${i + 1}`"
-                                />
-                                <FieldError :message="cargoError(i, 'nome')" />
-                            </div>
-                            <Select
-                                v-model="c.escolaridade"
-                                :options="escolaridades"
-                                option-label="label"
-                                option-value="value"
-                                placeholder="Escolaridade"
-                                show-clear
-                                class="sm:col-span-1"
-                            />
-                            <Select
-                                v-model="c.formacao"
-                                :options="formacoes"
-                                option-label="label"
-                                option-value="value"
-                                placeholder="Formação"
-                                show-clear
-                                class="sm:col-span-2"
-                            />
-                            <InputNumber
-                                v-model="c.salario_base"
-                                mode="currency"
-                                currency="BRL"
-                                locale="pt-BR"
-                                placeholder="Vencimento"
-                                :aria-label="`Vencimento do cargo ${i + 1}`"
-                                class="sm:col-span-2"
-                                fluid
-                            />
-                            <InputNumber
-                                v-model="c.remuneracao_total"
-                                mode="currency"
-                                currency="BRL"
-                                locale="pt-BR"
-                                placeholder="Remuneração total"
-                                :aria-label="`Remuneração total do cargo ${i + 1}`"
-                                class="sm:col-span-2"
-                                fluid
-                            />
-                            <InputNumber
-                                v-model="c.vagas"
-                                :min="0"
-                                placeholder="Vagas"
-                                :aria-label="`Vagas do cargo ${i + 1}`"
-                                fluid
-                            />
-                            <InputText
-                                v-model="c.jornada"
-                                placeholder="40h"
-                                :aria-label="`Jornada do cargo ${i + 1}`"
-                                fluid
-                            />
-                            <div class="flex items-center gap-4 text-sm sm:col-span-6">
-                                <label class="flex items-center gap-1.5">
-                                    <Checkbox v-model="c.cadastro_reserva" binary /> Cadastro reserva
-                                </label>
-                                <span v-if="c.salario_faixa" class="text-xs text-surface-500">
-                                    Estimado pela faixa do concurso: {{ money(c.salario_faixa[0]) }} –
-                                    {{ money(c.salario_faixa[1]) }}
+                            <div class="flex items-center gap-2 sm:col-span-6">
+                                <span class="text-xs font-semibold tracking-wide text-surface-500 uppercase">
+                                    Cargo {{ i + 1 }}
                                 </span>
-                                <label class="ml-auto flex items-center gap-1.5 text-red-600">
+                                <Tag v-if="c.id === null" value="Novo" severity="info" class="!text-xs" />
+                                <Tag v-if="c.remove" value="Será removido" severity="danger" class="!text-xs" />
+                                <label
+                                    class="ml-auto flex cursor-pointer items-center gap-1.5 text-sm text-red-600 dark:text-red-400"
+                                >
                                     <Checkbox v-model="c.remove" binary /> Remover
                                 </label>
                             </div>
+                            <div class="sm:col-span-3">
+                                <label class="field-label" :for="`cargo-nome-${i}`">Nome</label>
+                                <InputText
+                                    :id="`cargo-nome-${i}`"
+                                    v-model="c.nome"
+                                    fluid
+                                    placeholder="Nome do cargo"
+                                    :disabled="c.remove"
+                                />
+                                <FieldError :message="cargoError(i, 'nome')" />
+                            </div>
+                            <div class="sm:col-span-1">
+                                <label class="field-label" :for="`cargo-esc-${i}`">Escolaridade</label>
+                                <Select
+                                    v-model="c.escolaridade"
+                                    :label-id="`cargo-esc-${i}`"
+                                    :options="escolaridades"
+                                    option-label="label"
+                                    option-value="value"
+                                    placeholder="—"
+                                    show-clear
+                                    fluid
+                                    :disabled="c.remove"
+                                />
+                            </div>
+                            <div class="sm:col-span-2">
+                                <label class="field-label" :for="`cargo-form-${i}`">Formação</label>
+                                <Select
+                                    v-model="c.formacao"
+                                    :label-id="`cargo-form-${i}`"
+                                    :options="formacoes"
+                                    option-label="label"
+                                    option-value="value"
+                                    placeholder="—"
+                                    show-clear
+                                    fluid
+                                    :disabled="c.remove"
+                                />
+                            </div>
+                            <div class="sm:col-span-2">
+                                <label class="field-label" :for="`cargo-venc-${i}`">Vencimento</label>
+                                <InputNumber
+                                    v-model="c.salario_base"
+                                    :input-id="`cargo-venc-${i}`"
+                                    mode="currency"
+                                    currency="BRL"
+                                    locale="pt-BR"
+                                    fluid
+                                    :disabled="c.remove"
+                                />
+                            </div>
+                            <div class="sm:col-span-2">
+                                <label class="field-label" :for="`cargo-rem-${i}`">Remuneração total</label>
+                                <InputNumber
+                                    v-model="c.remuneracao_total"
+                                    :input-id="`cargo-rem-${i}`"
+                                    mode="currency"
+                                    currency="BRL"
+                                    locale="pt-BR"
+                                    fluid
+                                    :disabled="c.remove"
+                                />
+                            </div>
+                            <div>
+                                <label class="field-label" :for="`cargo-vagas-${i}`">Vagas</label>
+                                <InputNumber
+                                    v-model="c.vagas"
+                                    :input-id="`cargo-vagas-${i}`"
+                                    :min="0"
+                                    fluid
+                                    :disabled="c.remove"
+                                />
+                            </div>
+                            <div>
+                                <label class="field-label" :for="`cargo-jornada-${i}`">Jornada</label>
+                                <InputText
+                                    :id="`cargo-jornada-${i}`"
+                                    v-model="c.jornada"
+                                    placeholder="40h"
+                                    fluid
+                                    :disabled="c.remove"
+                                />
+                            </div>
+                            <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm sm:col-span-6">
+                                <label class="flex cursor-pointer items-center gap-1.5">
+                                    <Checkbox v-model="c.cadastro_reserva" binary :disabled="c.remove" /> Cadastro
+                                    reserva
+                                </label>
+                                <span v-if="c.salario_faixa" class="text-xs text-surface-500">
+                                    <i class="pi pi-info-circle mr-1" />Estimado pela faixa do concurso:
+                                    {{ money(c.salario_faixa[0]) }} – {{ money(c.salario_faixa[1]) }}
+                                </span>
+                            </div>
                         </div>
+                        <p v-if="!form.cargos.length" class="py-6 text-center text-sm text-surface-500">
+                            Nenhum cargo. Use "Adicionar cargo".
+                        </p>
                     </div>
                 </section>
 
-                <div class="flex flex-wrap items-center justify-end gap-3">
-                    <label class="flex items-center gap-2 text-sm">
+                <div
+                    class="card sticky bottom-3 z-10 flex flex-wrap items-center justify-end gap-3 p-3 shadow-lg shadow-black/5 dark:shadow-black/40"
+                >
+                    <span v-if="form.isDirty" class="mr-auto text-xs text-amber-600 dark:text-amber-400">
+                        <i class="pi pi-circle-fill mr-1 text-[0.5rem]" />Alterações não salvas
+                    </span>
+                    <label class="flex cursor-pointer items-center gap-2 text-sm">
                         <Checkbox v-model="form.mark_reviewed" binary /> Marcar como revisado (sai da fila)
                     </label>
                     <Button type="submit" label="Salvar revisão" icon="pi pi-save" :loading="form.processing" />
@@ -372,15 +465,14 @@ function cargoError(i: number, field: string): string | undefined {
             </form>
 
             <!-- Documentos e fontes -->
-            <section class="rounded-xl border border-surface-200 p-4 dark:border-surface-800">
-                <h3 class="mb-2 font-medium">Documentos</h3>
+            <section class="card p-4 sm:p-5">
+                <div class="mb-4 flex items-center gap-3">
+                    <span class="section-icon"><i class="pi pi-file-pdf" /></span>
+                    <h3 class="font-semibold">Documentos</h3>
+                </div>
                 <p v-if="!concurso.documents.length" class="text-sm text-surface-500">Nenhum documento vinculado.</p>
                 <ul class="flex flex-col gap-2">
-                    <li
-                        v-for="d in concurso.documents"
-                        :key="d.id"
-                        class="rounded-lg border border-surface-200 p-2 dark:border-surface-700"
-                    >
+                    <li v-for="d in concurso.documents" :key="d.id" class="inner-panel p-3">
                         <div class="flex flex-wrap items-center gap-2 text-sm">
                             <Tag :value="d.tipo" severity="secondary" class="!text-xs" />
                             <a
@@ -397,6 +489,7 @@ function cargoError(i: number, field: string): string | undefined {
                             <Button
                                 v-if="d.excerpt"
                                 :label="openDoc === d.id ? 'Ocultar texto' : 'Ver texto'"
+                                :icon="openDoc === d.id ? 'pi pi-eye-slash' : 'pi pi-eye'"
                                 size="small"
                                 text
                                 @click="openDoc = openDoc === d.id ? null : d.id"
@@ -406,13 +499,16 @@ function cargoError(i: number, field: string): string | undefined {
                                 icon="pi pi-refresh"
                                 size="small"
                                 text
+                                severity="secondary"
                                 @click="reprocess(d.id)"
                             />
                         </div>
-                        <p v-if="d.error" class="mt-1 text-xs text-red-600">{{ d.error }}</p>
+                        <p v-if="d.error" class="mt-2 text-xs text-red-600 dark:text-red-400">
+                            <i class="pi pi-exclamation-triangle mr-1" />{{ d.error }}
+                        </p>
                         <pre
                             v-if="openDoc === d.id && d.excerpt"
-                            class="mt-2 max-h-96 overflow-auto rounded bg-surface-50 p-2 text-xs whitespace-pre dark:bg-surface-900"
+                            class="mt-3 max-h-96 overflow-auto rounded-lg border border-surface-200 bg-surface-0 p-3 font-mono text-xs leading-relaxed whitespace-pre-wrap text-surface-700 dark:border-surface-700 dark:bg-surface-900 dark:text-surface-200"
                             >{{ d.excerpt }}</pre>
                         <p
                             v-if="openDoc === d.id && d.text_length > (d.excerpt?.length ?? 0)"
@@ -422,19 +518,47 @@ function cargoError(i: number, field: string): string | undefined {
                         </p>
                     </li>
                 </ul>
-                <h3 class="mt-4 mb-2 font-medium">Fontes</h3>
-                <ul class="text-sm">
+
+                <div class="mt-5 mb-3 flex items-center gap-3">
+                    <span class="section-icon"><i class="pi pi-link" /></span>
+                    <h3 class="font-semibold">Fontes</h3>
+                </div>
+                <p v-if="!concurso.sources.length" class="text-sm text-surface-500">Nenhuma fonte vinculada.</p>
+                <ul class="flex flex-wrap gap-2 text-sm">
                     <li v-for="(s, i) in concurso.sources" :key="i">
                         <a
                             :href="s.url"
                             target="_blank"
                             rel="noopener noreferrer"
-                            class="text-primary hover:underline"
-                            >{{ s.nome }}</a
+                            class="meta-chip !text-sm text-primary hover:border-primary"
                         >
+                            <i class="pi pi-external-link text-xs" />{{ s.nome }}
+                        </a>
                     </li>
                 </ul>
             </section>
         </div>
     </AppLayout>
 </template>
+
+<style scoped>
+@reference '../../../../css/app.css';
+
+/* Ícone redondo no título de cada seção. */
+.section-icon {
+    @apply inline-flex size-9 shrink-0 items-center justify-center rounded-xl bg-primary-50 text-primary-600 dark:bg-primary-500/15 dark:text-primary-300;
+}
+
+/* Painel dentro do cartão (cargo, documento): um tom acima do cartão no escuro. */
+.inner-panel {
+    @apply rounded-xl border border-surface-200 bg-surface-50 dark:border-surface-700/70 dark:bg-surface-800/40;
+}
+
+.field-label {
+    @apply mb-1 block text-xs font-medium text-surface-600 dark:text-surface-300;
+}
+
+.meta-chip {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-surface-200 bg-surface-50 px-2.5 py-1 text-surface-600 dark:border-surface-700 dark:bg-surface-800/60 dark:text-surface-300;
+}
+</style>
